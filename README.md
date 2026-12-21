@@ -1,36 +1,183 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FUMES RENT A CAR
 
-## Getting Started
+Multilingual car rental website (Turkish, Arabic with full RTL, English) with an
+admin panel. Every inquiry goes to WhatsApp. There is no booking engine,
+calendar or payment.
 
-First, run the development server:
+- **Public site:** `/tr` (default), `/ar`, `/en`. Home, fleet with filters,
+  vehicle details with gallery, about, contact, privacy, terms.
+- **Admin panel:** `/admin`. Vehicles (create, edit, hide, feature, order,
+  photos), page content in 3 languages, and site settings (company name,
+  WhatsApp number, contact details, social links, logo, hero image, SEO).
+- **Data:** everything comes from Supabase (Postgres, Auth, Storage, RLS).
+  Admin changes appear on the public site straight away.
+
+Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4,
+Motion, Lucide, Supabase.
+
+---
+
+## 1. Requirements
+
+- Node.js 20.9 or newer, npm
+- A Supabase project
+- For local development with a local database (optional): Docker
+
+## 2. Install
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Fill in `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Where to find it |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API → Project URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API Keys → publishable key |
+| `NEXT_PUBLIC_SITE_URL` | Your public domain, e.g. `https://www.fumesrentacar.com` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The app uses **only** the publishable key. All data is protected by Row Level
+Security, so this key is safe in the browser. The secret (service role) key is
+not needed anywhere. Never put it in a `NEXT_PUBLIC_` variable or commit it.
 
-## Learn More
+## 3. Set up the database (once)
 
-To learn more about Next.js, take a look at the following resources:
+Choose one of the two ways.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**A. SQL Editor (simplest).** Open Supabase → SQL Editor → New query, paste the
+whole of [`supabase/setup.sql`](supabase/setup.sql) and press Run. It runs in a
+single transaction, so if anything fails nothing is changed. Run it once, on an
+empty project.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**B. Supabase CLI.**
 
-## Deploy on Vercel
+```bash
+npx supabase login
+npx supabase link --project-ref <your-project-ref>
+npx supabase db push
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Both create:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Migration | Contents |
+| --- | --- |
+| `20261221000100_schema.sql` | Tables `vehicles`, `vehicle_translations`, `vehicle_images`, `site_settings`, `page_translations`, `admin_users`, with foreign keys, checks, indexes and `updated_at` triggers |
+| `20261221000200_security.sql` | `is_admin()` and RLS on every table. Visitors can only read active vehicles, their translations and photos, public settings and page content. Only admins can write. Transactional RPCs for saving a vehicle, choosing the main photo and reordering |
+| `20261221000300_storage.sql` | Public-read buckets `vehicle-images` and `site-assets` (JPEG/PNG/WebP/AVIF, max 5 MB). Only admins can upload, replace or delete |
+| `20261221000400_seed.sql` | The 4 initial vehicles (Renault Duster, Dacia Sandero, Hyundai Bayon, Citroën C5 Aircross) with names only, default page texts in 3 languages and default settings. Years, specs, prices and photos are left empty to be filled in from `/admin` |
+
+## 4. Secure authentication and create the first admin
+
+1. **Turn off public sign-ups:** Supabase → Authentication → Sign In / Providers
+   → Email → turn off **Allow new users to sign up**. Nobody can register;
+   admins are created by you only.
+2. **Create the admin user:** Authentication → Users → Add user → Create new
+   user. Enter the email and a strong password and tick **Auto Confirm User**.
+3. **Grant admin rights** in the SQL Editor:
+
+   ```sql
+   insert into public.admin_users (user_id)
+   select id from auth.users where email = 'admin@your-domain.com';
+   ```
+
+4. Sign in at `/admin/login`.
+
+A signed-in user who is not in `admin_users` is refused and signed out, and RLS
+blocks them from writing even if they call the API directly. To remove an
+admin: `delete from public.admin_users where user_id = '...';`
+
+## 5. Run locally
+
+```bash
+npm run dev        # http://localhost:3000
+npm run build && npm start
+```
+
+### Optional: local Supabase (Docker)
+
+```bash
+npm run db:start   # starts Postgres, Auth, Storage, REST and applies migrations
+```
+
+Copy the printed API URL and publishable key into `.env.local`. Local
+sign-ups are disabled in `supabase/config.jsonc`; create users with the local
+Studio or the Auth admin API, then insert them into `admin_users`.
+
+### Useful scripts
+
+| Script | What it does |
+| --- | --- |
+| `npm run lint` / `npm run typecheck` | ESLint / TypeScript |
+| `npm run db:reset` | Recreate the local database from the migrations |
+| `npm run db:types` | Regenerate `src/lib/supabase/database.types.ts` from the local DB |
+| `npm run db:seed:generate` | Regenerate the seed migration from `src/content/defaults.ts` |
+| `npm run db:bundle` | Rebuild `supabase/setup.sql` from the migrations |
+| `npm run test:e2e` | End-to-end test (see below) |
+
+## 6. Deploy (Vercel)
+
+1. Import the GitHub repository in Vercel (framework: Next.js).
+2. Add the three environment variables from section 2 for Production (and
+   Preview if you use it).
+3. Deploy, then connect your domain.
+4. In `/admin` → Settings → SEO, set the site URL to your final domain. It is
+   used for canonical links, `sitemap.xml`, hreflang and Open Graph.
+5. Supabase → Authentication → URL Configuration: set **Site URL** to your
+   domain. (The admin signs in with email and password, so no other redirect
+   URLs are needed.)
+
+Any Node.js host that runs `next build && next start` works the same way.
+
+## 7. How it works
+
+- **Languages.** `/tr`, `/ar`, `/en`. Visitors without a prefix go to their last
+  chosen language, otherwise to the default language set in admin. The switcher
+  keeps the current page. Arabic uses `dir="rtl"` and an Arabic font. All
+  admin-managed text (vehicles, pages, settings) has TR, AR and EN fields; if
+  AR or EN is empty, the Turkish text is shown.
+- **WhatsApp.** Every button builds
+  `https://wa.me/<number>?text=<message>` with a message in the visitor's
+  language. Vehicle buttons include the vehicle name. The number comes from
+  admin → Settings → Contact.
+- **Freshness.** Public pages are served from Next.js' cache. Every admin save
+  calls `revalidatePath`, so changes are live on the next request.
+- **Photos.** In the admin they are checked for type and size, resized to at
+  most 2400 px, converted to WebP in the browser, then uploaded straight to
+  Supabase Storage (allowed by RLS for admins only). The server checks the file
+  exists before saving it to the database.
+- **Prices.** Optional per vehicle and shown only when "show price" is on.
+- **SEO.** Per-page titles and descriptions, canonical and hreflang links, Open
+  Graph and Twitter cards, `sitemap.xml`, `robots.txt` (admin excluded),
+  JSON-LD for the business, vehicles and breadcrumbs.
+
+## 8. End-to-end test
+
+`tests/e2e.mjs` drives a real Chrome through the whole loop: login (wrong
+password, non-admin refused), creating a vehicle with photos, checking it on the
+public site in all 3 languages with the right WhatsApp links, editing, changing
+and deleting photos, hiding and republishing, editing page content and the
+WhatsApp number, deleting the vehicle, and logging out. It restores everything
+it changes. Run it against a local or staging database, not production.
+
+```bash
+BASE_URL=http://localhost:3000 \
+ADMIN_EMAIL=... ADMIN_PASSWORD=... \
+NONADMIN_EMAIL=... NONADMIN_PASSWORD=... \
+TEST_IMAGE_DIR=/path/to/jpgs CHROME_PATH=/path/to/chrome \
+npm run test:e2e
+```
+
+## 9. Before going live
+
+- [ ] Sign-ups turned off in Supabase Auth
+- [ ] Admin user created and added to `admin_users`
+- [ ] Vehicle years, specs, prices (optional) and photos filled in
+- [ ] Contact details: email, address, working hours, map link (admin → Settings)
+- [ ] Social media links, logo, hero image, Open Graph image
+- [ ] **Privacy policy and terms reviewed by a lawyer.** The texts provided are
+      drafts and are marked as needing review
+- [ ] About page text checked (no company history was invented; add yours)
+- [ ] Site URL set in admin → Settings → SEO
+- [ ] If the Supabase secret key was ever shared, rotate it (Project Settings → API Keys)
