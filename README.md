@@ -67,6 +67,7 @@ Both create:
 | `20261221000200_security.sql` | `is_admin()` and RLS on every table. Visitors can only read active vehicles, their translations and photos, public settings and page content. Only admins can write. Transactional RPCs for saving a vehicle, choosing the main photo and reordering |
 | `20261221000300_storage.sql` | Public-read buckets `vehicle-images` and `site-assets` (JPEG/PNG/WebP/AVIF, max 5 MB). Only admins can upload, replace or delete |
 | `20261221000400_seed.sql` | The 4 initial vehicles (Renault Duster, Dacia Sandero, Hyundai Bayon, Citroën C5 Aircross) with names only, default page texts in 3 languages and default settings. Years, specs, prices and photos are left empty to be filled in from `/admin` |
+| `20261221000500_grants.sql` | Explicit table privileges for the API roles (newer Supabase projects don't grant them by default). RLS still decides which rows each role can read or change |
 
 ## 4. Secure authentication and create the first admin
 
