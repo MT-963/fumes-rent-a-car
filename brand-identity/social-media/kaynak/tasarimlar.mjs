@@ -13,7 +13,7 @@ export const postlar = [
   { file: "04-direksiyon-sizde", layout: "kabin", photo: "renault-duster-2", focus: "38% 50%", headline: "Direksiyon sizde.", body: "Renault Duster’ın kabininden, yolun en güzel yerinden." },
   { file: "05-hyundai-bayon", layout: "yakin", vehicle: "hyundai-bayon", headline: "Bir bakışta\nBayon.", body: "Detaylar için WhatsApp’tan yazın." },
   { file: "06-uc-adimda-kiralama", layout: "adimlar", theme: "graphite", headline: "Üç adımda\naraç kiralama.", steps: ADIMLAR },
-  { file: "07-dacia-sandero", layout: "yakin", vehicle: "dacia-sandero", headline: "Sade, pratik,\nSandero.", body: "Detaylar için WhatsApp’tan yazın." },
+  { file: "07-dacia-sandero", layout: "yakin", vehicle: "dacia-sandero", headline: "Sade, pratik,\nSandero Stepway.", body: "Detaylar için WhatsApp’tan yazın." },
   { file: "08-bir-mesajla-baslayin", layout: "mesaj", vehicle: "citroen-c5-aircross", headline: "Bir mesajla\nbaşlayın.", message: "Merhaba, Citroën C5 Aircross aracı hakkında bilgi almak istiyorum." },
   { file: "09-citroen-c5-aircross", layout: "yakin", vehicle: "citroen-c5-aircross", headline: "Işığından\ntanırsınız.", body: "Detaylar için WhatsApp’tan yazın." },
   { file: "10-arka-koltuk", layout: "kabin", photo: "hyundai-bayon-3", focus: "62% 50%", headline: "Arkada da yer var.", body: "Hyundai Bayon ile yol, birlikte daha keyifli." },

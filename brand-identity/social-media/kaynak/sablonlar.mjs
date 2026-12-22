@@ -143,7 +143,7 @@ ${specRow(v, `bottom:${f.bottom + pick(f, 104, 92, 110)}px`)}${contact(d, `botto
     return `${car(a, v.slug, { w, cx: facesLeft(v.slug) ? 30 + w / 2 : 1050 - w / 2, ground: 1130, line: null })}
 ${logo(a, 200, `left:72px;top:${f.top}px`)}
 <div class="line" style="left:0;width:${72 + 120}px;top:1212px"></div>
-<h1 class="abs" style="left:72px;right:60px;top:1236px;font-size:84px">${esc(d.headline ?? v.name)}</h1>
+<h1 class="abs" style="left:72px;right:60px;top:${v.name.length > 19 ? 1246 : 1236}px;font-size:${v.name.length > 19 ? 68 : 84}px;white-space:nowrap">${esc(d.headline ?? v.name)}</h1>
 <p class="abs" style="left:72px;width:860px;top:1344px;font-size:38px">${lines(d.body)}</p>
 <div class="contact abs" style="left:72px;right:72px;bottom:${f.bottom}px">${WA}<span style="font-size:36px">${esc(d.cta)}</span></div>`;
   },
@@ -180,7 +180,7 @@ ${logo(a, pick(f, 190, 170, 200), `right:72px;bottom:${f.bottom}px`)}
     const items = all.map((v, i) => {
       if (story) {
         const y = top + cell * i;
-        return `${car(a, v.slug, { w: 430, cx: 780, ground: y + cell - 22, line: null })}
+        return `${car(a, v.slug, { w: 420, cx: 812, ground: y + cell - 22, line: null })}
 <div class="abs" style="left:72px;top:${y + cell / 2 - 26}px;font-size:40px;font-weight:600">${esc(v.name)}</div>`;
       }
       const cx = i % 2 ? 790 : 290, y = top + cell * Math.floor(i / 2);

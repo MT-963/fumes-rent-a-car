@@ -13,13 +13,13 @@
   {
     "slug": "dacia-sandero",
     "brand": "Dacia",
-    "model": "Sandero",
+    "model": "Sandero Stepway",
     "model_year": 2026,
     "category": "crossover",
     "transmission": "automatic",
     "fuel_type": "petrol",
     "passenger_capacity": 5,
-    "name": "Dacia Sandero"
+    "name": "Dacia Sandero Stepway"
   },
   {
     "slug": "hyundai-bayon",

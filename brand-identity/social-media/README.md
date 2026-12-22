@@ -31,7 +31,7 @@ Hue, shape, badges and plates of the car are untouched; its exposure is lowered 
 
 ## Open points
 
-- Dacia Sandero: automatic, confirmed by the company on 2026-12-22. Website gallery photo 2 shows a manual
-  gear lever and needs replacing. It is not used here. The exterior carries a Stepway badge; to rename
-  the car, change `name` in `kaynak/araclar.json`.
-- Citroën C5 Aircross: gallery photos 3 and 4 look like the previous generation, so they are not used.
+- Dacia Sandero Stepway: name and automatic transmission confirmed by the company on 2026-12-22. File names
+  keep the website slug `dacia-sandero`. Website gallery photo 2 shows a manual gear lever and needs
+  replacing. It is not used here.
+- Citroën C5 Aircross: the company confirmed that all four gallery photos are the same car.

@@ -6,7 +6,7 @@ Ad: FUMES RENT A CAR | Araç Kiralama
 
 ```text
 Araç kiralama
-Duster · Sandero · Bayon · C5 Aircross
+Duster · Sandero Stepway · Bayon · C5 Aircross
 Bilgi ve kiralama için WhatsApp’tan yazın
 +90 561 611 92 28
 ```
@@ -17,7 +17,7 @@ Profil bağlantısı: https://wa.me/905616119228?text=Merhaba%2C%20ara%C3%A7lar%
 
 - Genel: https://wa.me/905616119228?text=Merhaba%2C%20ara%C3%A7lar%C4%B1n%C4%B1z%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.
 - Renault Duster: https://wa.me/905616119228?text=Merhaba%2C%20Renault%20Duster%20arac%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.
-- Dacia Sandero: https://wa.me/905616119228?text=Merhaba%2C%20Dacia%20Sandero%20arac%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.
+- Dacia Sandero Stepway: https://wa.me/905616119228?text=Merhaba%2C%20Dacia%20Sandero%20Stepway%20arac%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.
 - Hyundai Bayon: https://wa.me/905616119228?text=Merhaba%2C%20Hyundai%20Bayon%20arac%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.
 - Citroën C5 Aircross: https://wa.me/905616119228?text=Merhaba%2C%20Citro%C3%ABn%20C5%20Aircross%20arac%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.
 
@@ -38,20 +38,20 @@ Bazen en güzel yer, plansız verdiğiniz molada çıkar karşınıza. 2026 mode
 WhatsApp çağrısı: WhatsApp’tan bilgi alın
 Bağlantı: https://wa.me/905616119228?text=Merhaba%2C%20Renault%20Duster%20arac%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.
 
-### Dacia Sandero
+### Dacia Sandero Stepway
 
 ```text
 Şehrin temposuna ayak uydurun.
 
-Hafta içi işler, hafta sonu kaçamaklar. Otomatik vitesli, 5 kişilik Dacia Sandero hakkında bilgi almak için bize yazın.
+Hafta içi işler, hafta sonu kaçamaklar. Otomatik vitesli, 5 kişilik Dacia Sandero Stepway hakkında bilgi almak için bize yazın.
 
 📲 WhatsApp: +90 561 611 92 28
 
-#FUMES #FumesRentACar #araçkiralama #rentacar #DaciaSandero
+#FUMES #FumesRentACar #araçkiralama #rentacar #DaciaSanderoStepway
 ```
 
 WhatsApp çağrısı: WhatsApp’tan bilgi alın
-Bağlantı: https://wa.me/905616119228?text=Merhaba%2C%20Dacia%20Sandero%20arac%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.
+Bağlantı: https://wa.me/905616119228?text=Merhaba%2C%20Dacia%20Sandero%20Stepway%20arac%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.
 
 ### Hyundai Bayon
 
@@ -100,7 +100,7 @@ Araç kiralamanın sade ve anlaşılır olması gerektiğine inanıyoruz. Aklın
 ### 02-filomuz
 
 ```text
-Filomuzla tanışın: Renault Duster, Dacia Sandero, Hyundai Bayon ve Citroën C5 Aircross.
+Filomuzla tanışın: Renault Duster, Dacia Sandero Stepway, Hyundai Bayon ve Citroën C5 Aircross.
 
 Hangisi sizin planınıza daha yakın? Yorumlarda söyleyin, detayları WhatsApp’tan iletelim.
 
@@ -162,13 +162,13 @@ Araç kiralamak için üç adım yeter:
 ### 07-dacia-sandero
 
 ```text
-Sade, pratik, Sandero.
+Sade, pratik, Sandero Stepway.
 
-2026 model Dacia Sandero, otomatik vites, benzinli ve 5 kişilik. Kiralama detayları için bize yazın.
+2026 model Dacia Sandero Stepway, otomatik vites, benzinli ve 5 kişilik. Kiralama detayları için bize yazın.
 
 📲 WhatsApp: +90 561 611 92 28
 
-#FUMES #FumesRentACar #araçkiralama #rentacar #DaciaSandero
+#FUMES #FumesRentACar #araçkiralama #rentacar #DaciaSanderoStepway
 ```
 
 ### 08-bir-mesajla-baslayin
