@@ -55,6 +55,8 @@ def expected(name, page):
         return f"{WA}?text={general[name[-2:]]}"
     if name == "afis" or (name == "el-ilani" and page == 1):
         return f"{WA}?text={general['tr']}"
+    if name.startswith("qr-site"):
+        return f"{CONFIG['siteUrl']}/{name[-2:]}"
     if name.startswith("qr-") and name[3:] in CAR:
         car = CAR[name[3:]]
         return WA + "?text=" + {
@@ -158,7 +160,7 @@ def check(pdf):
 
 
 if __name__ == "__main__":
-    files = [str(p) for d in ("cmyk", "rgb") for p in sorted((OUT / d).glob("*.pdf")) if not p.stem.startswith("qr-site")]
+    files = [str(p) for d in ("cmyk", "rgb") for p in sorted((OUT / d).glob("*.pdf"))]
     failed = 0
     with ProcessPoolExecutor(4) as pool:
         for name, codes, problems in pool.map(check, files):

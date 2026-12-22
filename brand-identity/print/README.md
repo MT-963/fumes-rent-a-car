@@ -15,9 +15,11 @@ Everything FUMES prints, built from one set of sources. It is separate from the 
 | `fonts/` | Fixed-weight cuts of the brand fonts. Install the Manrope files to use the Word letterhead |
 | `out/` | Results of a build. Not stored in Git |
 
-## When the website has its address
+## Website address
 
-1. Put the address in `config.json`, for example `"siteUrl": "https://..."`.
+The codes use `siteUrl` in `config.json`, now `https://fumes-rent-a-car.vercel.app`. Printed codes stop working if that address is dropped, so keep it active even after moving to an own domain. To change it:
+
+1. Edit `siteUrl` in `config.json`.
 2. Run:
 
    ```bash
@@ -26,7 +28,7 @@ Everything FUMES prints, built from one set of sources. It is separate from the 
    python3 src/office.py
    ```
 
-This adds QR codes for the website and for each car page in Turkish, Arabic and English (`/tr/vehicles/renault-duster` and so on), three website QR cards, and the address on the business card, letterhead, flyer, poster and email signature. Every code is read back during the build, which stops if one is wrong. The website must already answer at that address, so open a few codes with a phone before printing.
+This makes QR codes for the website and for each car page in Turkish, Arabic and English (`/tr/vehicles/renault-duster` and so on), three website QR cards, and the address on the business card, letterhead, flyer, poster and email signature. Every code is read back during the build, which stops if one is wrong. The website must already answer at that address, so open a few codes with a phone before printing.
 
 Only the codes: `npm run qr`. Car page codes use the website's slugs, so keep `config.json` in step if a slug changes.
 
