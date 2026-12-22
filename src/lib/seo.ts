@@ -20,19 +20,26 @@ type BuildArgs = {
   description?: string;
   image?: string | null;
   noIndex?: boolean;
+  /** Addresses of the languages this page exists in, when they differ from `path`. */
+  paths?: Partial<Record<Locale, string>>;
+  article?: { publishedTime?: string | null; modifiedTime?: string; section?: string };
 };
 
 /** Canonical, hreflang alternates, Open Graph and Twitter metadata for a page. */
-export async function buildMetadata({ locale, path, title, description, image, noIndex }: BuildArgs): Promise<Metadata> {
+export async function buildMetadata({ locale, path, title, description, image, noIndex, paths, article }: BuildArgs): Promise<Metadata> {
   const settings = await getSiteSettings();
   const siteUrl = await getSiteUrl();
   const siteTitle = settings.seo.title[locale] || settings.general.companyName;
   const desc = description || settings.seo.description[locale] || undefined;
-  const ogImage = image || assetUrl(settings.seo.ogImagePath) || `${siteUrl}/brand/og-default.png`;
+  const absolute = (url: string) => (url.startsWith("/") ? `${siteUrl}${url}` : url);
+  const ogImage = (image && absolute(image)) || assetUrl(settings.seo.ogImagePath) || `${siteUrl}/brand/og-default.png`;
 
   const languages: Record<string, string> = {};
-  for (const l of locales) languages[l] = `${siteUrl}/${l}${path}`;
-  languages["x-default"] = `${siteUrl}/${settings.general.defaultLocale}${path}`;
+  for (const l of locales) {
+    const own = paths ? paths[l] : path;
+    if (own !== undefined) languages[l] = `${siteUrl}/${l}${own}`;
+  }
+  languages["x-default"] = languages[settings.general.defaultLocale] ?? Object.values(languages)[0];
 
   const fullTitle = title ? `${title} | ${settings.general.companyName}` : siteTitle;
 
@@ -42,13 +49,15 @@ export async function buildMetadata({ locale, path, title, description, image, n
     description: desc,
     alternates: { canonical: `${siteUrl}/${locale}${path}`, languages },
     openGraph: {
-      type: "website",
+      ...(article
+        ? { type: "article" as const, publishedTime: article.publishedTime ?? undefined, modifiedTime: article.modifiedTime, section: article.section }
+        : { type: "website" as const }),
       siteName: settings.general.companyName,
       title: fullTitle,
       description: desc,
       url: `${siteUrl}/${locale}${path}`,
       locale: localeMeta[locale].ogLocale,
-      alternateLocale: locales.filter((l) => l !== locale).map((l) => localeMeta[l].ogLocale),
+      alternateLocale: locales.filter((l) => l !== locale && languages[l]).map((l) => localeMeta[l].ogLocale),
       images: [{ url: ogImage, alt: fullTitle }],
     },
     twitter: {
@@ -64,4 +73,21 @@ export async function buildMetadata({ locale, path, title, description, image, n
 /** Serialises JSON-LD safely for a <script> tag. */
 export function jsonLd(data: unknown) {
   return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };
+}
+
+/** Breadcrumb structured data. Paths include the locale, e.g. "/tr/blog". */
+export function breadcrumbLd(siteUrl: string, items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${siteUrl}${it.path}` })),
+  };
+}
+
+export function faqLd(faqs: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
 }

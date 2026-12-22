@@ -105,11 +105,14 @@ export function Badge({ tone = "neutral", children }: { tone?: "neutral" | "succ
 }
 
 /** Shown when a feature needs a SQL migration that has not been run yet. */
-export function MigrationNotice({ text }: { text: string }) {
+export function MigrationNotice({ text, file = "supabase/update-2026-12-22.sql" }: { text: string; file?: string }) {
   return (
     <div role="status" className="border border-gold/50 bg-graphite p-5 text-sm leading-relaxed">
       <p>{text}</p>
-      <code dir="ltr" className="mt-2 block text-start break-all text-steel">supabase/update-2026-12-22.sql</code>
+      <code dir="ltr" className="mt-2 block text-start break-all text-steel">{file}</code>
     </div>
   );
 }
+
+/** SQL file that adds the FAQ, blog, destinations, offers, reviews, gallery and statistics. */
+export const EXPANSION_SQL = "supabase/update-2026-12-22-expansion.sql";

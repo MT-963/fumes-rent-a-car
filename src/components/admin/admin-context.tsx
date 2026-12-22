@@ -30,6 +30,12 @@ export function actionErrorMessage(t: AdminDictionary, code: string) {
       return t.categories.inUse;
     case "categoryExists":
       return t.categories.exists;
+    case "taken":
+      return t.cms.editor.taken;
+    case "incomplete":
+      return t.cms.editor.incomplete;
+    case "mediaInUse":
+      return t.cms.media.inUse;
     default:
       return t.common.error;
   }

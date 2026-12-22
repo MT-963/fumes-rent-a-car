@@ -37,6 +37,384 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"analytics_events": {
+                  Row: {
+                    "content_slug": string | null,"content_type": string | null,"country": string | null,"device": string,"event": string,"id": number,"locale": string,"occurred_at": string,"path": string,"referrer": string | null,"visitor": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "content_slug"?: string | null,"content_type"?: string | null,"country"?: string | null,"device": string,"event": string,"id"?: never,"locale": string,"occurred_at"?: string,"path": string,"referrer"?: string | null,"visitor": string
+                  }
+                  Update: {
+                    "content_slug"?: string | null,"content_type"?: string | null,"country"?: string | null,"device"?: string,"event"?: string,"id"?: never,"locale"?: string,"occurred_at"?: string,"path"?: string,"referrer"?: string | null,"visitor"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"analytics_salts": {
+                  Row: {
+                    "day": string,"salt": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "day": string,"salt"?: string
+                  }
+                  Update: {
+                    "day"?: string,"salt"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"blog_post_destinations": {
+                  Row: {
+                    "destination_id": string,"item_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "destination_id": string,"item_id": string
+                  }
+                  Update: {
+                    "destination_id"?: string,"item_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "blog_post_destinations_destination_id_fkey"
+      columns: ["destination_id"]
+isOneToOne: false
+      referencedRelation: "destinations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "blog_post_destinations_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "blog_posts"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"blog_post_related": {
+                  Row: {
+                    "item_id": string,"post_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "item_id": string,"post_id": string
+                  }
+                  Update: {
+                    "item_id"?: string,"post_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "blog_post_related_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "blog_posts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "blog_post_related_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: false
+      referencedRelation: "blog_posts"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"blog_post_sources": {
+                  Row: {
+                    "claim": string,"display_order": number,"id": string,"is_public": boolean,"item_id": string,"language": string,"notes": string,"published_on": string,"publisher": string,"status": string,"title": string,"url": string,"verified_on": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "claim"?: string,"display_order"?: number,"id"?: string,"is_public"?: boolean,"item_id": string,"language"?: string,"notes"?: string,"published_on"?: string,"publisher"?: string,"status"?: string,"title": string,"url": string,"verified_on"?: string | null
+                  }
+                  Update: {
+                    "claim"?: string,"display_order"?: number,"id"?: string,"is_public"?: boolean,"item_id"?: string,"language"?: string,"notes"?: string,"published_on"?: string,"publisher"?: string,"status"?: string,"title"?: string,"url"?: string,"verified_on"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "blog_post_sources_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "blog_posts"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"blog_post_tags": {
+                  Row: {
+                    "item_id": string,"tag_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "item_id": string,"tag_id": string
+                  }
+                  Update: {
+                    "item_id"?: string,"tag_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "blog_post_tags_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "blog_posts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "blog_post_tags_tag_id_fkey"
+      columns: ["tag_id"]
+isOneToOne: false
+      referencedRelation: "content_categories"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"blog_post_translations": {
+                  Row: {
+                    "body": string,"cover_alt": string,"excerpt": string,"faqs": NonNullable<Json>,"id": string,"item_id": string,"locale": string,"reading_minutes": number,"seo_description": string,"seo_title": string,"slug": string | null,"title": string,"whatsapp_message": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string,"cover_alt"?: string,"excerpt"?: string,"faqs"?: NonNullable<Json>,"id"?: string,"item_id": string,"locale": string,"reading_minutes"?: number,"seo_description"?: string,"seo_title"?: string,"slug"?: string | null,"title"?: string,"whatsapp_message"?: string
+                  }
+                  Update: {
+                    "body"?: string,"cover_alt"?: string,"excerpt"?: string,"faqs"?: NonNullable<Json>,"id"?: string,"item_id"?: string,"locale"?: string,"reading_minutes"?: number,"seo_description"?: string,"seo_title"?: string,"slug"?: string | null,"title"?: string,"whatsapp_message"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "blog_post_translations_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "blog_posts"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"blog_post_vehicles": {
+                  Row: {
+                    "item_id": string,"vehicle_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "item_id": string,"vehicle_id": string
+                  }
+                  Update: {
+                    "item_id"?: string,"vehicle_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "blog_post_vehicles_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "blog_posts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "blog_post_vehicles_vehicle_id_fkey"
+      columns: ["vehicle_id"]
+isOneToOne: false
+      referencedRelation: "vehicles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"blog_posts": {
+                  Row: {
+                    "category_id": string | null,"cover_credit": string | null,"cover_credit_url": string | null,"cover_path": string | null,"created_at": string,"id": string,"is_featured": boolean,"is_published": boolean,"last_verified_on": string | null,"og_image_path": string | null,"published_at": string | null,"review_status": string,"slug": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category_id"?: string | null,"cover_credit"?: string | null,"cover_credit_url"?: string | null,"cover_path"?: string | null,"created_at"?: string,"id"?: string,"is_featured"?: boolean,"is_published"?: boolean,"last_verified_on"?: string | null,"og_image_path"?: string | null,"published_at"?: string | null,"review_status"?: string,"slug": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "category_id"?: string | null,"cover_credit"?: string | null,"cover_credit_url"?: string | null,"cover_path"?: string | null,"created_at"?: string,"id"?: string,"is_featured"?: boolean,"is_published"?: boolean,"last_verified_on"?: string | null,"og_image_path"?: string | null,"published_at"?: string | null,"review_status"?: string,"slug"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "blog_posts_category_id_fkey"
+      columns: ["category_id"]
+isOneToOne: false
+      referencedRelation: "content_categories"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"content_categories": {
+                  Row: {
+                    "created_at": string,"display_order": number,"id": string,"kind": string,"name_ar": string,"name_en": string,"name_tr": string,"slug": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"display_order"?: number,"id"?: string,"kind": string,"name_ar": string,"name_en": string,"name_tr": string,"slug": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"display_order"?: number,"id"?: string,"kind"?: string,"name_ar"?: string,"name_en"?: string,"name_tr"?: string,"slug"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"destination_sources": {
+                  Row: {
+                    "claim": string,"display_order": number,"id": string,"is_public": boolean,"item_id": string,"language": string,"notes": string,"published_on": string,"publisher": string,"status": string,"title": string,"url": string,"verified_on": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "claim"?: string,"display_order"?: number,"id"?: string,"is_public"?: boolean,"item_id": string,"language"?: string,"notes"?: string,"published_on"?: string,"publisher"?: string,"status"?: string,"title": string,"url": string,"verified_on"?: string | null
+                  }
+                  Update: {
+                    "claim"?: string,"display_order"?: number,"id"?: string,"is_public"?: boolean,"item_id"?: string,"language"?: string,"notes"?: string,"published_on"?: string,"publisher"?: string,"status"?: string,"title"?: string,"url"?: string,"verified_on"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "destination_sources_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "destinations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"destination_translations": {
+                  Row: {
+                    "best_season": string,"body": string,"cover_alt": string,"faqs": NonNullable<Json>,"id": string,"item_id": string,"locale": string,"name": string,"reading_minutes": number,"road_conditions": string,"seo_description": string,"seo_title": string,"slug": string | null,"start_location": string,"summary": string,"tips": string,"whatsapp_message": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "best_season"?: string,"body"?: string,"cover_alt"?: string,"faqs"?: NonNullable<Json>,"id"?: string,"item_id": string,"locale": string,"name"?: string,"reading_minutes"?: number,"road_conditions"?: string,"seo_description"?: string,"seo_title"?: string,"slug"?: string | null,"start_location"?: string,"summary"?: string,"tips"?: string,"whatsapp_message"?: string
+                  }
+                  Update: {
+                    "best_season"?: string,"body"?: string,"cover_alt"?: string,"faqs"?: NonNullable<Json>,"id"?: string,"item_id"?: string,"locale"?: string,"name"?: string,"reading_minutes"?: number,"road_conditions"?: string,"seo_description"?: string,"seo_title"?: string,"slug"?: string | null,"start_location"?: string,"summary"?: string,"tips"?: string,"whatsapp_message"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "destination_translations_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "destinations"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"destination_vehicles": {
+                  Row: {
+                    "item_id": string,"vehicle_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "item_id": string,"vehicle_id": string
+                  }
+                  Update: {
+                    "item_id"?: string,"vehicle_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "destination_vehicles_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "destinations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "destination_vehicles_vehicle_id_fkey"
+      columns: ["vehicle_id"]
+isOneToOne: false
+      referencedRelation: "vehicles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"destinations": {
+                  Row: {
+                    "cover_credit": string | null,"cover_credit_url": string | null,"cover_path": string | null,"created_at": string,"display_order": number,"distance_km": number | null,"distance_source_url": string | null,"duration_minutes": number | null,"id": string,"is_featured": boolean,"is_published": boolean,"last_verified_on": string | null,"latitude": number | null,"longitude": number | null,"maps_url": string | null,"recommended_categories": (string)[],"review_status": string,"slug": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cover_credit"?: string | null,"cover_credit_url"?: string | null,"cover_path"?: string | null,"created_at"?: string,"display_order"?: number,"distance_km"?: number | null,"distance_source_url"?: string | null,"duration_minutes"?: number | null,"id"?: string,"is_featured"?: boolean,"is_published"?: boolean,"last_verified_on"?: string | null,"latitude"?: number | null,"longitude"?: number | null,"maps_url"?: string | null,"recommended_categories"?: (string)[],"review_status"?: string,"slug": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "cover_credit"?: string | null,"cover_credit_url"?: string | null,"cover_path"?: string | null,"created_at"?: string,"display_order"?: number,"distance_km"?: number | null,"distance_source_url"?: string | null,"duration_minutes"?: number | null,"id"?: string,"is_featured"?: boolean,"is_published"?: boolean,"last_verified_on"?: string | null,"latitude"?: number | null,"longitude"?: number | null,"maps_url"?: string | null,"recommended_categories"?: (string)[],"review_status"?: string,"slug"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"faq_translations": {
+                  Row: {
+                    "answer": string,"id": string,"item_id": string,"locale": string,"question": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answer"?: string,"id"?: string,"item_id": string,"locale": string,"question"?: string
+                  }
+                  Update: {
+                    "answer"?: string,"id"?: string,"item_id"?: string,"locale"?: string,"question"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "faq_translations_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "faqs"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"faqs": {
+                  Row: {
+                    "category_id": string | null,"content_key": string | null,"created_at": string,"display_order": number,"id": string,"is_featured": boolean,"is_published": boolean,"review_status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category_id"?: string | null,"content_key"?: string | null,"created_at"?: string,"display_order"?: number,"id"?: string,"is_featured"?: boolean,"is_published"?: boolean,"review_status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "category_id"?: string | null,"content_key"?: string | null,"created_at"?: string,"display_order"?: number,"id"?: string,"is_featured"?: boolean,"is_published"?: boolean,"review_status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "faqs_category_id_fkey"
+      columns: ["category_id"]
+isOneToOne: false
+      referencedRelation: "content_categories"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"gallery_item_translations": {
+                  Row: {
+                    "alt": string,"caption": string,"id": string,"item_id": string,"locale": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "alt"?: string,"caption"?: string,"id"?: string,"item_id": string,"locale": string
+                  }
+                  Update: {
+                    "alt"?: string,"caption"?: string,"id"?: string,"item_id"?: string,"locale"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "gallery_item_translations_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "gallery_items"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"gallery_items": {
+                  Row: {
+                    "category_id": string | null,"created_at": string,"credit": string | null,"credit_url": string | null,"destination_id": string | null,"display_order": number,"height": number | null,"id": string,"image_path": string,"is_published": boolean,"post_id": string | null,"updated_at": string,"video_url": string | null,"width": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category_id"?: string | null,"created_at"?: string,"credit"?: string | null,"credit_url"?: string | null,"destination_id"?: string | null,"display_order"?: number,"height"?: number | null,"id"?: string,"image_path": string,"is_published"?: boolean,"post_id"?: string | null,"updated_at"?: string,"video_url"?: string | null,"width"?: number | null
+                  }
+                  Update: {
+                    "category_id"?: string | null,"created_at"?: string,"credit"?: string | null,"credit_url"?: string | null,"destination_id"?: string | null,"display_order"?: number,"height"?: number | null,"id"?: string,"image_path"?: string,"is_published"?: boolean,"post_id"?: string | null,"updated_at"?: string,"video_url"?: string | null,"width"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "gallery_items_category_id_fkey"
+      columns: ["category_id"]
+isOneToOne: false
+      referencedRelation: "content_categories"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "gallery_items_destination_id_fkey"
+      columns: ["destination_id"]
+isOneToOne: false
+      referencedRelation: "destinations"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "gallery_items_post_id_fkey"
+      columns: ["post_id"]
+isOneToOne: false
+      referencedRelation: "blog_posts"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"marketing_campaigns": {
                   Row: {
                     "created_at": string,"design": NonNullable<Json>,"id": string,"name": string,"updated_at": string,"vehicle_id": string | null
@@ -71,6 +449,54 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"reviews": {
+                  Row: {
+                    "author_name": string,"body": string,"created_at": string,"display_order": number,"external_id": string | null,"id": string,"is_featured": boolean,"is_published": boolean,"locale": string,"photo_path": string | null,"rating": number,"review_date": string,"source": string,"source_url": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_name": string,"body": string,"created_at"?: string,"display_order"?: number,"external_id"?: string | null,"id"?: string,"is_featured"?: boolean,"is_published"?: boolean,"locale": string,"photo_path"?: string | null,"rating": number,"review_date": string,"source"?: string,"source_url"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "author_name"?: string,"body"?: string,"created_at"?: string,"display_order"?: number,"external_id"?: string | null,"id"?: string,"is_featured"?: boolean,"is_published"?: boolean,"locale"?: string,"photo_path"?: string | null,"rating"?: number,"review_date"?: string,"source"?: string,"source_url"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"service_translations": {
+                  Row: {
+                    "description": string,"id": string,"item_id": string,"locale": string,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "description"?: string,"id"?: string,"item_id": string,"locale": string,"title"?: string
+                  }
+                  Update: {
+                    "description"?: string,"id"?: string,"item_id"?: string,"locale"?: string,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "service_translations_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "services"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"services": {
+                  Row: {
+                    "created_at": string,"display_order": number,"icon": string,"id": string,"image_path": string | null,"is_featured": boolean,"is_published": boolean,"slug": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"display_order"?: number,"icon"?: string,"id"?: string,"image_path"?: string | null,"is_featured"?: boolean,"is_published"?: boolean,"slug": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"display_order"?: number,"icon"?: string,"id"?: string,"image_path"?: string | null,"is_featured"?: boolean,"is_published"?: boolean,"slug"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"site_settings": {
                   Row: {
                     "id": string,"is_public": boolean,"setting_key": string,"setting_value": NonNullable<Json>,"updated_at": string
@@ -81,6 +507,66 @@ isOneToOne: false
                   }
                   Update: {
                     "id"?: string,"is_public"?: boolean,"setting_key"?: string,"setting_value"?: NonNullable<Json>,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"special_offer_translations": {
+                  Row: {
+                    "description": string,"id": string,"item_id": string,"locale": string,"terms": string,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "description"?: string,"id"?: string,"item_id": string,"locale": string,"terms"?: string,"title"?: string
+                  }
+                  Update: {
+                    "description"?: string,"id"?: string,"item_id"?: string,"locale"?: string,"terms"?: string,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "special_offer_translations_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "special_offers"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"special_offer_vehicles": {
+                  Row: {
+                    "item_id": string,"vehicle_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "item_id": string,"vehicle_id": string
+                  }
+                  Update: {
+                    "item_id"?: string,"vehicle_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "special_offer_vehicles_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "special_offers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "special_offer_vehicles_vehicle_id_fkey"
+      columns: ["vehicle_id"]
+isOneToOne: false
+      referencedRelation: "vehicles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"special_offers": {
+                  Row: {
+                    "created_at": string,"discount_percent": number | null,"display_order": number,"ends_at": string | null,"id": string,"image_path": string | null,"is_featured": boolean,"is_published": boolean,"slug": string,"starts_at": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"discount_percent"?: number | null,"display_order"?: number,"ends_at"?: string | null,"id"?: string,"image_path"?: string | null,"is_featured"?: boolean,"is_published"?: boolean,"slug": string,"starts_at"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"discount_percent"?: number | null,"display_order"?: number,"ends_at"?: string | null,"id"?: string,"image_path"?: string | null,"is_featured"?: boolean,"is_published"?: boolean,"slug"?: string,"starts_at"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -165,17 +651,29 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "is_admin":
+            "analytics_report":
+{ Args: { "p_from": string,"p_to": string }; Returns: Json
+                           },
+"is_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"reorder_content":
+{ Args: { "p_collection": string,"p_ids": (string)[] }; Returns: undefined
                            },
 "reorder_items":
 { Args: { "p_ids": (string)[],"p_table": string }; Returns: undefined
+                           },
+"save_content":
+{ Args: { "p_collection": string,"p_id": string,"p_item": Json,"p_links"?: Json,"p_translations"?: Json }; Returns: string
                            },
 "save_vehicle":
 { Args: { "p_id": string,"p_translations": Json,"p_vehicle": Json }; Returns: string
                            },
 "set_primary_vehicle_image":
 { Args: { "p_image_id": string }; Returns: undefined
+                           },
+"track_event":
+{ Args: { "p_content_slug": string,"p_content_type": string,"p_country": string,"p_device": string,"p_event": string,"p_fingerprint": string,"p_locale": string,"p_path": string,"p_referrer": string }; Returns: undefined
                            }
           }
           Enums: {

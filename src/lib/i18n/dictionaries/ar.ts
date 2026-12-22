@@ -1,11 +1,13 @@
+import content from "./content-ar";
 import type { Dictionary } from "./tr";
 
 const ar: Dictionary = {
+  content,
   nav: {
     home: "الرئيسية",
     fleet: "سياراتنا",
     about: "من نحن",
-    contact: "اتصل بنا",
+    contact: "تواصل معنا",
     whatsapp: "واتساب",
     menu: "فتح القائمة",
     close: "إغلاق القائمة",

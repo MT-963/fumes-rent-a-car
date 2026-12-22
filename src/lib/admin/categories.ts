@@ -1,13 +1,13 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { isMissingTable } from "@/lib/supabase/errors";
 import type { Database } from "@/lib/supabase/database.types";
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n";
 
 export type Category = Database["public"]["Tables"]["vehicle_categories"]["Row"];
 
-/** PostgREST / Postgres codes for "this table does not exist yet". */
-export const isMissingTable = (code: string | undefined) => code === "PGRST205" || code === "42P01";
+export { isMissingTable };
 
 /** Categories from the database, or null while the categories migration is not applied. */
 export async function listCategories(supabase: SupabaseClient<Database>): Promise<Category[] | null> {

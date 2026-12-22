@@ -1,4 +1,6 @@
+import content from "./content-tr";
 const tr = {
+  content,
   nav: {
     home: "Ana Sayfa",
     fleet: "Araçlarımız",

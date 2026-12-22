@@ -1,4 +1,6 @@
+import cms from "./cms-tr";
 const adminTr = {
+  cms,
   brand: "Yönetim Paneli",
   nav: {
     dashboard: "Genel Bakış",

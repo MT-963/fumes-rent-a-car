@@ -1,6 +1,8 @@
+import cms from "./cms-en";
 import type { AdminDictionary } from "./tr";
 
 const adminEn: AdminDictionary = {
+  cms,
   brand: "Admin Panel",
   nav: {
     dashboard: "Overview",

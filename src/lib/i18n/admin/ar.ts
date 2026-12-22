@@ -1,6 +1,8 @@
+import cms from "./cms-ar";
 import type { AdminDictionary } from "./tr";
 
 const adminAr: AdminDictionary = {
+  cms,
   brand: "لوحة الإدارة",
   nav: {
     dashboard: "نظرة عامة",

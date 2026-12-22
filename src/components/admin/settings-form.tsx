@@ -54,7 +54,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
 
   return (
     <div className="grid gap-6 xl:grid-cols-2">
-      <Card title={t.settings.general}>
+      <Card id="general" title={t.settings.general}>
         <div className="space-y-5">
           <Field label={t.settings.companyName} htmlFor="companyName" error={err("general.companyName")}>
             <Input id="companyName" value={s.general.companyName} onChange={(e) => patch("general", { companyName: e.target.value })} maxLength={80} />
@@ -74,7 +74,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
         {saveBar("general")}
       </Card>
 
-      <Card title={t.settings.contact}>
+      <Card id="contact" title={t.settings.contact}>
         <div className="space-y-5">
           <Field label={t.settings.whatsapp} htmlFor="wa" hint={t.settings.whatsappHint} error={err("contact.whatsappNumber")}>
             <Input id="wa" dir="ltr" inputMode="numeric" value={s.contact.whatsappNumber} onChange={(e) => patch("contact", { whatsappNumber: e.target.value.replace(/[^\d]/g, "") })} />
@@ -107,7 +107,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
         {saveBar("contact")}
       </Card>
 
-      <Card title={t.settings.social} description={t.settings.socialHint}>
+      <Card id="social" title={t.settings.social} description={t.settings.socialHint}>
         <div className="grid gap-5 sm:grid-cols-2">
           {(Object.keys(s.social) as (keyof SiteSettings["social"])[]).map((k) => (
             <Field key={k} label={k === "x" ? "X (Twitter)" : k[0].toUpperCase() + k.slice(1)} htmlFor={`social-${k}`} error={err(`social.${k}`)}>
@@ -118,7 +118,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
         {saveBar("social")}
       </Card>
 
-      <Card title={t.settings.seo}>
+      <Card id="seo" title={t.settings.seo}>
         <div className="space-y-5">
           <Field label={t.settings.siteUrl} htmlFor="siteUrl" hint={t.settings.siteUrlHint} error={err("seo.siteUrl")}>
             <Input id="siteUrl" type="url" dir="ltr" placeholder="https://" value={s.seo.siteUrl} onChange={(e) => patch("seo", { siteUrl: e.target.value })} />

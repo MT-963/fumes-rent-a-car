@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
+import type { MenuLink } from "./menus";
 import { usePageWhatsAppUrl } from "./page-whatsapp";
 import { LanguageSwitcher } from "./language-switcher";
 import { WhatsAppIcon } from "@/components/icons/brand";
@@ -25,11 +26,13 @@ type NavLabels = {
 type Props = {
   locale: Locale;
   labels: NavLabels;
+  navLabels: { main: string; mobile: string };
+  links: MenuLink[];
   logoUrl: string | null;
   companyName: string;
 };
 
-export function Header({ locale, labels, logoUrl, companyName }: Props) {
+export function Header({ locale, labels, navLabels, links, logoUrl, companyName }: Props) {
   const pathname = usePathname();
   const whatsappUrl = usePageWhatsAppUrl();
   const [scrolled, setScrolled] = useState(false);
@@ -59,12 +62,6 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
     };
   }, [open]);
 
-  const links = [
-    { href: `/${locale}`, label: labels.home, exact: true },
-    { href: `/${locale}/vehicles`, label: labels.fleet },
-    { href: `/${locale}/about`, label: labels.about },
-    { href: `/${locale}/contact`, label: labels.contact },
-  ];
   const isActive = (href: string, exact?: boolean) =>
     exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
@@ -87,15 +84,15 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
           <Logo variant="white" logoUrl={logoUrl} alt="" priority className={cn("absolute inset-0 transition-opacity duration-300 ease-out", solid ? "opacity-0" : "opacity-100")} />
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-10">
+        <nav aria-label={navLabels.main} className="hidden xl:block">
+          <ul className="flex items-center gap-7 2xl:gap-9">
             {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
                   aria-current={isActive(l.href, l.exact) ? "page" : undefined}
                   className={cn(
-                    "relative py-2 text-[0.9rem] font-medium transition-colors",
+                    "relative py-2 text-[0.9rem] whitespace-nowrap font-medium transition-colors",
                     "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 rtl:after:origin-right",
                     "duration-300 hover:after:scale-x-100",
                     isActive(l.href, l.exact) && "after:scale-x-100",
@@ -109,7 +106,7 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-6 lg:flex">
+        <div className="hidden items-center gap-5 xl:flex">
           <Suspense fallback={null}>
             <LanguageSwitcher current={locale} label={labels.language} tone={solid ? "dark" : "light"} />
           </Suspense>
@@ -127,7 +124,7 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
           </a>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <a
             href={whatsappUrl}
             target="_blank"
@@ -158,10 +155,10 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-white lg:hidden"
+            className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-white lg:top-20 xl:hidden"
           >
             <div className="container-x flex min-h-full flex-col pt-8 pb-10">
-              <nav aria-label="Mobile">
+              <nav aria-label={navLabels.mobile}>
                 <ul className="flex flex-col">
                   {links.map((l, i) => (
                     <motion.li
@@ -176,7 +173,7 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
                         onClick={() => setOpen(false)}
                         aria-current={isActive(l.href, l.exact) ? "page" : undefined}
                         className={cn(
-                          "flex items-center justify-between py-5 text-[1.65rem] font-medium",
+                          "flex items-center justify-between py-4 text-2xl font-medium",
                           isActive(l.href, l.exact) ? "text-coal underline decoration-gold decoration-2 underline-offset-8" : "text-coal",
                         )}
                       >

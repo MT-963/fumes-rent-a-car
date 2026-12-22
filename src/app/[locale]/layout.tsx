@@ -5,17 +5,20 @@ import "../globals.css";
 import { isLocale, locales, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n";
 import { getPageContent, getSiteSettings, getVehicles, assetUrl } from "@/lib/data/public";
+import { getSections } from "@/lib/data/content";
 import { buildMetadata, getSiteUrl, jsonLd } from "@/lib/seo";
 import { ORIGINAL_LOGO } from "@/components/site/logo";
 import { PageWhatsAppProvider } from "@/components/site/page-whatsapp";
+import { siteMenus } from "@/components/site/menus";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
 import { MotionProvider } from "@/components/site/motion-provider";
 
-// Static HTML, refreshed hourly and immediately after any admin change.
+// Static HTML, refreshed immediately after any admin change and at least every five
+// minutes, so scheduled articles appear and ended offers disappear on time.
 export const dynamic = "force-static";
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -39,14 +42,17 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!isLocale(locale)) notFound();
 
   const dict = getDictionary(locale);
-  const [settings, footer, siteUrl, vehicles] = await Promise.all([
+  const [settings, footer, siteUrl, vehicles, sections] = await Promise.all([
     getSiteSettings(),
     getPageContent("footer", locale),
     getSiteUrl(),
     getVehicles(locale),
+    getSections(locale),
   ]);
   const logoUrl = assetUrl(settings.general.logoPath);
   const { social, contact, general } = settings;
+  const wa = dict.content.whatsapp;
+  const menus = siteMenus(locale, dict, sections);
 
   const organization = {
     "@context": "https://schema.org",
@@ -83,10 +89,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {dict.nav.skipToContent}
         </a>
         <MotionProvider>
-          <PageWhatsAppProvider number={contact.whatsappNumber} messages={dict.whatsapp} vehicles={Object.fromEntries(vehicles.map((v) => [v.slug, v.name]))}>
+          <PageWhatsAppProvider number={contact.whatsappNumber} messages={dict.whatsapp} vehicles={Object.fromEntries(vehicles.map((v) => [v.slug, v.name]))}
+            sections={{ faq: wa.faq, services: wa.services, blog: wa.blog, destinations: wa.destinations, offers: wa.offers, compare: wa.compare, "find-my-car": wa.find, gallery: wa.gallery }}>
           <Header
             locale={locale}
             labels={dict.nav}
+            navLabels={dict.content.nav}
+            links={menus.main}
             logoUrl={logoUrl}
             companyName={general.companyName}
           />
@@ -98,6 +107,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             dict={dict}
             settings={settings}
             content={footer}
+            links={menus.footer}
             logoUrl={logoUrl}
           />
           <FloatingWhatsApp label={dict.whatsapp.floating} />
