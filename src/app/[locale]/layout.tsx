@@ -9,6 +9,7 @@ import { getSections } from "@/lib/data/content";
 import { buildMetadata, getSiteUrl, jsonLd } from "@/lib/seo";
 import { ORIGINAL_LOGO } from "@/components/site/logo";
 import { PageWhatsAppProvider } from "@/components/site/page-whatsapp";
+import { CompareTray } from "@/components/compare/compare-tray";
 import { siteMenus } from "@/components/site/menus";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
@@ -51,6 +52,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   ]);
   const logoUrl = assetUrl(settings.general.logoPath);
   const { social, contact, general } = settings;
+  const vehicleNames = Object.fromEntries(vehicles.map((v) => [v.slug, v.name]));
   const wa = dict.content.whatsapp;
   const menus = siteMenus(locale, dict, sections);
 
@@ -89,7 +91,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {dict.nav.skipToContent}
         </a>
         <MotionProvider>
-          <PageWhatsAppProvider number={contact.whatsappNumber} messages={dict.whatsapp} vehicles={Object.fromEntries(vehicles.map((v) => [v.slug, v.name]))}
+          <PageWhatsAppProvider number={contact.whatsappNumber} messages={dict.whatsapp} vehicles={vehicleNames}
             sections={{ faq: wa.faq, services: wa.services, blog: wa.blog, destinations: wa.destinations, offers: wa.offers, compare: wa.compare, "find-my-car": wa.find, gallery: wa.gallery }}>
           <Header
             locale={locale}
@@ -110,6 +112,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             links={menus.footer}
             logoUrl={logoUrl}
           />
+          <CompareTray locale={locale} vehicles={vehicleNames} t={dict.content.compare} />
           <FloatingWhatsApp label={dict.whatsapp.floating} />
           </PageWhatsAppProvider>
         </MotionProvider>

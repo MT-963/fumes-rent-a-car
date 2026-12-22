@@ -1,12 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Armchair, Clock, Headset, Mail, MapPin, MessagesSquare, ShieldCheck, Smile } from "lucide-react";
+import { ArrowRight, Clock, Mail, MapPin } from "lucide-react";
 import { isLocale, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n";
-import { assetUrl, getCategoryNames, getFeaturedVehicles, getPageContent, getSiteSettings } from "@/lib/data/public";
+import { assetUrl, getCategoryNames, getFeaturedVehicles, getPageContent, getSiteSettings, getVehicles } from "@/lib/data/public";
 import { buildWhatsAppUrl, pageWhatsAppMessage } from "@/lib/whatsapp";
 import { Hero } from "@/components/home/hero";
+import { getDestinations, getFaqs, getOffers, getPosts, getReviews, getServices } from "@/lib/data/content";
+import { Accordion } from "@/components/content/accordion";
+import { Carousel } from "@/components/content/carousel";
+import { DestinationCard } from "@/components/content/destination-card";
+import { OfferCard } from "@/components/content/offer-card";
+import { PostCard } from "@/components/content/post-card";
+import { ReviewCard } from "@/components/content/review-card";
+import { ServiceIcon } from "@/components/content/service-icon";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Reveal } from "@/components/site/reveal";
 import { HorizonField } from "@/components/site/horizon-field";
@@ -17,19 +25,31 @@ import { WhatsAppIcon } from "@/components/icons/brand";
 
 /** Its photo faces the other way, which leaves the right side free for Arabic text. */
 const RTL_HERO_SLUG = "hyundai-bayon";
-const whyIcons = [ShieldCheck, Armchair, MessagesSquare, Headset, Smile];
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
   const dict = getDictionary(locale);
-  const [content, settings, featured, categories] = await Promise.all([
+  const c = dict.content;
+  const [content, settings, featured, categories, vehicles, services, offers, destinations, reviews, posts, faqs] = await Promise.all([
     getPageContent("home", locale),
     getSiteSettings(),
     getFeaturedVehicles(locale, 6),
     getCategoryNames(locale),
+    getVehicles(locale),
+    getServices(locale),
+    getOffers(locale),
+    getDestinations(locale),
+    getReviews(locale),
+    getPosts(locale),
+    getFaqs(locale),
   ]);
+  const vehicleCount = vehicles.length;
+  const benefits = services.filter((x) => x.featured).slice(0, 6);
+  const homeOffers = offers.filter((x) => x.featured).slice(0, 2);
+  const homeDestinations = destinations.filter((x) => x.featured).slice(0, 9);
+  const homeFaqs = faqs.filter((x) => x.featured).slice(0, 7);
   const { contact } = settings;
   const whatsappUrl = buildWhatsAppUrl(contact.whatsappNumber, pageWhatsAppMessage(dict, "home"));
   const withPhoto = featured.filter((v) => v.primaryImage);
@@ -37,7 +57,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const heroVehicle = settings.general.heroImagePath ? null : (rtlHero ?? withPhoto[0] ?? null);
   const heroImage = assetUrl(settings.general.heroImagePath) ?? heroVehicle?.primaryImage?.url ?? null;
   // A second car from the fleet, so the page does not repeat the hero photo.
-  const aboutVehicle = withPhoto.at(-1) ?? null;
+  const finderVehicle = withPhoto.at(-1) ?? null;
   const labels = vehicleLabels(dict, categories);
   const hours = contact.workingHours[locale];
 
@@ -45,8 +65,19 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <>
       <Hero content={content.hero} imageUrl={heroImage} fleetHref={`/${locale}/vehicles`} whatsappUrl={whatsappUrl} />
 
+      {/* Confirmed benefits, managed under Services */}
+      {benefits.length > 0 && (
+        <section aria-label={c.services.title} className="border-b border-coal/8 bg-white">
+          <ul className="container-x grid grid-cols-2 gap-x-6 gap-y-5 py-8 md:flex md:justify-between md:py-9">
+            {benefits.map((b) => (
+              <li key={b.id} className="flex items-center gap-3 text-sm font-semibold md:text-[0.95rem]"><ServiceIcon name={b.icon} className="size-6 shrink-0 stroke-[1.4] text-gold" />{b.title}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Featured vehicles */}
-      <section id="fleet" className="scroll-mt-20 bg-soft py-24 md:py-32">
+      <section id="fleet" className="scroll-mt-20 bg-soft py-20 md:py-28">
         <div className="container-x">
           <SectionHeading
             eyebrow={content.fleet.eyebrow}
@@ -76,106 +107,117 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      {/* Service highlights */}
-      <section className="bg-white py-24 md:py-32">
-        <div className="container-x">
-          <SectionHeading eyebrow={content.services.eyebrow} title={content.services.title} description={content.services.description} />
-          <ul className="mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
-            {content.services.items.map((it, i) => (
-              <Reveal as="li" key={i} delay={i * 0.08} className="border-t border-coal/12 pt-8">
-                <h3 className="font-display text-xl">{it.title}</h3>
-                <p className="mt-3 max-w-sm leading-relaxed text-muted">{it.description}</p>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Why choose FUMES */}
-      <section id="why" className="scroll-mt-20 bg-mist py-24 md:py-32">
-        <div className="container-x grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-36">
-              <SectionHeading eyebrow={content.why.eyebrow} title={content.why.title} description={content.why.description} />
+      {/* Find my car */}
+      {vehicleCount > 1 && (
+        <section className="bg-white py-20 md:py-28">
+          <div className="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+            <div className="relative aspect-[16/10] overflow-hidden bg-mist max-lg:order-last">
+              {finderVehicle?.primaryImage ? <Image src={finderVehicle.primaryImage.url} alt={finderVehicle.name} fill sizes="(min-width: 1024px) 45vw, 100vw" quality={80} className="object-cover" /> : <HorizonField />}
+            </div>
+            <div>
+              <SectionHeading title={c.find.homeTitle} description={c.find.homeText} />
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href={`/${locale}/find-my-car`} className={buttonClasses("gold", "lg")}>{c.find.start}<ArrowRight className="flip-rtl size-4" /></Link>
+                <Link href={`/${locale}/compare`} className={buttonClasses("line", "lg")}>{c.compare.title}</Link>
+              </div>
             </div>
           </div>
-          <ul className="divide-y divide-coal/12 border-y border-coal/12 lg:col-span-7">
-            {content.why.items.map((it, i) => {
-              const Icon = whyIcons[i] ?? ShieldCheck;
-              return (
-                <Reveal as="li" key={i} className="flex gap-6 py-8 md:gap-8">
-                  <Icon className="mt-0.5 size-6 shrink-0 stroke-[1.5] text-gold" aria-hidden />
-                  <div>
-                    <h3 className="text-lg font-semibold">{it.title}</h3>
-                    <p className="mt-2 leading-relaxed text-muted">{it.description}</p>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* About */}
-      <section className="bg-white">
-        <div className="grid lg:grid-cols-2">
-          <div className="relative aspect-[4/3] overflow-hidden bg-mist lg:aspect-auto lg:min-h-[36rem]">
-            {aboutVehicle?.primaryImage ? (
-              <Image src={aboutVehicle.primaryImage.url} alt={aboutVehicle.name} fill sizes="(min-width: 1024px) 50vw, 100vw" quality={80} className="object-cover" />
-            ) : (
-              <HorizonField />
-            )}
-          </div>
-          <div className="px-5 py-20 md:px-10 lg:px-20 lg:py-32">
-            <SectionHeading eyebrow={content.about.eyebrow} title={content.about.title} />
-            <Reveal delay={0.1}>
-              <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-muted">
-                {content.about.body.split(/\n{2,}/).map((p, i) => (
-                  <p key={i}>{p}</p>
+      {/* Services from the database, or the texts of the page editor until some are published */}
+      <section className="bg-mist py-20 md:py-28">
+        <div className="container-x">
+          {services.length > 0 ? (
+            <>
+              <SectionHeading title={c.services.homeTitle} action={<Link href={`/${locale}/services`} className={buttonClasses("line", "md")}>{c.services.all}<ArrowRight className="flip-rtl size-4" /></Link>} />
+              <ul className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                {services.slice(0, 6).map((s, i) => (
+                  <Reveal as="li" key={s.id} delay={(i % 3) * 0.06} className="border-t border-coal/15 pt-6">
+                    <h3 className="text-lg font-semibold">{s.title}</h3>
+                    <p className="mt-2 leading-relaxed text-muted">{s.description}</p>
+                  </Reveal>
                 ))}
-              </div>
-              <Link href={`/${locale}/about`} className={buttonClasses("line", "md", "mt-10")}>
-                {dict.nav.about}
-                <ArrowRight className="flip-rtl size-4" />
-              </Link>
-            </Reveal>
+              </ul>
+            </>
+          ) : (
+            <>
+              <SectionHeading eyebrow={content.services.eyebrow} title={content.services.title} description={content.services.description} />
+              <ul className="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
+                {content.services.items.map((it, i) => (
+                  <Reveal as="li" key={i} delay={i * 0.08} className="border-t border-coal/12 pt-8">
+                    <h3 className="font-display text-xl">{it.title}</h3>
+                    <p className="mt-3 max-w-sm leading-relaxed text-muted">{it.description}</p>
+                  </Reveal>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      </section>
+
+      {homeOffers.length > 0 && (
+        <section className="bg-white py-20 md:py-28">
+          <div className="container-x">
+            <SectionHeading title={c.offers.homeTitle} />
+            <div className="mt-12 space-y-14">
+              {homeOffers.map((o) => <OfferCard key={o.id} offer={o} vehicles={vehicles} locale={locale} dict={dict} whatsappNumber={contact.whatsappNumber} />)}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* How it works */}
-      <section className="bg-soft py-24 md:py-32">
-        <div className="container-x">
-          <SectionHeading eyebrow={content.how.eyebrow} title={content.how.title} />
-          <ol className="mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
-            {content.how.steps.map((s, i) => (
-              <Reveal as="li" key={i} delay={i * 0.08}>
-                <span className="font-display text-5xl text-gold" dir="ltr">{i + 1}</span>
-                <h3 className="mt-6 text-xl font-semibold">{s.title}</h3>
-                <p className="mt-3 max-w-sm leading-relaxed text-muted">{s.description}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
+      {homeDestinations.length > 0 && (
+        <section className="overflow-hidden bg-white py-20 md:py-28">
+          <div className="container-x">
+            <SectionHeading title={c.destinations.homeTitle} description={c.destinations.description} action={<Link href={`/${locale}/destinations`} className={buttonClasses("line", "md")}>{c.destinations.all}<ArrowRight className="flip-rtl size-4" /></Link>} />
+            <div className="mt-12">
+              <Carousel label={c.destinations.homeTitle} previous={c.common.previous} next={c.common.next} itemClass="w-[78vw] sm:w-[44vw] lg:w-[calc((100%-4rem)/3)]">
+                {homeDestinations.map((d) => <DestinationCard key={d.id} destination={d} locale={locale} t={c.destinations} />)}
+              </Carousel>
+            </div>
+          </div>
+        </section>
+      )}
 
-      {/* Customer experience: the one dark section before the footer */}
-      <section className="on-dark bg-night py-24 text-white md:py-28">
-        <div className="container-x">
-          <SectionHeading tone="dark" eyebrow={content.trust.eyebrow} title={content.trust.title} />
-          <ul className="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
-            {content.trust.items.map((it, i) => (
-              <Reveal as="li" key={i} delay={i * 0.08} className="border-t border-white/20 pt-8">
-                <h3 className="text-lg font-semibold">{it.title}</h3>
-                <p className="mt-3 max-w-sm leading-relaxed text-white/75">{it.description}</p>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {reviews.length > 0 && (
+        <section className="overflow-hidden bg-soft py-20 md:py-28">
+          <div className="container-x">
+            <SectionHeading title={c.reviews.homeTitle} />
+            <div className="mt-12">
+              <Carousel label={c.reviews.homeTitle} previous={c.common.previous} next={c.common.next} itemClass="w-[82vw] sm:w-[60vw] lg:w-[calc((100%-4rem)/3)]">
+                {reviews.map((r) => <ReviewCard key={r.id} review={r} locale={locale} t={c.reviews} />)}
+              </Carousel>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {posts.length > 0 && (
+        <section className="bg-soft py-20 md:py-28">
+          <div className="container-x">
+            <SectionHeading title={c.blog.homeTitle} action={<Link href={`/${locale}/blog`} className={buttonClasses("line", "md")}>{c.blog.all}<ArrowRight className="flip-rtl size-4" /></Link>} />
+            <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {posts.slice(0, 3).map((p) => <li key={p.id}><PostCard post={p} locale={locale} t={c.blog} /></li>)}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {homeFaqs.length > 0 && (
+        <section className="bg-white py-20 md:py-28">
+          <div className="container-x grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <SectionHeading title={c.faq.homeTitle} />
+              <Link href={`/${locale}/faq`} className={buttonClasses("line", "md", "mt-8")}>{c.faq.all}<ArrowRight className="flip-rtl size-4" /></Link>
+            </div>
+            <Accordion className="lg:col-span-8" items={homeFaqs} />
+          </div>
+        </section>
+      )}
 
       {/* Contact */}
-      <section id="contact" className="relative overflow-hidden bg-white py-24 md:py-32">
+      <section id="contact" className="relative overflow-hidden bg-mist py-20 md:py-28">
         <div className="container-x grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionHeading title={content.cta.title} description={content.cta.description} />

@@ -6,6 +6,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { fmt, formatPrice } from "@/lib/i18n/format";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/icons/brand";
+import { CompareButton } from "@/components/compare/compare-button";
 import { VehicleSpecRow } from "./vehicle-specs";
 import { VehicleImagePlaceholder } from "./vehicle-image-placeholder";
 import type { VehicleLabels } from "./labels";
@@ -73,6 +74,7 @@ export function VehicleCard({ vehicle, locale, labels, whatsappNumber, priority 
           ) : (
             <span />
           )}
+          <CompareButton slug={vehicle.slug} name={vehicle.name} labels={labels.compare} className="relative z-10 -my-2.5" />
         </div>
 
         <div className="relative z-10 mt-5 grid grid-cols-[1fr_auto] gap-2 border-t border-coal/12 pt-5">

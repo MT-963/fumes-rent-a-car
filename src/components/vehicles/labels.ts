@@ -11,6 +11,7 @@ export function vehicleLabels(dict: Dictionary, categories: Record<string, strin
     viewDetails: dict.common.viewDetails,
     inquire: dict.common.inquire,
     perDay: dict.common.perDay,
+    compare: { add: dict.content.compare.add, added: dict.content.compare.added, remove: dict.content.compare.remove, max: dict.content.compare.max },
     whatsappTemplate: dict.whatsapp.vehicle,
   };
 }

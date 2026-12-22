@@ -103,7 +103,8 @@ export function ContentEditor({ content, defaults }: { content: Content; default
   const root = value as { [k: string]: Json };
   const topLevel =
     page === "home"
-      ? Object.entries(root).map(([k, child]) => render(child, [k], (n) => update({ ...root, [k]: n })))
+      ? // "about" is no longer shown on the homepage; its saved text is kept.
+        Object.entries(root).filter(([k]) => k !== "about").map(([k, child]) => render(child, [k], (n) => update({ ...root, [k]: n })))
       : <Card>{render(root, [], update)}</Card>;
 
   return (

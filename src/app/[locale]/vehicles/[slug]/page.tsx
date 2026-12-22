@@ -11,6 +11,7 @@ import { buildWhatsAppUrl, vehicleWhatsAppMessage } from "@/lib/whatsapp";
 import { VehicleGallery } from "@/components/vehicles/vehicle-gallery";
 import { VehicleCard } from "@/components/vehicles/vehicle-card";
 import { vehicleLabels } from "@/components/vehicles/labels";
+import { CompareButton } from "@/components/compare/compare-button";
 import { Reveal } from "@/components/site/reveal";
 import { WhatsAppIcon } from "@/components/icons/brand";
 import { buttonClasses } from "@/components/ui/button";
@@ -193,6 +194,7 @@ export default async function VehicleDetailPage({ params }: PageProps<"/[locale]
                     <WhatsAppIcon className="size-5" />
                     {dict.common.inquire}
                   </a>
+                  <CompareButton slug={vehicle.slug} name={vehicle.name} labels={labels.compare} className="mt-3" />
                 </div>
               </div>
             </aside>
