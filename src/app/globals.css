@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* Agent skills and docs for them are not app code: keep their class names out of the CSS. */
+@source not "../../.claude";
+@source not "../../.agents";
 
 /* ==========================================================================
    FUMES design tokens
