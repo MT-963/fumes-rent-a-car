@@ -8,21 +8,21 @@ export function LegalPage({ content, draftNotice }: { content: LegalContent; dra
   return (
     <>
       <PageHero title={content.title} />
-      <section className="bg-ink py-16 md:py-24">
+      <section className="bg-white py-16 md:py-24">
         <div className="container-x max-w-3xl">
           {content.needsReview && (
-            <div role="note" className="mb-10 flex gap-3 border border-gold/50 bg-gold-soft/40 p-4 text-sm">
-              <TriangleAlert className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+            <div role="note" className="mb-10 flex gap-3 border border-gold/60 bg-gold/10 p-4 text-sm">
+              <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
               <p>{draftNotice}</p>
             </div>
           )}
-          <div className="prose-fumes text-slate">
+          <div className="prose-fumes text-muted">
             {blocks.map((block, i) => {
               const [first, ...rest] = block.split("\n");
               if (rest.length && first.length < 80) {
                 return (
                   <div key={i}>
-                    <h2 className="text-ivory">{first}</h2>
+                    <h2 className="text-coal">{first}</h2>
                     <p className="whitespace-pre-line">{rest.join("\n")}</p>
                   </div>
                 );

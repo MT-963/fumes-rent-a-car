@@ -11,7 +11,7 @@ const items = [
 ] as const;
 
 /** Renders only the networks the admin configured. */
-export function SocialLinks({ social }: { social: SocialSettings }) {
+export function SocialLinks({ social, tone = "light" }: { social: SocialSettings; tone?: "light" | "dark" }) {
   const configured = items.filter((i) => social[i.key]);
   if (!configured.length) return null;
   return (
@@ -23,7 +23,7 @@ export function SocialLinks({ social }: { social: SocialSettings }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className="flex size-10 items-center justify-center rounded-xs border border-ivory/15 text-ivory/70 transition-colors hover:border-gold hover:text-gold"
+            className={`flex size-10 items-center justify-center rounded-xs border transition-colors hover:border-gold ${tone === "dark" ? "border-white/25 text-white/80 hover:text-white" : "border-coal/20 text-muted hover:text-coal"}`}
           >
             <Icon className="size-4" />
           </a>

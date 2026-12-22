@@ -71,7 +71,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html
       lang={localeMeta[locale].htmlLang}
       dir={localeMeta[locale].dir}
-      className={fontVariables}
+      className={`${fontVariables} site`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

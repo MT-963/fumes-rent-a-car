@@ -9,7 +9,7 @@ import { buttonClasses } from "@/components/ui/button";
 type Props = { t: Dictionary["contactForm"]; vehicles: string[]; whatsappNumber: string };
 
 const control =
-  "w-full rounded-xs border border-ivory/25 bg-ink px-4 text-base text-ivory outline-none transition-colors placeholder:text-steel focus:border-gold aria-[invalid=true]:border-danger";
+  "w-full rounded-xs border border-coal/20 bg-white px-4 text-base text-coal outline-none transition-colors placeholder:text-muted focus:border-gold aria-[invalid=true]:border-danger";
 
 /** Prepares a WhatsApp message. Nothing is sent to or stored on our server. */
 export function ContactForm({ t, vehicles, whatsappNumber }: Props) {

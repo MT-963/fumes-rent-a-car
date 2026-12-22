@@ -43,7 +43,7 @@ export default async function FleetPage({ params }: PageProps<"/[locale]/vehicle
   return (
     <>
       <PageHero eyebrow={dict.fleet.eyebrow} title={dict.fleet.title} description={dict.fleet.description} />
-      <section className="bg-ink py-12 md:py-16">
+      <section className="bg-soft py-12 md:py-16">
         <div className="container-x">
           <Suspense fallback={<FleetGridSkeleton />}>
             <FleetExplorer

@@ -30,10 +30,10 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
   return (
     <>
       <PageHero eyebrow={settings.general.companyName} title={content.title} description={content.intro} />
-      <section className="bg-ink py-20 md:py-28">
+      <section className="bg-white py-20 md:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <div className="prose-fumes text-lg text-slate">
+            <div className="prose-fumes text-lg text-muted">
               {content.body.split(/\n{2,}/).map((p, i) => (
                 <p key={i} className="whitespace-pre-line">{p}</p>
               ))}
@@ -43,14 +43,14 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               {dict.contactPage.whatsappButton}
             </a>
           </Reveal>
-          <ul className="space-y-px bg-ivory/10 lg:col-span-5">
+          <ul className="divide-y divide-coal/12 border border-coal/12 bg-white lg:col-span-5">
             {content.values.map((v, i) => {
               const Icon = icons[i] ?? BadgeCheck;
               return (
-                <Reveal as="li" key={i} delay={i * 0.08} className="bg-ink p-8">
+                <Reveal as="li" key={i} delay={i * 0.08} className="bg-white p-8">
                   <Icon className="size-7 stroke-[1.3] text-gold" aria-hidden />
                   <h2 className="mt-5 text-lg font-semibold">{v.title}</h2>
-                  <p className="mt-2 leading-relaxed text-slate">{v.description}</p>
+                  <p className="mt-2 leading-relaxed text-muted">{v.description}</p>
                 </Reveal>
               );
             })}

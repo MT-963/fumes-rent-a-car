@@ -5,7 +5,7 @@ export function VehicleImagePlaceholder({ label, className }: { label: string; c
   return (
     <div
       className={cn(
-        "flex h-full w-full flex-col items-center justify-center gap-3 bg-[radial-gradient(120%_80%_at_50%_100%,#2a2d34_0%,#16181d_60%)] text-ivory/30",
+        "flex h-full w-full flex-col items-center justify-center gap-3 bg-mist text-muted",
         className,
       )}
     >
