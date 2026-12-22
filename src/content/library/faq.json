@@ -27,15 +27,35 @@
   "translations": {
    "tr": {
     "question": "FUMES hangi şehirlerde hizmet veriyor?",
-    "answer": "Trabzon ve Rize'de. Araçları Trabzon Havalimanı'nda, Rize-Artvin Havalimanı'nda ve bu iki şehirdeki otellerde teslim ediyor, yine buralarda geri alıyoruz."
+    "answer": "Trabzon ve Rize'de. Araçları Trabzon Havalimanı'nda, Rize-Artvin Havalimanı'nda ve bu iki şehirdeki otellerde günün 24 saati teslim ediyor, yine buralarda geri alıyoruz."
    },
    "ar": {
     "question": "في أي مدن تعمل FUMES؟",
-    "answer": "في طرابزون وريزا. نسلّم السيارات ونستلمها في مطار طرابزون ومطار ريزا-أرتفين وفي الفنادق داخل المدينتين."
+    "answer": "في طرابزون وريزا. نسلّم السيارات ونستلمها على مدار الساعة في مطار طرابزون ومطار ريزا-أرتفين وفي الفنادق داخل المدينتين."
    },
    "en": {
     "question": "Where does FUMES operate?",
-    "answer": "In Trabzon and Rize. We hand cars over and take them back at Trabzon Airport, at Rize-Artvin Airport and at hotels in both cities."
+    "answer": "In Trabzon and Rize. We hand cars over and take them back 24 hours a day at Trabzon Airport, at Rize-Artvin Airport and at hotels in both cities."
+   }
+  }
+ },
+ {
+  "key": "delivery-cost",
+  "category": "general",
+  "reviewStatus": "fact_check",
+  "featured": true,
+  "translations": {
+   "tr": {
+    "question": "Araç teslimatı ücretli mi?",
+    "answer": "Trabzon ve Rize-Artvin havalimanlarına teslimat ücretsiz. Otele teslimatta ücret, otelin ofisimize uzaklığına göre hesaplanıyor. Otelin adını yazın, tutarı teklife ekleyelim."
+   },
+   "ar": {
+    "question": "هل توصيل السيارة مجاني؟",
+    "answer": "التوصيل إلى مطار طرابزون ومطار ريزا-أرتفين مجاني. أما الفندق فتُحسب أجرته على بعده عن مكتبنا. اكتب لنا اسم الفندق لنضيف المبلغ إلى عرض السعر."
+   },
+   "en": {
+    "question": "Is delivery of the car free?",
+    "answer": "Delivery to Trabzon Airport and Rize-Artvin Airport is free. For a hotel we charge according to its distance from our office. Send us the name of the hotel and the quote will include the amount."
    }
   }
  },
@@ -102,40 +122,40 @@
  {
   "key": "minimum-age",
   "category": "driver-requirements",
-  "reviewStatus": "company_confirmation",
-  "featured": false,
+  "reviewStatus": "fact_check",
+  "featured": true,
   "translations": {
    "tr": {
     "question": "Araç kiralamak için en az kaç yaşında olmak gerekiyor?",
-    "answer": "Asgari yaş ve ehliyet süresi araca göre değişebilir. Bize sürücünün yaşını ve ehliyet tarihini yazın, uygun olup olmadığını kiralamadan önce söyleyelim."
+    "answer": "FUMES'te sürücünün en az 25 yaşında, ehliyetinin de en az dört yıllık olması gerekiyor. Ehliyetinizi yeni yenilediyseniz ilk alış tarihini de yazın."
    },
    "ar": {
     "question": "ما أقل عمر لاستئجار سيارة؟",
-    "answer": "قد يختلف الحد الأدنى للعمر ومدة حيازة الرخصة حسب السيارة. اكتب لنا عمر السائق وتاريخ إصدار رخصته لنخبرك قبل الحجز."
+    "answer": "25 سنة، ويجب أن يكون قد مضى على رخصة السائق أربع سنوات على الأقل. إن جددت رخصتك حديثًا فاكتب لنا متى حصلت عليها أول مرة."
    },
    "en": {
     "question": "What is the minimum age to rent a car?",
-    "answer": "The minimum age and the time you must have held a licence can depend on the car. Tell us the driver's age and licence date and we will confirm before you book."
+    "answer": "At FUMES the driver must be at least 25 and must have held a licence for at least four years. If you renewed your card recently, tell us when you first passed."
    }
   }
  },
  {
   "key": "second-driver",
   "category": "driver-requirements",
-  "reviewStatus": "company_confirmation",
+  "reviewStatus": "fact_check",
   "featured": false,
   "translations": {
    "tr": {
     "question": "Aracı eşim de kullanabilir mi?",
-    "answer": "Kullanabilir, ancak adının sözleşmede ek sürücü olarak yazılması gerekir. Sözleşmede adı olmayan birinin direksiyona geçmesi sigorta açısından sorun yaratır. Ek sürücü koşullarını bize yazarak öğrenebilirsiniz."
+    "answer": "Evet, ek ücretle. Adının sözleşmeye ek sürücü olarak yazılması ve aynı şartları karşılaması gerekiyor: en az 25 yaş, en az dört yıllık ehliyet. Sözleşmede adı olmayan biri direksiyona geçerse sigorta geçersiz kalabilir."
    },
    "ar": {
     "question": "هل يستطيع شخص آخر قيادة السيارة معي؟",
-    "answer": "نعم، بشرط كتابة اسمه في العقد سائقًا إضافيًا. قيادة شخص غير مذكور في العقد قد تُسقط التغطية التأمينية. راسلنا لمعرفة شروط السائق الإضافي."
+    "answer": "نعم، مقابل مبلغ إضافي. يُكتب اسمه في العقد سائقًا إضافيًا، وعليه الشرط نفسه: 25 سنة على الأقل ورخصة عمرها أربع سنوات. وقيادة شخص غير مذكور في العقد قد تُسقط التغطية التأمينية."
    },
    "en": {
     "question": "Can a second person drive the car?",
-    "answer": "Yes, if they are named in the contract as an additional driver. Letting anyone else drive can cost you the insurance cover. Ask us about the conditions for an extra driver."
+    "answer": "Yes, for an extra charge. They must be named in the contract as an additional driver and meet the same conditions: at least 25 years old, with a licence held for four years. Letting anyone else drive can cost you the insurance cover."
    }
   }
  },
@@ -147,35 +167,35 @@
   "translations": {
    "tr": {
     "question": "Araç kiralamak için hangi belgeler gerekli?",
-    "answer": "Kimlik ya da pasaport ve geçerli sürücü belgesi. Ehliyetiniz Latin harfleriyle yazılmamışsa 1968 Sözleşmesi'ne uygun uluslararası sürücü belgesi ya da noter onaylı Türkçe tercüme de getirin."
+    "answer": "Kimlik ya da pasaport ve geçerli sürücü belgesi. Yabancı ehliyetin üzerinde İngilizce de yazması gerekiyor. Yazmıyorsa 1968 Sözleşmesi'ne uygun uluslararası sürücü belgesi istiyoruz."
    },
    "ar": {
     "question": "ما الوثائق المطلوبة لاستئجار سيارة؟",
-    "answer": "جواز السفر أو الهوية ورخصة قيادة سارية. وإن كانت الرخصة بغير الحروف اللاتينية فأحضر معها رخصة دولية وفق اتفاقية 1968 أو ترجمة تركية موثقة لدى كاتب العدل."
+    "answer": "جواز السفر أو الهوية ورخصة قيادة سارية مكتوبة بالإنجليزية أيضًا. وإن لم تكن فيها إنجليزية فالرخصة الدولية وفق اتفاقية 1968 شرط."
    },
    "en": {
     "question": "Which documents do I need?",
-    "answer": "Your passport or ID card and a valid driving licence. If the licence is not in the Latin alphabet, also bring an International Driving Permit under the 1968 convention or a notarised Turkish translation."
+    "answer": "Your passport or ID card and a valid driving licence with English on it. If your licence has no English, you also need an International Driving Permit under the 1968 convention."
    }
   }
  },
  {
   "key": "arabic-licence",
   "category": "documents",
-  "reviewStatus": "company_confirmation",
+  "reviewStatus": "fact_check",
   "featured": true,
   "translations": {
    "tr": {
-    "question": "Arapça ehliyet kabul ediliyor mu?",
-    "answer": "Yalnızca Arapça yazılmış bir ehliyeti trafik görevlisi okuyamayabilir. Bu yüzden 1968 Sözleşmesi'ne uygun uluslararası sürücü belgesi ya da noter onaylı Türkçe tercüme getirmenizi öneriyoruz. Emin değilseniz ehliyetinizin fotoğrafını kiralamadan önce gönderin."
+    "question": "Yalnızca Arapça yazılı ehliyet kabul ediliyor mu?",
+    "answer": "Tek başına hayır. FUMES, üzerinde İngilizce olmayan ehliyet için uluslararası sürücü belgesi istiyor ve tercüme bunun yerine geçmiyor. Belge, ehliyetin alındığı ülkede çıkarılıyor, yola çıkmadan hazırlayın."
    },
    "ar": {
     "question": "هل تُقبل الرخصة المكتوبة بالعربية فقط؟",
-    "answer": "قد لا يستطيع شرطي المرور قراءتها، لذلك ننصحك بإحضار رخصة دولية وفق اتفاقية 1968 أو ترجمة تركية موثقة. وإن لم تكن متأكدًا فأرسل لنا صورة الرخصة قبل الحجز."
+    "answer": "لا تكفي وحدها. إذا لم تكن الرخصة مكتوبة بالإنجليزية أيضًا فنشترط معها رخصة دولية، ولا تحل الترجمة محلها. تُستخرج الرخصة الدولية من بلدك، فرتّبها قبل السفر."
    },
    "en": {
     "question": "Is a licence written only in Arabic accepted?",
-    "answer": "A traffic officer may not be able to read it, so we advise bringing a 1968 International Driving Permit or a notarised Turkish translation. If you are unsure, send us a photo of the licence before you book."
+    "answer": "Not on its own. If there is no English on the licence, FUMES requires an International Driving Permit, and a translation does not replace it. The permit is issued in your home country, so arrange it before you travel."
    }
   }
  },
@@ -266,16 +286,16 @@
   "featured": true,
   "translations": {
    "tr": {
-    "question": "FUMES araçları sigortalı mı?",
-    "answer": "Evet, araçlarımızı tam sigortayla kiralıyoruz. Tarihleriniz ve seçtiğiniz araç için kapsamı, varsa muafiyeti ve kapsam dışı durumları teklifle birlikte sorun, yazılı olarak iletelim."
+    "question": "FUMES araçlarında sigorta neyi kapsıyor?",
+    "answer": "Araçlarımızı tam sigortayla kiralıyoruz. Lastik, cam, ayna ve aracın altı bu kapsama girmiyor. Hasarda kiracıya kalan bir pay da var, oranını rezervasyon sırasında anlatıyoruz. Yazılı isteyin."
    },
    "ar": {
-    "question": "هل سيارات FUMES مؤمَّنة؟",
-    "answer": "نعم، نؤجر سياراتنا بتأمين كامل. اطلب منا مع عرض السعر تفاصيل التغطية ومبلغ التحمّل إن وُجد والحالات غير المشمولة للسيارة التي اخترتها، ونرسلها لك كتابةً."
+    "question": "ماذا يشمل تأمين سيارات FUMES؟",
+    "answer": "نؤجر سياراتنا بتأمين كامل، ولا يدخل فيه الإطارات والزجاج والمرايا وأسفل السيارة. وهناك نسبة تحمّل تبقى على المستأجر من قيمة الضرر نشرحها عند الحجز. اطلبها كتابةً."
    },
    "en": {
-    "question": "Are FUMES cars insured?",
-    "answer": "Yes, we rent our cars with full insurance. When you ask for a quote, ask us for the cover, any excess and the exclusions for the car you choose, and we will send them in writing."
+    "question": "What does the insurance on FUMES cars cover?",
+    "answer": "We rent our cars with full insurance. It does not include the tyres, the windows, the mirrors or the underside of the car, and a share of a repair stays with the renter. We explain that share when you book. Ask for it in writing."
    }
   }
  },
@@ -307,15 +327,15 @@
   "translations": {
    "tr": {
     "question": "Bir haftalık Karadeniz gezisinde kaç kilometre yapılır?",
-    "answer": "Trabzon, Sümela, Uzungöl, Rize, Zilkale ve Ayder'i içeren yedi günlük rotamız havalimanına dönüşle birlikte yaklaşık 750 kilometre. Ek geziler ve yemek molaları bunun üstüne gelir."
+    "answer": "Trabzon, Sümela, Uzungöl, Rize, Zilkale ve Ayder'i içeren yedi günlük rotamız havalimanına dönüşle birlikte yaklaşık 720 kilometre. Ek geziler ve yemek molaları bunun üstüne gelir."
    },
    "ar": {
     "question": "كم كيلومترًا سأقطع في أسبوع؟",
-    "answer": "برنامجنا لسبعة أيام بين طرابزون وسوميلا وأوزنجول وريزا وزيل كالي وآيدر يبلغ نحو 750 كيلومترًا مع العودة إلى المطار، من دون الجولات الإضافية."
+    "answer": "برنامجنا لسبعة أيام بين طرابزون وسوميلا وأوزنجول وريزا وزيل كالي وآيدر يبلغ نحو 720 كيلومترًا مع العودة إلى المطار، من دون الجولات الإضافية."
    },
    "en": {
     "question": "How far will I drive in a week?",
-    "answer": "Our seven-day route through Trabzon, Sümela, Uzungöl, Rize, Zilkale and Ayder is about 750 km including the return to the airport. Side trips come on top of that."
+    "answer": "Our seven-day route through Trabzon, Sümela, Uzungöl, Rize, Zilkale and Ayder is about 720 km including the return to the airport. Side trips come on top of that."
    }
   }
  },
@@ -347,15 +367,15 @@
   "translations": {
    "tr": {
     "question": "FUMES depozito alıyor mu?",
-    "answer": "Depozito tutarı araca ve kiralama süresine göre değişebilir. Tarihlerinizi ve seçtiğiniz aracı yazın, tutarı ve nasıl alındığını teklifte açıkça belirtelim."
+    "answer": "Evet. Tutar araca göre değişiyor. Tarihlerinizi ve seçtiğiniz aracı yazın, tutarı ve nasıl alındığını teklifte açıkça belirtelim. Kiralama süresindeki geçiş ücretleri ve trafik cezaları depozitodan düşülür."
    },
    "ar": {
     "question": "هل تطلب FUMES مبلغ تأمين مسترد؟",
-    "answer": "قد يختلف المبلغ حسب السيارة ومدة الإيجار. أرسل لنا التواريخ والسيارة التي اخترتها لنكتب لك المبلغ وطريقة دفعه بوضوح في العرض."
+    "answer": "نعم، ويختلف حسب نوع السيارة. أرسل لنا التواريخ والسيارة التي اخترتها لنكتب لك المبلغ وطريقة دفعه بوضوح في العرض. وتُقتطع منه رسوم الطرق والمخالفات المسجلة خلال مدة إيجارك."
    },
    "en": {
     "question": "Does FUMES take a deposit?",
-    "answer": "The amount can depend on the car and the length of the rental. Send us your dates and the car you want, and the quote will state the amount and how it is taken."
+    "answer": "Yes, and the amount depends on the car. Send us your dates and the car you want, and the quote will state the amount and how it is paid. Tolls and traffic fines from your rental period are taken out of it."
    }
   }
  },
@@ -367,15 +387,15 @@
   "translations": {
    "tr": {
     "question": "Nasıl ödeme yapabilirim?",
-    "answer": "Ödemede esneklik sağlıyoruz. Hangi yöntemle ve hangi para biriminde ödemek istediğinizi yazın, teslimden önce birlikte netleştirelim. Sitemizde online ödeme alınmıyor."
+    "answer": "Kartla ödeyebilirsiniz. Nakit ödemek isterseniz teslimden önce bize yazın. Sitemizde online ödeme alınmıyor."
    },
    "ar": {
     "question": "ما طرق الدفع المتاحة؟",
-    "answer": "نوفر مرونة في الدفع. اكتب لنا الطريقة والعملة التي تفضلهما لنتفق عليهما قبل الاستلام. لا نستقبل أي دفع عبر الموقع."
+    "answer": "يمكنك الدفع بالبطاقة. وإن أردت الدفع نقدًا فراسلنا قبل الاستلام. لا نستقبل أي دفع عبر الموقع."
    },
    "en": {
     "question": "How can I pay?",
-    "answer": "Payment is flexible. Tell us which method and currency you prefer and we will agree on it before handover. The website does not take payments."
+    "answer": "You can pay by card. If you would like to pay in cash, write to us before the handover. The website does not take payments."
    }
   }
  },
@@ -387,15 +407,15 @@
   "translations": {
    "tr": {
     "question": "Teklifin dışında ücret çıkar mı?",
-    "answer": "FUMES gizli ücret eklemiyor. Teklif mesajında fiyata nelerin dahil olduğunu tek tek sorabilirsiniz. Yakıt, varsa trafik cezası ve otoyol geçişi gibi kullanımınıza bağlı kalemler ayrıdır."
+    "answer": "FUMES gizli ücret eklemiyor. Ücretli olanları baştan bilin: otele teslimat, ek sürücü, çocuk koltuğu ve aracı diğer şehirde bırakmak. Bunları isterseniz tutarları teklifte yazar. Yakıt, trafik cezası ve otoyol geçişi kullanımınıza bağlı."
    },
    "ar": {
     "question": "هل توجد رسوم إضافية غير المذكورة في العرض؟",
-    "answer": "لا نضيف رسومًا خفية. ويمكنك أن تسأل في رسالة العرض عن كل ما يشمله السعر. أما الوقود والمخالفات المرورية ورسوم الطرق السريعة إن وُجدت فتعتمد على استخدامك."
+    "answer": "لا نضيف رسومًا خفية. الخدمات المدفوعة هي التوصيل إلى الفندق والسائق الإضافي ومقعد الطفل وإرجاع السيارة في المدينة الأخرى، وإذا طلبت أيًا منها كتبنا قيمته في العرض. أما الوقود والمخالفات ورسوم الطرق السريعة فتعتمد على استخدامك."
    },
    "en": {
     "question": "Will there be charges that were not in the quote?",
-    "answer": "FUMES does not add hidden fees, and you can ask us to list what the price includes. Costs that depend on your use, such as fuel, traffic fines and motorway tolls, are separate."
+    "answer": "FUMES does not add hidden fees. The services that cost extra are hotel delivery, an additional driver, a child seat and returning the car in the other city. If you ask for one, the quote shows its price. Fuel, traffic fines and motorway tolls depend on your use."
    }
   }
  },
@@ -407,15 +427,15 @@
   "translations": {
    "tr": {
     "question": "Rezervasyonumu iptal edersem ne olur?",
-    "answer": "1 Ocak 2027'den itibaren ön ödemeli rezervasyonlar teslime 24 saat kalana kadar ücretsiz iptal edilebiliyor. Son 24 saatte, rezervasyon formunda yazıyorsa en fazla bir günlük kira bedeli kesilebiliyor. Planınız değişirse bize hemen yazın."
+    "answer": "İptal için teslimden en az iki gün önce bize yazın. Ön ödeme yaptıysanız 1 Ocak 2027'den itibaren yönetmelik de geçerli: teslime 24 saat kalana kadar iptal ücretsiz, son 24 saatte rezervasyon formunda yazıyorsa en fazla bir günlük kira bedeli kesilebiliyor."
    },
    "ar": {
-    "question": "ماذا يحدث إذا ألغيت الحجز؟",
-    "answer": "اعتبارًا من 1 يناير 2027 يمكن إلغاء الحجز المدفوع مسبقًا مجانًا حتى 24 ساعة قبل الاستلام. وفي آخر 24 ساعة لا يُخصم أكثر من إيجار يوم واحد، وبشرط أن يكون ذلك مكتوبًا في نموذج الحجز. إذا تغيرت خطتك فأخبرنا فورًا."
+    "question": "كيف ألغي الحجز؟",
+    "answer": "راسلنا قبل موعد الاستلام بيومين على الأقل. وإن كنت قد دفعت مسبقًا فلك أيضًا حق تنص عليه اللائحة اعتبارًا من 1 يناير 2027: الإلغاء مجاني حتى 24 ساعة قبل الاستلام، وبعدها لا يُخصم أكثر من إيجار يوم واحد، وبشرط أن يكون ذلك مكتوبًا في نموذج الحجز."
    },
    "en": {
-    "question": "What happens if I cancel?",
-    "answer": "From 1 January 2027 a prepaid booking can be cancelled free of charge until 24 hours before pickup. In the last 24 hours the charge is one day's rent at most, and only if the booking form says so. Tell us as soon as your plans change."
+    "question": "How do I cancel a booking?",
+    "answer": "Write to us at least two days before pickup. If you paid in advance, the regulation also protects you from 1 January 2027: cancelling is free until 24 hours before pickup, and after that the charge is one day's rent at most, and only if the booking form says so."
    }
   }
  },
@@ -427,15 +447,15 @@
   "translations": {
    "tr": {
     "question": "Aracı havalimanında teslim alabilir miyim?",
-    "answer": "Evet. Trabzon Havalimanı'nda ve Rize-Artvin Havalimanı'nda teslim ediyoruz. Uçuş numaranızı ve iniş saatinizi yazın, buluşma noktasını size mesajla bildirelim."
+    "answer": "Evet, Trabzon Havalimanı'nda ve Rize-Artvin Havalimanı'nda, ücretsiz. Uçuş numaranızı ve iniş saatinizi yazın, buluşma noktasını size mesajla bildirelim."
    },
    "ar": {
     "question": "هل أستلم السيارة في المطار؟",
-    "answer": "نعم، في مطار طرابزون ومطار ريزا-أرتفين. أرسل لنا رقم الرحلة وموعد الهبوط لنكتب لك مكان اللقاء."
+    "answer": "نعم، في مطار طرابزون ومطار ريزا-أرتفين، من دون أجرة توصيل. أرسل لنا رقم الرحلة وموعد الهبوط لنكتب لك مكان اللقاء."
    },
    "en": {
     "question": "Can I collect the car at the airport?",
-    "answer": "Yes, at Trabzon Airport and at Rize-Artvin Airport. Send us your flight number and landing time and we will message you the meeting point."
+    "answer": "Yes, at Trabzon Airport and at Rize-Artvin Airport, with no delivery charge. Send us your flight number and landing time and we will message you the meeting point."
    }
   }
  },
@@ -462,20 +482,20 @@
  {
   "key": "late-flight",
   "category": "airport",
-  "reviewStatus": "company_confirmation",
-  "featured": false,
+  "reviewStatus": "fact_check",
+  "featured": true,
   "translations": {
    "tr": {
     "question": "Uçağım gece iniyor, araç teslim edilir mi?",
-    "answer": "Destek hattımız 7/24 açık. Gece teslimini önceden planlamamız gerekiyor, bu yüzden uçuş numarasını rezervasyon sırasında yazın. Yol yorgunuysanız aracı ertesi sabah otelde teslim almak da mümkün."
+    "answer": "Evet, günün 24 saati teslim ediyoruz. Uçuş numarasını rezervasyon sırasında yazın. Yol yorgunuysanız aracı ertesi sabah otelde teslim almak da mümkün."
    },
    "ar": {
     "question": "تصل رحلتي ليلًا، هل يمكن استلام السيارة؟",
-    "answer": "الدعم لدينا على مدار الساعة، لكن التسليم الليلي يحتاج إلى ترتيب مسبق، فاكتب رقم الرحلة عند الحجز. وإن كنت متعبًا من السفر فيمكنك استلام السيارة صباحًا من الفندق."
+    "answer": "نعم، التسليم والاستلام على مدار الساعة. اكتب رقم الرحلة عند الحجز. وإن كنت متعبًا من السفر فيمكنك استلام السيارة صباحًا من الفندق."
    },
    "en": {
     "question": "My flight lands at night. Can I still get the car?",
-    "answer": "Our support is available 24/7. A night handover has to be planned in advance, so send the flight number when you book. If you are tired after the flight, we can also bring the car to your hotel in the morning."
+    "answer": "Yes, we hand over and take back cars 24 hours a day. Send the flight number when you book. If you are tired after the flight, we can also bring the car to your hotel in the morning."
    }
   }
  },
@@ -607,15 +627,15 @@
   "translations": {
    "tr": {
     "question": "Uzungöl ve Ayder için SUV şart mı?",
-    "answer": "Hayır, ikisine de asfaltla ulaşılıyor. SUV, bagajınız çoksa ya da stabilize yayla yollarına çıkacaksanız rahatlık sağlar. Karda ve bozuk yolda tek başına güvence değildir."
+    "answer": "Hayır, ikisine de asfaltla ulaşılıyor. SUV'un kazandırdığı bagaj alanı ve yüksek oturuş. Karda tek başına güvence değildir, stabilize yayla yollarına da hiçbir aracımızla çıkılamıyor."
    },
    "ar": {
     "question": "هل أحتاج إلى سيارة SUV لأوزنجول وآيدر؟",
-    "answer": "لا، الطريق إليهما معبد. تفيدك سيارة SUV إذا كانت حقائبك كثيرة أو أردت طرق المرتفعات غير المعبدة، لكنها لا تجعل الطريق المغطى بالثلج أو المتضرر آمنًا."
+    "answer": "لا، الطريق إليهما معبد. تفيدك سيارة SUV إذا كانت حقائبك كثيرة أو كنت تفضل الجلسة العالية، لكنها لا تجعل الطريق المغطى بالثلج آمنًا. أما طرق المرتفعات الترابية فممنوعة على جميع سياراتنا."
    },
    "en": {
     "question": "Do I need an SUV for Uzungöl and Ayder?",
-    "answer": "No, both are reached on paved roads. An SUV is more comfortable with a lot of luggage or on gravel plateau roads. It does not make a snowy or damaged road safe."
+    "answer": "No, both are reached on paved roads. An SUV gives you more luggage space and a higher seat. It does not make a snowy road safe, and none of our cars may go on unpaved highland roads."
    }
   }
  },
@@ -642,20 +662,20 @@
  {
   "key": "child-seat",
   "category": "vehicle-selection",
-  "reviewStatus": "company_confirmation",
+  "reviewStatus": "fact_check",
   "featured": true,
   "translations": {
    "tr": {
-    "question": "Çocuk koltuğu zorunlu mu?",
-    "answer": "Boyu 150 santimin ve kilosu 36'nın altındaki çocuklar için uygun çocuk koltuğu zorunlu. Teslimden en az iki gün önce çocuğun yaşını ve kilosunu yazın, uygun koltuğu birlikte ayarlayalım."
+    "question": "Çocuk koltuğu var mı, zorunlu mu?",
+    "answer": "Var, ek ücretli. Boyu 150 santimin ve kilosu 36'nın altındaki çocuklar için uygun koltuk zorunlu. Teslimden en az iki gün önce çocuğun yaşını ve kilosunu yazın."
    },
    "ar": {
-    "question": "هل مقعد الأطفال إلزامي؟",
-    "answer": "نعم، للطفل الذي يقل طوله عن 150 سم ووزنه عن 36 كغ. اكتب لنا عمر الطفل ووزنه قبل الاستلام بيومين على الأقل لنرتب المقعد المناسب."
+    "question": "هل يتوفر مقعد أطفال؟ وهل هو إلزامي؟",
+    "answer": "متوفر بمبلغ إضافي. وهو إلزامي للطفل الذي يقل طوله عن 150 سم ووزنه عن 36 كغ. اكتب لنا عمر الطفل ووزنه قبل الاستلام بيومين على الأقل."
    },
    "en": {
-    "question": "Is a child seat compulsory?",
-    "answer": "Yes, for children under 150 cm and lighter than 36 kg. Send us the child's age and weight at least two days before pickup so that we can arrange a suitable seat."
+    "question": "Do you have child seats, and are they compulsory?",
+    "answer": "We have them for an extra charge. A suitable seat is compulsory for children under 150 cm and lighter than 36 kg. Send us the child's age and weight at least two days before pickup."
    }
   }
  },
@@ -682,40 +702,60 @@
  {
   "key": "plateau-roads",
   "category": "road-conditions",
-  "reviewStatus": "company_confirmation",
-  "featured": false,
+  "reviewStatus": "fact_check",
+  "featured": true,
   "translations": {
    "tr": {
     "question": "Kiralık araçla yayla yollarına çıkabilir miyim?",
-    "answer": "Yayla yollarının bir bölümü stabilize, dar ve yağmurdan sonra kaygan. Gitmeden önce hangi yaylaya çıkmak istediğinizi bize yazın. Sözleşme koşullarını ve o günkü yol durumunu öğrenmeden asfalttan ayrılmayın."
+    "answer": "Asfalt yayla yollarına evet, stabilize ve toprak yollara hayır. Karester gibi yaylalara köyden kalkan minibüs turlarıyla çıkın. Aracın altı ve lastikler sigorta kapsamında olmadığı için bu kural sizi de koruyor."
    },
    "ar": {
     "question": "هل أستطيع الصعود بالسيارة المستأجرة إلى المرتفعات؟",
-    "answer": "جزء من طرق المرتفعات ترابي وضيق ويصبح زلقًا بعد المطر. اكتب لنا قبل الذهاب أي مرتفع تنوي زيارته، ولا تخرج عن الإسفلت قبل معرفة شروط العقد وحالة الطريق في ذلك اليوم."
+    "answer": "على الطرق المعبدة نعم، وعلى الطرق الترابية لا. اصعد إلى مرتفعات مثل كارستر في جولة بحافلة محلية صغيرة من القرية. وهذا الشرط يحميك أيضًا، لأن التأمين لا يشمل أسفل السيارة والإطارات."
    },
    "en": {
     "question": "Can I take the rental car up to the plateaus?",
-    "answer": "Some plateau roads are gravel, narrow and slippery after rain. Tell us which one you want to visit first. Do not leave the asphalt before you know the contract conditions and the state of the road that day."
+    "answer": "On paved roads, yes. On gravel and dirt roads, no. Reach places such as Karester with a local minibus tour from the village. The rule protects you too, because the insurance does not cover the underside and the tyres."
+   }
+  }
+ },
+ {
+  "key": "driving-area",
+  "category": "road-conditions",
+  "reviewStatus": "fact_check",
+  "featured": true,
+  "translations": {
+   "tr": {
+    "question": "Aracı hangi bölgelerde kullanabilirim?",
+    "answer": "Türkiye'nin kuzeyinde. Trabzon, Rize ve çevresini rahatça gezebilirsiniz. Araçlar bölge dışına ve yurt dışına çıkarılamıyor. Rotanızda uzak bir il varsa kiralamadan önce bize yazın."
+   },
+   "ar": {
+    "question": "أين يُسمح لي بقيادة السيارة؟",
+    "answer": "في مناطق الشمال التركي، ومنها طرابزون وريزا وما حولهما. ولا يُسمح بالخروج بالسيارة من المنطقة ولا من تركيا. إن كان في برنامجك مدينة بعيدة فاسألنا قبل الحجز."
+   },
+   "en": {
+    "question": "Where am I allowed to drive the car?",
+    "answer": "In northern Türkiye, which includes Trabzon, Rize and the area around them. The car may not leave the region or the country. If your plan includes a distant province, ask us before you book."
    }
   }
  },
  {
   "key": "winter-tyres",
   "category": "road-conditions",
-  "reviewStatus": "company_confirmation",
+  "reviewStatus": "fact_check",
   "featured": false,
   "translations": {
    "tr": {
-    "question": "Kışın kış lastiği zorunlu mu?",
-    "answer": "Yasal zorunluluk 15 Kasım – 15 Nisan arasında ticari yolcu ve yük araçları için geçerli. Yine de Uzungöl, Ayder ve yaylalar için kış lastiği gerekli. Kışın geliyorsanız aracın lastik durumunu rezervasyonda sorun."
+    "question": "Kışın araçlarda kış lastiği var mı?",
+    "answer": "Var. Kar zinciri ise vermiyoruz. Yasal zorunluluk 15 Kasım – 15 Nisan arasında ticari yolcu ve yük araçları için, ama Uzungöl ve Ayder için kış lastiği her durumda gerekli. Yoğun karda yolun temizlenmesini bekleyin."
    },
    "ar": {
-    "question": "هل الإطارات الشتوية إلزامية؟",
-    "answer": "الإلزام القانوني بين 15 نوفمبر و15 أبريل يخص مركبات نقل الركاب والبضائع التجارية. ومع ذلك فهي ضرورية عمليًا لأوزنجول وآيدر والمرتفعات. إن كانت رحلتك شتاءً فاسأل عن إطارات السيارة عند الحجز."
+    "question": "هل تكون السيارات بإطارات شتوية في الشتاء؟",
+    "answer": "نعم، لكننا لا نوفر سلاسل للثلج. الإلزام القانوني بين 15 نوفمبر و15 أبريل يخص مركبات نقل الركاب والبضائع التجارية، غير أن الإطارات الشتوية ضرورية عمليًا لأوزنجول وآيدر. وفي أيام الثلج الكثيف انتظر حتى يُنظَّف الطريق."
    },
    "en": {
-    "question": "Are winter tyres compulsory?",
-    "answer": "The legal requirement from 15 November to 15 April applies to commercial passenger and goods vehicles. For Uzungöl, Ayder and the highlands you need them in practice. If you come in winter, ask about the car's tyres when you book."
+    "question": "Do the cars have winter tyres in winter?",
+    "answer": "Yes. We do not supply snow chains. The legal requirement from 15 November to 15 April applies to commercial passenger and goods vehicles, but for Uzungöl and Ayder you need winter tyres in any case. On days of heavy snow wait until the road has been cleared."
    }
   }
  },
@@ -727,15 +767,15 @@
   "translations": {
    "tr": {
     "question": "Trabzon–Rize yolunda geçiş ücreti var mı?",
-    "answer": "Alışılmış güzergâh D010 sahil yoludur ve devlet yoludur. Geçiş ücreti otoyollarda, bazı erişme kontrollü yollarda ve köprülerde alınır. Ankara ya da İstanbul yönüne gidecekseniz HGS'yi önceden sorun."
+    "answer": "Alışılmış güzergâh D010 sahil yoludur ve devlet yoludur. Geçiş ücreti otoyollarda, bazı erişme kontrollü yollarda ve köprülerde alınır. Kiralama sırasında bir geçiş ücreti çıkarsa depozitodan düşülür."
    },
    "ar": {
     "question": "هل توجد رسوم على الطريق بين طرابزون وريزا؟",
-    "answer": "الطريق المعتاد هو الطريق الساحلي D010، وهو طريق حكومي. تُفرض الرسوم على الطرق السريعة وبعض الطرق المقيدة الدخول والجسور. وإن كنت متجهًا إلى أنقرة أو إسطنبول فاسألنا عن بطاقة HGS."
+    "answer": "الطريق المعتاد هو الطريق الساحلي D010، وهو طريق حكومي. تُفرض الرسوم على الطرق السريعة وبعض الطرق المقيدة الدخول والجسور. وإذا سُجل عبور مدفوع خلال مدة إيجارك فيُقتطع من مبلغ التأمين المسترد."
    },
    "en": {
     "question": "Are there tolls between Trabzon and Rize?",
-    "answer": "The usual route is the D010 coast road, which is a state road. Tolls apply to motorways, some access-controlled roads and certain bridges. If you plan to drive towards Ankara or Istanbul, ask us about the HGS toll tag."
+    "answer": "The usual route is the D010 coast road, which is a state road. Tolls apply to motorways, some access-controlled roads and certain bridges. If a toll is recorded during your rental, it is taken from the deposit."
    }
   }
  },
@@ -862,60 +902,60 @@
  {
   "key": "late-return",
   "category": "vehicle-return",
-  "reviewStatus": "company_confirmation",
+  "reviewStatus": "fact_check",
   "featured": false,
   "translations": {
    "tr": {
     "question": "Aracı geç getirirsem ücret alınır mı?",
-    "answer": "1 Ocak 2027'den itibaren ilk bir saatlik gecikme için ücret alınamıyor. Daha uzun gecikeceğinizi anladığınızda hemen yazın, çünkü araç başka bir müşteriye ayrılmış olabilir."
+    "answer": "İki saati geçen gecikmede tam gün ücreti ekleniyor. Gecikmenin nedenine de bakıyoruz, o yüzden geç kalacağınızı anladığınız anda yazın. 1 Ocak 2027'den itibaren ilk bir saat için ücret alınması zaten yasak."
    },
    "ar": {
     "question": "هل أدفع إذا تأخرت في إرجاع السيارة؟",
-    "answer": "اعتبارًا من 1 يناير 2027 لا تُحسب رسوم على الساعة الأولى من التأخر. وإن توقعت تأخرًا أطول فأخبرنا فورًا، فقد تكون السيارة محجوزة لعميل آخر."
+    "answer": "بعد ساعتين من التأخر يُحسب يوم كامل، مع النظر في وضعك، فراسلنا فور أن تعرف أنك ستتأخر. واعتبارًا من 1 يناير 2027 تمنع اللائحة أي رسم عن الساعة الأولى."
    },
    "en": {
     "question": "Is there a charge for returning the car late?",
-    "answer": "From 1 January 2027 the first hour of delay cannot be charged. If you expect to be later than that, tell us straight away, because the car may be booked for someone else."
+    "answer": "A full day is charged once you are more than two hours late. We look at each customer's situation, so write to us as soon as you know. From 1 January 2027 the regulation also rules out any charge for the first hour."
    }
   }
  },
  {
   "key": "one-way-return",
   "category": "vehicle-return",
-  "reviewStatus": "company_confirmation",
+  "reviewStatus": "fact_check",
   "featured": true,
   "translations": {
    "tr": {
     "question": "Aracı Trabzon'da alıp Rize'de bırakabilir miyim?",
-    "answer": "İki şehirde de teslim ve iade noktalarımız var. Farklı noktada bırakmak önceden planlanmalı, bu yüzden teklif isterken alış ve bırakış yerini ayrı ayrı yazın."
+    "answer": "Araç uygunsa evet, ek ücretle. Teklif isterken alış ve bırakış yerini ayrı ayrı yazın, tutarı baştan görün."
    },
    "ar": {
     "question": "هل أستطيع استلام السيارة في طرابزون وإرجاعها في ريزا؟",
-    "answer": "لدينا تسليم واستلام في المدينتين، لكن اختلاف نقطة الإرجاع يحتاج إلى ترتيب مسبق. اكتب لنا مكان الاستلام ومكان الإرجاع عند طلب السعر."
+    "answer": "نعم إذا كانت السيارة متاحة لذلك، بمبلغ إضافي. اكتب لنا مكان الاستلام ومكان الإرجاع عند طلب السعر لترى المبلغ في العرض."
    },
    "en": {
     "question": "Can I collect the car in Trabzon and return it in Rize?",
-    "answer": "We hand over and collect cars in both cities. A different return point has to be planned in advance, so state both places when you ask for a quote."
+    "answer": "Yes, if a car is available for it, at an extra charge. State both places when you ask for a quote and the amount will be in it."
    }
   }
  },
  {
   "key": "fuel-on-return",
   "category": "vehicle-return",
-  "reviewStatus": "company_confirmation",
+  "reviewStatus": "fact_check",
   "featured": false,
   "translations": {
    "tr": {
     "question": "Aracı hangi yakıt seviyesiyle geri vermeliyim?",
-    "answer": "Yakıt koşulu teslim belgesinde yazar. Teslimde göstergenin fotoğrafını çekin ve aynı seviyeyi koruyacak şekilde plan yapın. Emin değilseniz iade gününden önce bize sorun."
+    "answer": "Teslim aldığınız seviyeyle. Teslimde göstergenin fotoğrafını çekin, son yakıtı iade noktasına yakın bir istasyondan alın."
    },
    "ar": {
     "question": "بأي مستوى وقود أعيد السيارة؟",
-    "answer": "شرط الوقود مكتوب في نموذج التسليم. صوّر المؤشر عند الاستلام وخطط لإعادتها بالمستوى نفسه، واسألنا قبل يوم الإرجاع إن لم تكن متأكدًا."
+    "answer": "بالمستوى نفسه الذي استلمتها به. صوّر المؤشر عند الاستلام، وعبّئ آخر مرة من محطة قريبة من مكان الإرجاع."
    },
    "en": {
     "question": "How much fuel should be in the tank when I return the car?",
-    "answer": "The fuel condition is written on the handover form. Photograph the gauge at pickup and plan to return the car at the same level. If you are unsure, ask us before the return day."
+    "answer": "The same level as when you received it. Photograph the gauge at pickup and fill up for the last time at a station near the return point."
    }
   }
  },
@@ -967,15 +1007,15 @@
   "translations": {
    "tr": {
     "question": "Kiralama sırasında trafik cezası gelirse ne olur?",
-    "answer": "Kiralama süresinde yapılan ihlaller o tarihte aracı kullanan kişinin sorumluluğundadır. Ceza bize sonradan ulaşırsa belgesiyle birlikte size iletiriz. Ayrıntıyı sözleşmenizde görebilirsiniz."
+    "answer": "Kiralama süresinde yapılan ihlaller o tarihte aracı kullanan kişinin sorumluluğundadır ve tutarı depozitodan düşülür. Kesinti yapmadan önce belgesini size iletiriz."
    },
    "ar": {
     "question": "ماذا يحدث إذا سُجلت مخالفة مرورية أثناء الإيجار؟",
-    "answer": "المخالفات المرتكبة خلال مدة الإيجار مسؤولية من كان يقود السيارة. وإذا وصلتنا المخالفة لاحقًا نرسلها لك مع وثيقتها. والتفاصيل مكتوبة في العقد."
+    "answer": "المخالفات المرتكبة خلال مدة الإيجار مسؤولية من كان يقود السيارة، وتُقتطع قيمتها من مبلغ التأمين المسترد. نرسل لك وثيقة المخالفة قبل الاقتطاع."
    },
    "en": {
     "question": "What happens if I get a traffic fine during the rental?",
-    "answer": "Offences during the rental are the responsibility of the person who was driving. If a fine reaches us later, we send it to you with its document. Your contract has the details."
+    "answer": "Offences during the rental are the responsibility of the person who was driving, and the amount is taken from the deposit. We send you the document before we deduct it."
    }
   }
  }
