@@ -1,6 +1,6 @@
 "use client";
 import { useState, type ReactNode } from "react";
-import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
+import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import { TableKit } from "@tiptap/extension-table";
@@ -27,28 +27,35 @@ const extensions = [
   TableKit.configure({ table: { resizable: false } }),
 ];
 
-export function RichEditor({ id, value, locale, invalid, onChange }: { id: string; value: string; locale: Locale; invalid?: boolean; onChange: (html: string) => void }) {
-  const { t } = useAdmin();
-  const r = t.cms.rich;
-  const [link, setLink] = useState<string | null>(null);
-  const [picking, setPicking] = useState(false);
+type Props = { id: string; value: string; locale: Locale; invalid?: boolean; onChange: (html: string) => void };
+
+export function RichEditor({ id, value, locale, invalid, onChange }: Props) {
+  const label = useAdmin().t.cms.rich.label;
   const editor = useEditor({
     extensions,
     content: value,
     immediatelyRender: false,
-    editorProps: { attributes: { id, class: "rich-content min-h-80 px-4 py-4 outline-none", lang: locale, dir: localeMeta[locale].dir, role: "textbox", "aria-multiline": "true", "aria-label": r.label } },
+    editorProps: { attributes: { id, class: "rich-content min-h-80 px-4 py-4 outline-none", lang: locale, dir: localeMeta[locale].dir, role: "textbox", "aria-multiline": "true", "aria-label": label } },
     onUpdate: ({ editor: e }) => onChange(e.isEmpty ? "" : e.getHTML()),
   });
+  // The toolbar follows the editor's state, so it can only start once there is an editor.
+  return editor ? <EditorFrame editor={editor} invalid={invalid} /> : <div className="min-h-96 border border-ivory/15" />;
+}
+
+function EditorFrame({ editor, invalid }: { editor: Editor; invalid?: boolean }) {
+  const { t } = useAdmin();
+  const r = t.cms.rich;
+  const [link, setLink] = useState<string | null>(null);
+  const [picking, setPicking] = useState(false);
   const s = useEditorState({
     editor,
-    selector: ({ editor: e }) => e && {
+    selector: ({ editor: e }) => ({
       h2: e.isActive("heading", { level: 2 }), h3: e.isActive("heading", { level: 3 }), bold: e.isActive("bold"), italic: e.isActive("italic"),
       ul: e.isActive("bulletList"), ol: e.isActive("orderedList"), quote: e.isActive("blockquote"), link: e.isActive("link"), table: e.isActive("table"),
       image: e.isActive("image") ? (e.getAttributes("image") as { alt?: string; title?: string }) : null,
       undo: e.can().undo(), redo: e.can().redo(),
-    },
+    }),
   });
-  if (!editor || !s) return <div className="min-h-96 border border-ivory/15" />;
 
   const chain = () => editor.chain().focus();
   const tool = (label: string, icon: ReactNode, onClick: () => void, active = false, disabled = false) => (

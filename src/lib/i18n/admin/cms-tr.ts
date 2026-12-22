@@ -12,6 +12,7 @@ const cms = {
     "content-categories": { title: "İçerik kategorileri", subtitle: "SSS, blog ve galeri kategorileri ile blog etiketleri.", add: "Yeni kategori" },
   },
   list: {
+    publishReady: "Yayına hazır olanları yayınla ({n})", publishReadyText: "İnceleme durumu \"Yayına hazır\" olan {n} içerik sitede yayınlanacak.", publishedCount: "{n} içerik yayınlandı.",
     search: "Ara…", empty: "Henüz bir şey yok.", noMatch: "Bu filtrelere uyan kayıt yok.", all: "Tümü", status: "Durum", review: "İnceleme durumu", language: "Dil", category: "Kategori",
     published: "Yayında", draft: "Yayında değil", scheduled: "Zamanlandı", expired: "Sona erdi", missing: "Eksik: {lang}", languages: "Tamamlanan diller", count: "{n} kayıt",
     publish: "Yayınla", unpublish: "Yayından kaldır", feature: "Öne çıkar", unfeature: "Öne çıkanlardan kaldır", up: "Yukarı taşı", down: "Aşağı taşı",
@@ -56,6 +57,16 @@ const cms = {
     label: "Metin düzenleyici", h2: "Başlık", h3: "Alt başlık", bold: "Kalın", italic: "İtalik", ul: "Madde listesi", ol: "Numaralı liste", quote: "Alıntı", link: "Bağlantı", image: "Görsel", table: "Tablo", undo: "Geri al", redo: "Yinele", unlink: "Bağlantıyı kaldır", apply: "Uygula",
     linkHint: "https://… veya bu sitenin bir sayfası: destination:uzungol, article:…, vehicle:renault-duster, page:contact, whatsapp:", alt: "Görsel açıklaması", credit: "Görselin altındaki künye",
     addRow: "Satır ekle", addColumn: "Sütun ekle", deleteRow: "Satırı sil", deleteColumn: "Sütunu sil", deleteTable: "Tabloyu sil",
+  },
+  analytics: {
+    title: "İstatistikler", subtitle: "Ziyaretler ve WhatsApp tıklamaları. Bu sayılar rezervasyon değildir.", off: "İstatistikler kapalı. Açtığınızda yalnızca o andan sonraki ziyaretler sayılır.", toggle: "Ziyaret istatistiklerini topla", toggleHint: "Çerez, IP adresi, isim, telefon veya mesaj içeriği kaydedilmez. Açmadan önce gizlilik metninize kısa bir açıklama ekleyin.",
+    ranges: { today: "Bugün", d7: "7 gün", d30: "30 gün", d90: "90 gün", custom: "Özel" }, from: "Başlangıç", to: "Bitiş", apply: "Göster",
+    views: "Sayfa görüntüleme", visitors: "Ziyaretçi", visitorsHint: "Aynı kişi farklı günlerde yeniden sayılır, çünkü ziyaretçileri günler arasında takip etmiyoruz.", whatsapp: "WhatsApp tıklaması", whatsappHint: "Düğmeye tıklama sayısıdır; gönderilen mesaj veya rezervasyon değildir.", vehicleViews: "Araç sayfası görüntüleme",
+    daily: "Günlük", table: "Tablo olarak göster", day: "Gün", vehicles: "En çok bakılan araçlar", vehicleWhatsapp: "WhatsApp'tan en çok sorulan araçlar", posts: "En çok okunan yazılar", destinations: "En çok bakılan gezi noktaları", locales: "Diller", devices: "Cihazlar", countries: "Ülkeler", referrers: "Ziyaret kaynakları", direct: "Doğrudan veya bilinmiyor", unknown: "Bilinmiyor", device: { mobile: "Telefon", tablet: "Tablet", desktop: "Bilgisayar" }, empty: "Bu tarihlerde kayıt yok.",
+  },
+  library: {
+    title: "Hazır içerikler", subtitle: "Araştırılmış yazılar, gezi noktaları ve sorular. Buradan panele taslak olarak eklenir; siz yayınlamadan sitede görünmez.", articles: "Yazılar", destinations: "Gezi noktaları", faq: "Sorular", empty: "Bu sürümde hazır içerik yok.",
+    add: "Eksik olanları taslak olarak ekle ({n})", refresh: "Yayınlanmamış taslakları da yenile (panelde yaptığınız değişiklikler silinir)", working: "Ekleniyor: {n} / {total}", done: "{n} içerik taslak olarak eklendi.", failed: "{n} içerik eklenemedi: {names}", missing: "Panelde yok", draft: "Taslak", published: "Yayında",
   },
   media: { title: "Medya kütüphanesi", subtitle: "Site içeriği için yüklenen görseller.", upload: "Görsel yükle", choose: "Görsel seçin", empty: "Henüz görsel yüklenmedi.", deleteTitle: "Görsel silinsin mi?", deleteText: "Dosya kalıcı olarak silinecek.", inUse: "Bu görsel site içeriğinde kullanıldığı için silinmedi.", uploaded: "Görseller yüklendi.", copy: "Bağlantıyı kopyala", copied: "Kopyalandı." },
 };

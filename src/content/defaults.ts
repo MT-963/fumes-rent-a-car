@@ -407,6 +407,7 @@ export const defaultSettings: SiteSettings = {
     },
     ogImagePath: null,
   },
+  analytics: { enabled: false },
 };
 
 /** The four initial vehicles. Only identity fields — no invented specs. */

@@ -83,9 +83,10 @@ export function ContentForm({ collection, id: initialId, initial, options }: { c
     if (auto) setAutosavedAt(new Intl.DateTimeFormat(locale, { timeStyle: "short", numberingSystem: "latn" }).format(new Date()));
     else {
       toast.success(e.saved);
-      router.refresh();
+      // A new item keeps its form: loading the page of the item would drop what is typed meanwhile.
+      if (initialId) router.refresh();
     }
-  }, [collection, data, def.scheduled, e.saved, id, locale, publishAt, router, t]);
+  }, [collection, data, def.scheduled, e.saved, id, initialId, locale, publishAt, router, t]);
 
   // Drafts save themselves. Published content is only changed by the button,
   // so that unfinished edits never reach visitors.

@@ -11,6 +11,7 @@ import { CATEGORY_KINDS, collections, REVIEW_STATUSES, type CollectionDef, type 
 import { locales } from "@/lib/i18n/config";
 import { formatDate } from "@/lib/i18n/format";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import { Badge, Input, Select } from "../ui";
 import { ConfirmDialog } from "../confirm-dialog";
 import { actionErrorMessage, fmt, useAdmin } from "../admin-context";
@@ -25,6 +26,7 @@ export function ContentList({ collection, rows, categories, now }: { collection:
   const router = useRouter();
   const [pending, start] = useTransition();
   const [f, setF] = useState({ q: "", state: "", review: "", missing: "", group: "" });
+  const [publishing, setPublishing] = useState(false);
   const [removing, setRemoving] = useState<ContentListRow | null>(null);
   const kinds = collection === "content-categories";
   const groups: Option[] = kinds ? CATEGORY_KINDS.map((k) => ({ value: k, label: c.options.kind[k] })) : categories;
@@ -46,6 +48,21 @@ export function ContentList({ collection, rows, categories, now }: { collection:
         toast.success(message);
         router.refresh();
       } else toast.error(actionErrorMessage(t, res.error ?? ""));
+    });
+  const ready = shown.filter((r) => r.review === "ready" && !r.published && r.langs.length > 0);
+  const publishReady = () =>
+    start(async () => {
+      let done = 0;
+      let failed = "";
+      for (const r of ready) {
+        const res = await setContentFlag(collection, r.id, "is_published", true);
+        if (res.ok) done++;
+        else failed = res.error;
+      }
+      setPublishing(false);
+      if (done) toast.success(fmt(c.list.publishedCount, { n: done }));
+      if (failed) toast.error(actionErrorMessage(t, failed));
+      router.refresh();
     });
   const move = (id: string, by: number) => {
     const ids = rows.map((r) => r.id);
@@ -75,6 +92,7 @@ export function ContentList({ collection, rows, categories, now }: { collection:
         {fmt(c.list.count, { n: shown.length })}
         {filtered && def.ordered ? ` · ${c.list.orderHint}` : ""}
       </p>
+      {ready.length > 0 && <Button type="button" variant="gold" className="mb-4" disabled={pending} onClick={() => setPublishing(true)}>{fmt(c.list.publishReady, { n: ready.length })}</Button>}
       {!shown.length && <p className="border border-dashed border-ivory/15 p-12 text-center text-steel">{c.list.noMatch}</p>}
       <ul className={cn("divide-y divide-ivory/10 border-ivory/10 bg-graphite", shown.length && "border", pending && "opacity-60")}>
         {shown.map((r) => {
@@ -128,6 +146,10 @@ export function ContentList({ collection, rows, categories, now }: { collection:
           );
         })}
       </ul>
+      <ConfirmDialog
+        open={publishing} title={fmt(c.list.publishReady, { n: ready.length })} text={fmt(c.list.publishReadyText, { n: ready.length })}
+        confirmLabel={c.list.publish} cancelLabel={t.common.cancel} busy={pending} onCancel={() => setPublishing(false)} onConfirm={publishReady}
+      />
       <ConfirmDialog
         open={removing !== null} title={c.list.deleteTitle} text={fmt(c.list.deleteText, { name: removing?.title ?? "" })}
         confirmLabel={t.common.delete} cancelLabel={t.common.cancel} busy={pending} busyLabel={t.common.deleting}

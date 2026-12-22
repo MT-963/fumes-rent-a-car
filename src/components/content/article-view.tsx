@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getDestinations, getPosts, type PostView } from "@/lib/data/content";
+import { getDestinations, getGallery, getPosts, type PostView } from "@/lib/data/content";
 import { getCategoryNames, getSiteSettings, getVehicles } from "@/lib/data/public";
 import { renderBody } from "@/lib/content/render";
 import { getDictionary } from "@/lib/i18n";
@@ -13,6 +13,7 @@ import { Accordion } from "./accordion";
 import { Breadcrumbs } from "./breadcrumbs";
 import { PhotoCredit } from "./credit";
 import { DestinationCard } from "./destination-card";
+import { GalleryGrid } from "./gallery-grid";
 import { PostCard } from "./post-card";
 import { ReadingProgress, ShareLinks, Toc } from "./reading";
 import { pickVehicles, RelatedSection, RelatedVehicles, SourceList } from "./related";
@@ -23,8 +24,8 @@ const DAY = 24 * 60 * 60 * 1000;
 export async function ArticleView({ post, locale }: { post: PostView; locale: Locale }) {
   const dict = getDictionary(locale);
   const { blog: t, whatsapp, nav, common } = dict.content;
-  const [posts, destinations, vehicles, settings, categories, siteUrl] = await Promise.all([
-    getPosts(locale), getDestinations(locale), getVehicles(locale), getSiteSettings(), getCategoryNames(locale), getSiteUrl(),
+  const [posts, destinations, vehicles, gallery, settings, categories, siteUrl] = await Promise.all([
+    getPosts(locale), getDestinations(locale), getVehicles(locale), getGallery(locale), getSiteSettings(), getCategoryNames(locale), getSiteUrl(),
   ]);
   const number = settings.contact.whatsappNumber;
   const message = post.whatsappMessage || fmt(whatsapp.post, { title: post.title });
@@ -36,6 +37,7 @@ export async function ArticleView({ post, locale }: { post: PostView; locale: Lo
   const chosen = post.relatedIds.flatMap((id) => others.find((p) => p.id === id) ?? []);
   const related = [...chosen, ...others.filter((p) => !chosen.includes(p) && p.category?.id === post.category?.id)].slice(0, 3);
   const places = post.destinationIds.flatMap((id) => destinations.find((d) => d.id === id) ?? []).slice(0, 3);
+  const photos = gallery.filter((g) => g.postId === post.id);
   const updated = post.publishedAt && Date.parse(post.updatedAt) - Date.parse(post.publishedAt) > DAY;
 
   const path = `/${locale}/blog/${post.slug}`;
@@ -54,7 +56,7 @@ export async function ArticleView({ post, locale }: { post: PostView; locale: Lo
     <>
       <PageWhatsAppMessage message={message} />
       <ReadingProgress target="article-body" />
-      <article className="bg-white pt-28 pb-16 md:pt-36 md:pb-24">
+      <article data-track={`post:${post.key}`} className="bg-white pt-28 pb-16 md:pt-36 md:pb-24">
         <header className="container-x">
           <Breadcrumbs items={crumbs} label={nav.breadcrumb} />
           <div className="mt-10 max-w-4xl md:mt-14">
@@ -108,6 +110,7 @@ export async function ArticleView({ post, locale }: { post: PostView; locale: Lo
           </div>
         </div>
       </article>
+      {photos.length > 0 && <RelatedSection title={dict.content.destinations.gallery}><GalleryGrid items={photos} t={dict.content.gallery} creditLabel={common.photo} rtl={locale === "ar"} /></RelatedSection>}
       {places.length > 0 && (
         <RelatedSection title={t.destinations}>
           <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{places.map((d) => <li key={d.id}><DestinationCard destination={d} locale={locale} t={dict.content.destinations} /></li>)}</ul>

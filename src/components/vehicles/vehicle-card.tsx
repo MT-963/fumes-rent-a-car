@@ -24,7 +24,7 @@ export function VehicleCard({ vehicle, locale, labels, whatsappNumber, priority 
   const waUrl = buildWhatsAppUrl(whatsappNumber, fmt(labels.whatsappTemplate, { vehicle: vehicle.name }));
 
   return (
-    <article className="group relative flex h-full flex-col border border-coal/10 bg-white shadow-[0_2px_12px_rgba(21,23,26,0.04)] transition-[box-shadow,border-color,transform] duration-500 ease-[var(--ease-premium)] after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 hover:border-coal/15 hover:shadow-[0_24px_48px_-20px_rgba(21,23,26,0.22)] hover:after:scale-x-100 motion-safe:hover:-translate-y-1 rtl:after:origin-right">
+    <article data-vehicle={vehicle.slug} className="group relative flex h-full flex-col border border-coal/10 bg-white shadow-[0_2px_12px_rgba(21,23,26,0.04)] transition-[box-shadow,border-color,transform] duration-500 ease-[var(--ease-premium)] after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 hover:border-coal/15 hover:shadow-[0_24px_48px_-20px_rgba(21,23,26,0.22)] hover:after:scale-x-100 motion-safe:hover:-translate-y-1 rtl:after:origin-right">
       <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-mist" tabIndex={-1} aria-hidden>
         {vehicle.primaryImage ? (
           <Image

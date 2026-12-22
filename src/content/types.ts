@@ -149,6 +149,9 @@ export const seoSettingsSchema = z.object({
   ogImagePath: z.string().max(400).nullable().default(null),
 });
 
+/** Visitor statistics stay off until the administrator switches them on. */
+export const analyticsSettingsSchema = z.object({ enabled: z.boolean() });
+
 export type GeneralSettings = z.infer<typeof generalSettingsSchema>;
 export type ContactSettings = z.infer<typeof contactSettingsSchema>;
 export type SocialSettings = z.infer<typeof socialSettingsSchema>;
@@ -159,6 +162,7 @@ export const settingSchemas = {
   contact: contactSettingsSchema,
   social: socialSettingsSchema,
   seo: seoSettingsSchema,
+  analytics: analyticsSettingsSchema,
 } as const;
 
 export type SettingKey = keyof typeof settingSchemas;
@@ -168,4 +172,5 @@ export type SiteSettings = {
   contact: ContactSettings;
   social: SocialSettings;
   seo: SeoSettings;
+  analytics: z.infer<typeof analyticsSettingsSchema>;
 };

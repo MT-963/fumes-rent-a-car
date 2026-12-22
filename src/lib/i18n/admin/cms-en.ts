@@ -14,6 +14,7 @@ const cms: CmsDictionary = {
     "content-categories": { title: "Content categories", subtitle: "Categories for the FAQ, blog and gallery, and the blog tags.", add: "New category" },
   },
   list: {
+    publishReady: "Publish everything marked ready ({n})", publishReadyText: "{n} items whose review status is \"Ready to publish\" will appear on the website.", publishedCount: "{n} items published.",
     search: "Search…", empty: "Nothing here yet.", noMatch: "Nothing matches these filters.", all: "All", status: "Status", review: "Review status", language: "Language", category: "Category",
     published: "Published", draft: "Unpublished", scheduled: "Scheduled", expired: "Ended", missing: "Missing: {lang}", languages: "Complete languages", count: "{n} items",
     publish: "Publish", unpublish: "Unpublish", feature: "Feature", unfeature: "Remove from featured", up: "Move up", down: "Move down",
@@ -58,6 +59,16 @@ const cms: CmsDictionary = {
     label: "Text editor", h2: "Heading", h3: "Subheading", bold: "Bold", italic: "Italic", ul: "Bulleted list", ol: "Numbered list", quote: "Quote", link: "Link", image: "Image", table: "Table", undo: "Undo", redo: "Redo", unlink: "Remove link", apply: "Apply",
     linkHint: "https://… or a page of this site: destination:uzungol, article:…, vehicle:renault-duster, page:contact, whatsapp:", alt: "Image description", credit: "Credit under the image",
     addRow: "Add row", addColumn: "Add column", deleteRow: "Delete row", deleteColumn: "Delete column", deleteTable: "Delete table",
+  },
+  analytics: {
+    title: "Analytics", subtitle: "Visits and WhatsApp clicks. These numbers are not bookings.", off: "Statistics are off. Once you switch them on, only visits from that moment are counted.", toggle: "Collect visit statistics", toggleHint: "No cookies, IP addresses, names, phone numbers or message texts are stored. Add a short note to your privacy text before you switch this on.",
+    ranges: { today: "Today", d7: "7 days", d30: "30 days", d90: "90 days", custom: "Custom" }, from: "From", to: "To", apply: "Show",
+    views: "Page views", visitors: "Visitors", visitorsHint: "The same person counts again on another day, because we do not follow visitors between days.", whatsapp: "WhatsApp clicks", whatsappHint: "Clicks on the button, not messages sent and not bookings.", vehicleViews: "Vehicle page views",
+    daily: "By day", table: "Show as a table", day: "Day", vehicles: "Most viewed vehicles", vehicleWhatsapp: "Vehicles most asked about on WhatsApp", posts: "Most read articles", destinations: "Most viewed destinations", locales: "Languages", devices: "Devices", countries: "Countries", referrers: "Where visitors come from", direct: "Direct or unknown", unknown: "Unknown", device: { mobile: "Phone", tablet: "Tablet", desktop: "Computer" }, empty: "Nothing recorded in this period.",
+  },
+  library: {
+    title: "Prepared content", subtitle: "Researched articles, destinations and questions. They are added to the panel as drafts and stay off the website until you publish them.", articles: "Articles", destinations: "Destinations", faq: "Questions", empty: "This version contains no prepared content.",
+    add: "Add the missing ones as drafts ({n})", refresh: "Also refresh unpublished drafts (your edits to them are replaced)", working: "Adding {n} of {total}", done: "{n} items added as drafts.", failed: "{n} items could not be added: {names}", missing: "Not in the panel", draft: "Draft", published: "Published",
   },
   media: { title: "Media library", subtitle: "Images uploaded for the website content.", upload: "Upload images", choose: "Choose an image", empty: "No images uploaded yet.", deleteTitle: "Delete image?", deleteText: "The file will be permanently deleted.", inUse: "This image is used in the website content, so it was not deleted.", uploaded: "Images uploaded.", copy: "Copy link", copied: "Copied." },
 };

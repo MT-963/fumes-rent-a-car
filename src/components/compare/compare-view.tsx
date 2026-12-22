@@ -113,7 +113,7 @@ export function CompareView({ vehicles, locale, labels, t, compareMessage, whats
             <tr className={cn("border-t border-coal/12 max-md:grid max-md:gap-3", cols)}>
               <td className="max-md:hidden" />
               {chosen.map((c) => (
-                <td key={c.slug} className="pt-6 md:px-4">
+                <td key={c.slug} data-vehicle={c.slug} className="pt-6 md:px-4">
                   <a href={buildWhatsAppUrl(whatsappNumber, fmt(labels.whatsappTemplate, { vehicle: c.name }))} target="_blank" rel="noopener noreferrer" aria-label={`${labels.inquire}: ${c.name}`} className={buttonClasses("line", "md", "w-full max-md:px-2")}>
                     <WhatsAppIcon className="size-4" /> <span className="max-sm:hidden">{labels.inquire}</span><span className="sm:hidden">WhatsApp</span>
                   </a>

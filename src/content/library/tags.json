@@ -1,0 +1,92 @@
+[
+ {
+  "slug": "car-rental",
+  "tr": "Araç kiralama",
+  "ar": "تأجير السيارات",
+  "en": "Car rental"
+ },
+ {
+  "slug": "airport",
+  "tr": "Havalimanı",
+  "ar": "المطار",
+  "en": "Airport"
+ },
+ {
+  "slug": "insurance",
+  "tr": "Sigorta",
+  "ar": "التأمين",
+  "en": "Insurance"
+ },
+ {
+  "slug": "driving-rules",
+  "tr": "Trafik kuralları",
+  "ar": "قواعد القيادة",
+  "en": "Driving rules"
+ },
+ {
+  "slug": "choosing-a-car",
+  "tr": "Araç seçimi",
+  "ar": "اختيار السيارة",
+  "en": "Choosing a car"
+ },
+ {
+  "slug": "trabzon",
+  "tr": "Trabzon",
+  "ar": "طرابزون",
+  "en": "Trabzon"
+ },
+ {
+  "slug": "rize",
+  "tr": "Rize",
+  "ar": "ريزا",
+  "en": "Rize"
+ },
+ {
+  "slug": "uzungol",
+  "tr": "Uzungöl",
+  "ar": "أوزنجول",
+  "en": "Uzungöl"
+ },
+ {
+  "slug": "ayder",
+  "tr": "Ayder",
+  "ar": "آيدر",
+  "en": "Ayder"
+ },
+ {
+  "slug": "highlands",
+  "tr": "Yaylalar",
+  "ar": "المرتفعات",
+  "en": "Highland pastures"
+ },
+ {
+  "slug": "history",
+  "tr": "Tarihî yerler",
+  "ar": "أماكن تاريخية",
+  "en": "History"
+ },
+ {
+  "slug": "itinerary",
+  "tr": "Gezi planı",
+  "ar": "برنامج سياحي",
+  "en": "Itinerary"
+ },
+ {
+  "slug": "family",
+  "tr": "Aile ile seyahat",
+  "ar": "السفر مع العائلة",
+  "en": "Family travel"
+ },
+ {
+  "slug": "winter",
+  "tr": "Kış",
+  "ar": "الشتاء",
+  "en": "Winter"
+ },
+ {
+  "slug": "planning",
+  "tr": "Seyahat planlama",
+  "ar": "التخطيط للرحلة",
+  "en": "Trip planning"
+ }
+]

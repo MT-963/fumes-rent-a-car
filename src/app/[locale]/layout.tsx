@@ -10,6 +10,7 @@ import { buildMetadata, getSiteUrl, jsonLd } from "@/lib/seo";
 import { ORIGINAL_LOGO } from "@/components/site/logo";
 import { PageWhatsAppProvider } from "@/components/site/page-whatsapp";
 import { CompareTray } from "@/components/compare/compare-tray";
+import { Tracker } from "@/components/site/tracker";
 import { siteMenus } from "@/components/site/menus";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
@@ -18,7 +19,8 @@ import { MotionProvider } from "@/components/site/motion-provider";
 
 // Static HTML, refreshed immediately after any admin change and at least every five
 // minutes, so scheduled articles appear and ended offers disappear on time.
-export const dynamic = "force-static";
+// Not "force-static": that would hide the administrator's session from the
+// preview page. The other pages use nothing from the request and stay static.
 export const revalidate = 300;
 
 export function generateStaticParams() {
@@ -112,6 +114,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             links={menus.footer}
             logoUrl={logoUrl}
           />
+          {settings.analytics.enabled && <Tracker locale={locale} />}
           <CompareTray locale={locale} vehicles={vehicleNames} t={dict.content.compare} />
           <FloatingWhatsApp label={dict.whatsapp.floating} />
           </PageWhatsAppProvider>

@@ -106,7 +106,7 @@ export function FindMyCar({ vehicles, locale, labels, t, messages, whatsappNumbe
   const card = (m: Match, best: boolean) => {
     const v = vehicles.find((x) => x.slug === m.slug)!;
     return (
-      <article key={m.slug} data-match={m.slug} className={cn("bg-white", best ? "grid gap-8 lg:grid-cols-2 lg:gap-14" : "border-t border-coal/12 pt-8")}>
+      <article key={m.slug} data-match={m.slug} data-vehicle={m.slug} className={cn("bg-white", best ? "grid gap-8 lg:grid-cols-2 lg:gap-14" : "border-t border-coal/12 pt-8")}>
         <div className="relative aspect-[16/10] overflow-hidden bg-mist">
           {v.primaryImage && <Image src={v.primaryImage.url} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" quality={80} className="object-cover" />}
         </div>

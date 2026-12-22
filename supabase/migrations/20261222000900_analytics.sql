@@ -55,6 +55,10 @@ begin
   end if;
   insert into public.analytics_salts (day) values (v_day) on conflict do nothing;
   delete from public.analytics_salts where day < v_day;
+  -- Protects the database if someone sends events in bulk.
+  if (select count(*) from public.analytics_events e where e.occurred_at > now() - interval '1 minute') >= 1200 then
+    return;
+  end if;
   select salt into v_salt from public.analytics_salts where day = v_day;
   v_visitor := left(encode(extensions.digest(v_salt || coalesce(left(p_fingerprint, 600), ''), 'sha256'), 'hex'), 32);
 

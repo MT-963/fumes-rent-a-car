@@ -1,0 +1,1234 @@
+[
+ {
+  "key": "7-day-trabzon-rize-itinerary",
+  "cover": {
+   "path": "/content/sumela-monastery-cliff.webp",
+   "credit": "Adem Percem / Unsplash",
+   "creditUrl": "https://images.unsplash.com/photo-1767614448461-d5a9c8f282b0",
+   "alt": null
+  },
+  "reviewStatus": "fact_check",
+  "lastVerified": "2026-12-22",
+  "sources": [
+   {
+    "title": "Google Maps driving directions",
+    "url": "https://www.google.com/maps",
+    "publisher": "Google",
+    "language": "en",
+    "claim": "Driving distances and times between the airport, Meydan, Sümela, Hıdırnebi, Uzungöl, Rize, Ayder and Zilkale",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "Read on Tuesday 22 December 2026 at about 15:15 local time. Recheck in July.",
+    "is_public": false
+   },
+   {
+    "title": "OSRM route tables (OpenStreetMap data)",
+    "url": "https://router.project-osrm.org/",
+    "publisher": "Project OSRM",
+    "language": "en",
+    "claim": "Distances for Of, Hamsiköy, Çal Cave, Karester, Sera Lake; free-flow times",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "Free-flow times are shorter than real ones.",
+    "is_public": false
+   },
+   {
+    "title": "Sera Gölü heyelanı",
+    "url": "https://dergipark.org.tr/tr/pub/tcd/article/228368",
+    "publisher": "Türk Coğrafya Dergisi",
+    "language": "tr",
+    "claim": "Lake formed by the 1950 landslide",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Boztepe seyir terası ve yürüyüş yolu",
+    "url": "https://www.cnnturk.com/seyahat/boztepe-seyir-terasi-ve-yuruyus-yoluna-yogun-ilgi-2000682",
+    "publisher": "CNN Türk",
+    "language": "tr",
+    "claim": "1,100 m walkway opened 23 April 2023",
+    "published_on": "2023-04-27",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Sümela Monastery, Tentative List",
+    "url": "https://whc.unesco.org/en/tentativelists/1397",
+    "publisher": "UNESCO World Heritage Centre",
+    "language": "en",
+    "claim": "Traditional founding date in 385 and later enlargement",
+    "published_on": "2000-02-25",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Sümela Manastırı rehberi",
+    "url": "https://www.rehbername.com/gezilecek-yerler/tarihi-yapilar-ve-anitlar/sumela-manastiri-rehberi",
+    "publisher": "Rehbername",
+    "language": "tr",
+    "claim": "Lower car park, shuttle, stairs unsuitable for pushchairs, winter closing 17:00",
+    "published_on": "2025-11-15",
+    "verified_on": "2026-12-22",
+    "status": "partial",
+    "notes": "Other sources give 16:00 or 17:00, so no closing time is printed.",
+    "is_public": false
+   },
+   {
+    "title": "Sümela Manastırı 2026",
+    "url": "https://karadeniztours.com/blog/sumela-manastiri-2026/",
+    "publisher": "Karadeniz Tours",
+    "language": "tr",
+    "claim": "About €20 for foreign visitors in 2026",
+    "published_on": "2026-12-12",
+    "verified_on": "2026-12-22",
+    "status": "partial",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "2027 müze ve örenyeri tarifesi",
+    "url": "https://www.alomaliye.com/wp-content/uploads/2026/09/2027-muze-orenyeri-birlesik-liste.pdf",
+    "publisher": "Kültür ve Turizm Bakanlığı tariff, hosted by Alomaliye",
+    "language": "tr",
+    "claim": "Sümela €22 for foreign visitors from 1 April 2027; Müzekart valid",
+    "published_on": "2026-09",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Hamsiköy Sütlacı ve Trabzon'un coğrafi işaretli lezzetleri",
+    "url": "https://www.ensonhaber.com/trabzonun-9-cografi-isaretli-lezzeti-turizm-rotasina-donusuyor-h1569361",
+    "publisher": "Ensonhaber",
+    "language": "tr",
+    "claim": "Nine registered foods, including Akçaabat köftesi, Hamsiköy sütlacı, Sürmene pidesi and kuymak",
+    "published_on": "2026-09-28",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "1600 rakımda Hıdırnebi Yaylası",
+    "url": "https://www.karar.com/guncel-haberler/1600-rakimda-dunyadaki-cennet-hidirnebi-yaylasi-gideni-buyuluyor-2083110",
+    "publisher": "Karar",
+    "language": "tr",
+    "claim": "Hıdırnebi at about 1,600 m",
+    "published_on": "2026-11-09",
+    "verified_on": "2026-12-22",
+    "status": "partial",
+    "notes": "The ministry page gives 1,742 m, so the text says roughly.",
+    "is_public": false
+   },
+   {
+    "title": "Trabzon'da turizm noktalarının ziyaret saatleri",
+    "url": "https://www.haber61.net/trabzon/trabzon-da-turizm-noktalarinin-ziyaret-saatleri-degisiyor/644926",
+    "publisher": "Haber61, from the Metropolitan Municipality",
+    "language": "tr",
+    "claim": "Çal Cave and Atatürk Köşkü daily 09:00-17:00 from 5 October 2026",
+    "published_on": "2026-10",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Çal Mağarası",
+    "url": "https://www.yenisafak.com/hayat/dunyanin-en-uzun-ikinci-magarasini-7-ayda-yaklasik-100-bin-turist-ziyaret-etti-4741539",
+    "publisher": "Yeni Şafak",
+    "language": "tr",
+    "claim": "Lit wooden walkway and underground stream",
+    "published_on": "2025-08-21",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Ayasofya Camii, Trabzon",
+    "url": "https://islamansiklopedisi.org.tr/ayasofya-camii--trabzon",
+    "publisher": "TDV İslâm Ansiklopedisi",
+    "language": "tr",
+    "claim": "Thirteenth-century church with frescoes, now a mosque",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Coğrafi işaretli Trabzon hasırı",
+    "url": "https://www.ntv.com.tr/yasam/galeri-cografi-isaretli-trabzon-hasiri-uretiminde-yogun-mesai-basladi,tKw3rpAGvEiHsRwrbtbhjA",
+    "publisher": "NTV",
+    "language": "tr",
+    "claim": "Hand-woven gold jewellery",
+    "published_on": "2025-06-16",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Uzungöl etrafında yürüyüş",
+    "url": "https://tr.outdooractive.com/tr/route/doga-yuerueyuesue-rotasi/trabzon/uzungoel-etrafinda-yuerueyues/66843905/",
+    "publisher": "Outdooractive",
+    "language": "tr",
+    "claim": "Lake circuit 2 km, 1 hour",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Uzungöl'de Koşon deresi yine taştı",
+    "url": "https://www.ensonhaber.com/uzungolde-saganak-alarmi-koson-deresi-yine-tasti-turistler-mahsur-kaldi-h1561732",
+    "publisher": "Ensonhaber",
+    "language": "tr",
+    "claim": "Streams overflowed on 29 and 30 August 2026, visitors waited for the road",
+    "published_on": "2026-08-30",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Navigasyon yönlendirmesiyle Derebaşı virajları",
+    "url": "https://www.gzt.com/hayat/derebasi-virajlarinda-korku-dolu-anlar-navigasyon-turkiyenin-en-tehlikeli-yoluna-yonlendirdi-4242927",
+    "publisher": "GZT",
+    "language": "tr",
+    "claim": "Family sent from Uzungöl onto the D915 by a navigation app",
+    "published_on": "2026-07-20",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Tea route",
+    "url": "https://goturkiye.com/culturaljourneys/tea-route",
+    "publisher": "Türkiye Tourism Promotion Agency",
+    "language": "en",
+    "claim": "Rize produces 66% of Türkiye's tea",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Rize Ziraat Botanical Garden",
+    "url": "https://en.wikipedia.org/wiki/Rize_Ziraat_Botanical_Garden",
+    "publisher": "Wikipedia",
+    "language": "en",
+    "claim": "Founded in 1924 as a nursery",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "partial",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Trabzon iklim verileri",
+    "url": "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?m=TRABZON",
+    "publisher": "Meteoroloji Genel Müdürlüğü",
+    "language": "tr",
+    "claim": "Monthly averages 1927-2025 for Trabzon",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Rize iklim verileri",
+    "url": "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?m=RIZE",
+    "publisher": "Meteoroloji Genel Müdürlüğü",
+    "language": "tr",
+    "claim": "October average 293.8 mm in Rize",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Ayder Yaylası 2026 giriş ücretleri",
+    "url": "https://www.cayhaber.net/ayder-yaylasina-zam-2026-giris-ucretleri-aciklandi",
+    "publisher": "Çay Haber",
+    "language": "tr",
+    "claim": "Car entry fee 195 TL in 2026",
+    "published_on": "2026-03-24",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Ayder Kaplıcaları 2026",
+    "url": "https://mencunakonaklari.com/ayder-kaplicalari-fiyatlari/",
+    "publisher": "Mençuna Konakları",
+    "language": "tr",
+    "claim": "New thermal building opened September 2026, reopened 24 October",
+    "published_on": "2026-12-19",
+    "verified_on": "2026-12-22",
+    "status": "partial",
+    "notes": "Local accommodation business. Hours are not official.",
+    "is_public": false
+   },
+   {
+    "title": "Karayollarından sürücülere uyarılar",
+    "url": "https://www.memurlar.net/haber/1155932/karayollarindan-suruculere-onemli-uyarilar.html?amp=1",
+    "publisher": "Memurlar.net",
+    "language": "tr",
+    "claim": "Alo 159 road information line",
+    "published_on": "2025-12-31",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   }
+  ],
+  "translations": {
+   "tr": {
+    "slug": "7-gunluk-trabzon-rize-rotasi",
+    "body": "<p>Doğu Karadeniz haritada küçük görünür. Trabzon–Ayder arası 155 kilometre, otoyolda bir buçuk saatlik yol. Burada iki buçuk saate yakın sürüyor, çünkü son bölüm dere boyunca daralan bir vadiden geçiyor. İnternetteki planların çoğu bunu hesaba katmıyor; Uzungöl, Rize ve Ayder&#39;i iki güne sıkıştırıyor. Yapılır, fakat günün çoğu direksiyonda geçer.</p>\n<p>Aşağıdaki planda çoğu gün iki üç saatten fazla araba kullanmıyorsunuz. İlk üç gece Trabzon&#39;da, sonra birer gece Uzungöl, Rize ve Ayder&#39;desiniz. Mesafe ve süreleri 22 Aralık 2026&#39;da hafta içi trafiğine göre kontrol ettik. Yaz ortasında dörtte bir pay ekleyin.</p>\n<h2>Haftanın özeti</h2>\n<table>\n<thead>\n<tr>\n<th>Gün</th>\n<th>Güzergâh</th>\n<th>Yol</th>\n<th>Gece</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>Havalimanı, Trabzon, Sera Gölü</td>\n<td>32 km</td>\n<td>Trabzon</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Sümela, Hamsiköy</td>\n<td>138 km</td>\n<td>Trabzon</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Hıdırnebi, Çal Mağarası, Akçaabat</td>\n<td>110 km</td>\n<td>Trabzon</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Sahilden Uzungöl</td>\n<td>92 km</td>\n<td>Uzungöl</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Karester, Rize</td>\n<td>100 km</td>\n<td>Rize</td>\n</tr>\n<tr>\n<td>6</td>\n<td>Fırtına Vadisi, Zilkale, Ayder</td>\n<td>123 km</td>\n<td>Ayder</td>\n</tr>\n<tr>\n<td>7</td>\n<td>Ayder – Trabzon Havalimanı</td>\n<td>155 km</td>\n<td>Dönüş</td>\n</tr>\n</tbody></table>\n<h2>1. gün: Şehre alışma</h2>\n<p>Aracı havalimanında alın, on dakikada merkezdesiniz. Otele yerleşip Meydan çevresini yürüyerek gezin. Dar ve yokuşlu sokaklarda park yeri aramaktansa arabayı otelde bırakmak daha kolay.</p>\n<p>Öğleden sonra 13 kilometre batıdaki Sera Gölü&#39;ne gidin. 1950&#39;deki heyelanın vadiyi kapatmasıyla oluşmuş. Uçaktan sonra çay içip oturmalık, sakin bir yer. Gün batmadan Boztepe&#39;ye çıkın. Kızlar Manastırı&#39;nın yanından başlayan, yaklaşık 1.100 metrelik ahşap yürüyüş yolu 2023&#39;te açıldı; şehir ve liman ayağınızın altında.</p>\n<p>Gece iniyorsanız hiçbirini denemeyin. Uyuyun, araç sabah otele gelsin.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=40.9951%2C39.7800&amp;destination=40.9860%2C39.6148&amp;waypoints=41.0054%2C39.7309&amp;travelmode=driving\">1. günün rotasını Google Haritalar&#39;da aç</a></p>\n<h2>2. gün: Sümela ve Hamsiköy</h2>\n<p>Sekiz buçukta yola çıkın. Maçka üzerinden Altındere Vadisi&#39;ne 47 kilometre, aşağı yukarı bir saat. Özel araçlar alt otoparkta kalıyor. Oradan minibüsle çıkılıyor, ardından kısa bir orman patikası ve dik taş merdivenler var. Bebek arabası işe yaramaz, kanguru daha uygun.</p>\n<p>Manastırın kuruluşu geleneğe göre dördüncü yüzyılın sonuna uzanıyor. Bugünkü yapılar sonraki yüzyıllarda, kayalığa yaslanarak ve kısmen içine girerek büyümüş. Servisle birlikte iki üç saat ayırın. Kış aylarında kapanış erkene çekiliyor ve baktığımız kaynaklar kesin saatte birleşmiyor; gitmeden muze.gov.tr&#39;den kontrol edin, sabahı tercih edin.</p>\n<p>Öğleden sonra 40 kilometre ötedeki Hamsiköy&#39;e geçin. Zigana eteklerindeki köyün sütlacı 2017&#39;den beri coğrafi işaretli. Dönüş 51 kilometre.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=41.0054%2C39.7309&amp;destination=41.0054%2C39.7309&amp;waypoints=40.6901%2C39.6584%7C40.6844%2C39.4792&amp;travelmode=driving\">2. günün rotasını Google Haritalar&#39;da aç</a></p>\n<h2>3. gün: Hıdırnebi, Çal Mağarası, Akçaabat</h2>\n<p>Hava durumuna göre yeri değişecek gün bu, çünkü Hıdırnebi&#39;ye manzara için çıkılıyor. Merkezden 40 kilometre, bir saat. Yaklaşık 1.600 metredesiniz. Açık sabahlarda sahil görünür, kimi gün altınızda bulut denizi olur, kimi gün de bulutun tam içinde kalırsınız.</p>\n<p>Oradan Çal Mağarası&#39;na 24 kilometre var ama dar yollarda 45 dakika sürüyor. Işıklandırılmış ahşap yürüyüş yolu yeraltı deresini izliyor. Büyükşehir Belediyesi&#39;nin 5 Ekim 2026&#39;da başlayan kış tarifesine göre her gün 09.00–17.00 arası açık. İnce mont ve ıslanabilecek ayakkabı alın.</p>\n<p>Dönüşte Akçaabat&#39;ta köfte yiyin; onun da coğrafi işareti var. Vakit kalırsa Trabzon&#39;daki Ayasofya Camii&#39;ne uğrayın. On üçüncü yüzyıldan kalma freskli bir Bizans kilisesi; 2020&#39;den beri yeniden cami olarak ibadete açık. Namaz saatlerinin dışını seçin.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=41.0054%2C39.7309&amp;destination=41.0054%2C39.7309&amp;waypoints=40.9549%2C39.4318%7C40.8652%2C39.3795&amp;travelmode=driving\">3. günün rotasını Google Haritalar&#39;da aç</a></p>\n<h2>4. gün: Uzungöl</h2>\n<p>Merkezden 92 kilometre, bir buçuk saat. Of&#39;a kadar sahil, sonra Çaykara üzerinden vadi yolu. Dokuzda çıkarsanız tur otobüslerinden önce park etmiş olursunuz.</p>\n<p>Göl çevresi düz ve iki kilometre. Işık iyiyken seyir terasına çıkın. Akşamüstü otobüsler gidince köy sakinleşiyor, burada gecelemenin asıl sebebi bu. Otopark, teras ve yayla yollarının ayrıntısı <a href=\"article:uzungol-driving-guide\">Uzungöl rehberimizde</a>.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=41.0054%2C39.7309&amp;destination=40.6335%2C40.2788&amp;travelmode=driving\">4. günün rotasını Google Haritalar&#39;da aç</a></p>\n<p><img src=\"/content/uzungol-valley-clouds.webp\" alt=\"Sırtın üzerinden bulutlar geçerken Uzungöl vadisi\" title=\"Shaakheh / Unsplash\"></p>\n<h2>5. gün: Sabah Karester, akşam Rize</h2>\n<p>Gökyüzü açık ve zemin kuruysa Karester&#39;e çıkın: 16 kilometre, tek yön 25–40 dakika. Önce otelden yolun durumunu öğrenin. Gece yağmur yağdıysa zorlamayın, göl kıyısında uzun bir kahvaltı da güzel.</p>\n<p>Ardından Of&#39;a inip doğuya dönün. Uzungöl–Rize 68 kilometre, bir saati biraz geçiyor. Navigasyona iç bölgeden bir hedef yazmayın, sizi Bayburt yönünde Derebaşı virajlarına sokabilir.</p>\n<p>Türkiye çayının yaklaşık üçte ikisi Rize&#39;de yetişiyor. Merkezin üstündeki Ziraat Botanik Çay Bahçesi 1924&#39;te fidanlık olarak kurulmuş. Terasında oturunca çayın ne kadar dik yamaçlarda toplandığını görüyorsunuz. Şemsiye yanınızda olsun, Rize&#39;nin yıllık yağışı Trabzon&#39;un çok üzerinde.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=40.6335%2C40.2788&amp;destination=41.0255%2C40.5177&amp;travelmode=driving\">5. günün rotasını Google Haritalar&#39;da aç</a></p>\n<p><img src=\"/content/tea-field.webp\" alt=\"Yamaçta sıra sıra çay ocakları\" title=\"onur ozkardes / Unsplash\"></p>\n<h2>6. gün: Fırtına Vadisi, Zilkale, Ayder</h2>\n<p>Dokuzda yola çıkın. Ardeşen&#39;den içeri dönünce Fırtına Deresi&#39;ni ve kemerli taş köprüleri izliyorsunuz. Çamlıhemşin&#39;den sonra dar bir asfalt Zilkale&#39;ye çıkıyor. Rize&#39;den 86 kilometre, bir buçuk saat ayırın. Yol yer yer iyice daralıyor, karşıdan minibüs gelirse geniş bir yerde beklemek gerekiyor.</p>\n<p>Çamlıhemşin&#39;e inip diğer kola girince Ayder&#39;desiniz: Zilkale&#39;den 37 kilometre, bir saati biraz aşıyor. Yaylaya girişte araç ücreti alınıyor, 2026&#39;da otomobil için 195 TL. Girişte büyük bir otopark ve köye giden servis var. Otellerin kendi düzeni olabiliyor, aracı nereye bırakacağınızı önceden sorun.</p>\n<p>Ayder&#39;in kaplıcası 2026 sonbaharında yeni binasına taşındı. Saatler o günden beri değişti, gitmeden telefon edin.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=41.0255%2C40.5177&amp;destination=40.9530%2C41.1020&amp;waypoints=40.9261%2C40.9538&amp;travelmode=driving\">6. günün rotasını Google Haritalar&#39;da aç</a></p>\n<p><img src=\"/content/zilkale-castle.webp\" alt=\"Ormanın üstünde, kaya üzerinde Zilkale\" title=\"Ece Hasdemir / Unsplash\"></p>\n<p><img src=\"/content/ayder-village.webp\" alt=\"Ormanlık yamaçlar arasında Ayder\" title=\"Huseyin Kaya / Unsplash\"></p>\n<h2>7. gün: Dönüş</h2>\n<p>Ayder&#39;den Trabzon Havalimanı&#39;na 155 kilometre, molasız iki buçuk saate yakın. Öğleden sonraki uçak için en geç dokuzda çıkın. Yazın iç hat uçuşundan dört, dış hat uçuşundan beş saat önce yola koyulmak rahat bir pay bırakır.</p>\n<p>Rize-Artvin Havalimanı&#39;ndan uçabiliyorsanız son sabah çok hafifliyor. Yaklaşık 50 kilometre, bir saatten az.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=40.9530%2C41.1020&amp;destination=40.9951%2C39.7800&amp;travelmode=driving\">7. günün rotasını Google Haritalar&#39;da aç</a></p>\n<h2>Yağmurda ne yapmalı?</h2>\n<p>Yağacak. Trabzon&#39;da çoğu ay 10–13 gün yağışlı, Rize&#39;de daha fazla. Manzaraya bağlı günleri kaydırmak yeterli.</p>\n<ul>\n<li><ol start=\"2\">\n<li>ve 3. gün, otel değiştirmeden yer değiştirebilir. Sümela siste de etkileyici, Hıdırnebi siste boşuna yol.</li>\n</ol>\n</li>\n<li>Çal Mağarası, Ayasofya Camii ve çarşı yağmurda da gezilir.</li>\n<li>Sağanaktan sonra yayla yoluna girmeyin, vadi yollarında küçük heyelanlara karşı yavaşlayın.</li>\n<li><ol start=\"4\">\n<li>ve 6. günün sabahında Alo 159&#39;u arayın ya da e-Devlet&#39;ten kapalı yollara bakın.</li>\n</ol>\n</li>\n</ul>\n<h2>Yolda ne yenir?</h2>\n<p>Trabzon&#39;un coğrafi işaretli lezzetlerinin birçoğu bu rotanın üstünde, mola yerlerini buna göre seçebilirsiniz.</p>\n<table>\n<thead>\n<tr>\n<th>Lezzet</th>\n<th>Nerede?</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Akçaabat köftesi</td>\n<td>3. gün, Akçaabat</td>\n</tr>\n<tr>\n<td>Hamsiköy sütlacı</td>\n<td>2. gün, Hamsiköy</td>\n</tr>\n<tr>\n<td>Trabzon kuymağı</td>\n<td>Kahvaltıda, özellikle 4–6. günler</td>\n</tr>\n<tr>\n<td>Sürmene pidesi</td>\n<td>4. gün, Of&#39;tan önce sahilde</td>\n</tr>\n<tr>\n<td>Vakfıkebir ekmeği</td>\n<td>Trabzon&#39;daki fırınlarda</td>\n</tr>\n<tr>\n<td>Alabalık</td>\n<td>Uzungöl ve Fırtına Vadisi</td>\n</tr>\n</tbody></table>\n<h2>Bütçede unutulan kalemler</h2>\n<p>Araç, yakıt ve otel dışında şunları hesaba katın: Sümela&#39;da giriş ve servis, Uzungöl&#39;de otopark, Ayder&#39;de araç girişi, Çal Mağarası ve Zilkale biletleri. Türk vatandaşları Sümela&#39;da Müzekart kullanabiliyor, yola çıkmadan kartın geçerliliğine bakın. Ücretler yıl içinde değişebildiği için burada liste vermedik, gideceğiniz hafta resmî sayfadan kontrol edin.</p>\n<p>Bir miktar nakit bulundurun. Köy kahvesi, küçük otopark ve minibüste kart geçmeyebilir.</p>\n<h2>Bavula ne koymalı?</h2>\n<p>Aynı hafta içinde hem deniz kıyısında hem 2.000 metreye yakın olacaksınız. Yağmurluk, akşam için kalın bir üst, tabanı kaymayan ayakkabı ve kuru bir yedek çift alın. Araç için telefon tutucu ve şarj, yol tutan varsa ilacı, iki ilin çevrimdışı haritası da çantada olsun.</p>\n<h2>Rotayı kendinize uydurun</h2>\n<p><strong>Çocukla:</strong> Rize&#39;de kalmayın, Ayder&#39;de iki gece geçirin. Bir kez daha bavul toplamamış olursunuz.</p>\n<p><strong>Kışın:</strong> Trabzon, Sümela, Uzungöl ve Ayder kalsın. Hıdırnebi, Karester ve Zilkale&#39;yi yolun açık olduğunu öğrenmeden plana koymayın. Hava erken kararıyor, sürüşü dörtte bitirin. Kış lastiği şart, Ayder için zincir de bulundurun.</p>\n<p><strong>Beş gününüz varsa:</strong> 1, 2, 4 ve 5. günleri yapın, Rize&#39;den Trabzon&#39;a dönün. Havalimanı 73 kilometre.</p>\n<p><strong>On gününüz varsa:</strong> Uzungöl&#39;e ve Fırtına Vadisi&#39;ne birer gece ekleyin, sonra Artvin&#39;e doğru devam edin.</p>\n<p><strong>Batum&#39;u düşünüyorsanız:</strong> Ayrı bir gezi yapın. Sınır beklemesi belirsiz, kiralık araçla yurt dışına çıkış da firmanın yazılı iznine bağlı.</p>\n<h2>Rezervasyon sırası</h2>\n<p>Önce uçak, ardından araç, sonra Uzungöl ve Ayder otelleri. Yazın ilk dolan yerler onlar. Trabzon&#39;da seçenek daha fazla.</p>\n<p>İki kişiyseniz <a href=\"vehicle:hyundai-bayon\">Hyundai Bayon</a> bütün rotayı asfaltta rahatça tamamlar. Aileyle ve bagajla geliyorsanız <a href=\"vehicle:renault-duster\">Renault Duster</a> ya da hibrit <a href=\"vehicle:citroen-c5-aircross\">Citroën C5 Aircross</a> daha uygun. 750 kilometrelik bir haftada günlük kilometre sınırı can sıkar, FUMES araçlarında böyle bir sınır yok. Ehliyet, kasko ve teslim kontrolü için <a href=\"article:trabzon-car-rental-guide\">araç kiralama rehberimize</a> bakın.</p>\n<p>Uçuş saatlerinizi ve kaç kişi olduğunuzu <a href=\"whatsapp:\">WhatsApp&#39;tan</a> yazın, hangi günlerin sizin için vazgeçilmez olduğunu da ekleyin. Aracı ve teslim noktasını ona göre önerelim.</p>",
+    "faqs": [
+     {
+      "q": "7 günlük rota toplam kaç kilometre?",
+      "a": "Trabzon Havalimanı'na dönüş dahil yaklaşık 750 kilometre. En uzun gün, Ayder'den havalimanına 155 kilometreyle son gün."
+     },
+     {
+      "q": "Aracı Rize-Artvin Havalimanı'nda bırakabilir miyim?",
+      "a": "Araçları Rize-Artvin Havalimanı'nda da teslim alıyoruz. Trabzon'da alıp Rize'de bırakmayı düşünüyorsanız teklif isterken belirtin, koşulları önceden netleştirelim."
+     },
+     {
+      "q": "Karadeniz turu için en iyi ay hangisi?",
+      "a": "Yaylalar dahil bütün rota için haziran–ekim başı. Temmuz ve ağustosta kalabalık artıyor, eylül daha sakin."
+     },
+     {
+      "q": "Bu rota için SUV şart mı?",
+      "a": "Hayır. Konaklanan yerlerin hepsine asfaltla ulaşılıyor. Karester gibi yaylaları ekleyecekseniz yerden yüksek bir araç rahat ettirir."
+     },
+     {
+      "q": "Batum'u da ekleyebilir miyim?",
+      "a": "Yedi güne sığdırmak yorucu olur. Kiralık araçla yurt dışına çıkmak için firmanın yazılı izni gerekir, bu konuyu kiralamadan önce mutlaka konuşun."
+     }
+    ],
+    "cover_alt": "Altındere Vadisi'nin üzerinde, kayalığa kurulu Sümela Manastırı",
+    "whatsapp_message": "Merhaba FUMES, 7 günlük Trabzon Rize gezisi için araç istiyorum. Varış tarihim ve kişi sayım:",
+    "seo_title": "7 Günlük Trabzon Rize Gezi Planı: Uzungöl, Sümela, Ayder, Zilkale",
+    "seo_description": "Arabayla bir haftalık Doğu Karadeniz planı: Sümela, Hamsiköy, Hıdırnebi, Çal Mağarası, Uzungöl, Rize, Zilkale ve Ayder. Günlük kilometreler, süreler, konaklama ve yağmurda ne yapılır.",
+    "title": "Arabayla 7 Günlük Trabzon ve Rize Rotası: Gün Gün Mesafe ve Süreler",
+    "excerpt": "Üç gece Trabzon, birer gece Uzungöl, Rize ve Ayder. Yaklaşık 750 kilometrelik bir haftayı, her günün gerçek sürüş süresi, yağmur planı ve kış notlarıyla anlattık."
+   },
+   "ar": {
+    "slug": "7-day-trabzon-rize-itinerary-ar",
+    "body": "<p>تبدو منطقة الشمال التركي صغيرة على الخريطة. بين طرابزون وآيدر 155 كيلومترًا، ومن اعتاد طرق الخليج السريعة سيقدّرها بساعة ونصف. الواقع أنها تقترب من ساعتين ونصف، لأن الجزء الأخير يصعد في وادٍ ضيق بمحاذاة النهر. وكثير من الجداول المنشورة تتجاهل ذلك فتجمع أوزنجول وريزا وآيدر في يومين، فيقضي الأطفال معظم الإجازة في المقعد الخلفي.</p>\n<p>في هذا البرنامج لا تتجاوز القيادة ساعتين أو ثلاثًا في أغلب الأيام. تبدأ بثلاث ليالٍ في طرابزون، ثم ليلة في أوزنجول وليلة في ريزا وليلة في آيدر. راجعنا المسافات والمدد في 22 ديسمبر 2026 في حركة يوم عمل عادي، فأضف إليها الربع إذا سافرت في ذروة الصيف.</p>\n<h2>الأسبوع في جدول واحد</h2>\n<table>\n<thead>\n<tr>\n<th>اليوم</th>\n<th>المسار</th>\n<th>القيادة</th>\n<th>المبيت</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>المطار، طرابزون، بحيرة سيرا</td>\n<td>32 كم</td>\n<td>طرابزون</td>\n</tr>\n<tr>\n<td>2</td>\n<td>سوميلا، حمسي كوي</td>\n<td>138 كم</td>\n<td>طرابزون</td>\n</tr>\n<tr>\n<td>3</td>\n<td>حيدر نبي، كهف تشال، أكتشابات</td>\n<td>110 كم</td>\n<td>طرابزون</td>\n</tr>\n<tr>\n<td>4</td>\n<td>الساحل ثم أوزنجول</td>\n<td>92 كم</td>\n<td>أوزنجول</td>\n</tr>\n<tr>\n<td>5</td>\n<td>كارستر ثم ريزا</td>\n<td>100 كم</td>\n<td>ريزا</td>\n</tr>\n<tr>\n<td>6</td>\n<td>وادي فرتينا، زيل كالي، آيدر</td>\n<td>123 كم</td>\n<td>آيدر</td>\n</tr>\n<tr>\n<td>7</td>\n<td>آيدر – مطار طرابزون</td>\n<td>155 كم</td>\n<td>السفر</td>\n</tr>\n</tbody></table>\n<h2>اليوم الأول: وصول هادئ</h2>\n<p>استلم السيارة من المطار، ووسط المدينة على بعد عشر دقائق. ضع الحقائب في الفندق وتجول حول الميدان (Meydan) مشيًا، فالشوارع القديمة ضيقة ومنحدرة والبحث عن موقف فيها متعب.</p>\n<p>بعد العصر توجه إلى بحيرة سيرا (Sera Gölü) على مسافة 13 كيلومترًا غربًا. تكوّنت عام 1950 حين سدّ انهيار أرضي مجرى الوادي، وهي مكان مناسب لكوب شاي بعد السفر. ثم اصعد قبل الغروب إلى بوزتبه (Boztepe)، التلة المطلة على المدينة. افتُتح فيها عام 2023 ممشى خشبي مرتفع بطول 1,100 متر تقريبًا، ومنه ترى المدينة والبحر معًا.</p>\n<p>إن وصلت رحلتك ليلًا فاترك هذا كله للغد. نم جيدًا، واطلب أن تصلك السيارة إلى الفندق صباحًا.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=40.9951%2C39.7800&amp;destination=40.9860%2C39.6148&amp;waypoints=41.0054%2C39.7309&amp;travelmode=driving\">مسار اليوم 1 على خرائط Google</a></p>\n<h2>اليوم الثاني: دير سوميلا وأرز بالحليب في حمسي كوي</h2>\n<p>اخرج في الثامنة والنصف. الطريق إلى سوميلا (Sümela Manastırı) يمر ببلدة ماتشكا (Maçka)، والمسافة 47 كيلومترًا في نحو ساعة. تتوقف السيارات الخاصة في الموقف السفلي، ومنه تنقلك حافلة صغيرة، ثم يبقى ممر قصير في الغابة ودرج حجري طويل وحاد. اترك عربة الأطفال في السيارة، ومن يشكو من ركبتيه يستطيع الاكتفاء بمشاهدة الدير من الوادي.</p>\n<p>تُرجع الرواية المتوارثة تأسيس الدير إلى أواخر القرن الرابع الميلادي، أما أغلب المباني الظاهرة فأُضيفت في القرون التالية، بعضها ملتصق بالجرف وبعضها داخله. خصص للزيارة ساعتين إلى ثلاث مع النقل. تقصر ساعات العمل في الشتاء، والمصادر التي راجعناها غير متفقة على موعد الإغلاق، فتأكد من موقع المتاحف الرسمي muze.gov.tr واذهب صباحًا.</p>\n<p>بعد الظهر أكمل إلى قرية حمسي كوي (Hamsiköy)، على بعد 40 كيلومترًا في نحو 40 دقيقة. تشتهر القرية بطبق السوتلاتش (sütlaç)، وهو أرز بالحليب يُخبز في الفرن، ومسجل منذ 2017 مؤشرًا جغرافيًا باسمها. والعودة إلى طرابزون 51 كيلومترًا.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=41.0054%2C39.7309&amp;destination=41.0054%2C39.7309&amp;waypoints=40.6901%2C39.6584%7C40.6844%2C39.4792&amp;travelmode=driving\">مسار اليوم 2 على خرائط Google</a></p>\n<h2>اليوم الثالث: فوق السحاب وتحت الأرض</h2>\n<p>اختر لهذا اليوم أكثر أيامك صفاءً، لأن مرتفعات حيدر نبي (Hıdırnebi) تُزار من أجل المنظر. تبعد 40 كيلومترًا عن وسط المدينة، نحو ساعة، وترتفع قرابة 1,600 متر. قد ترى الساحل من فوق، وقد ترى السحاب تحتك، وقد تجد نفسك داخله.</p>\n<p>ومنها إلى كهف تشال (Çal Mağarası) 24 كيلومترًا على طرق صغيرة تستغرق 45 دقيقة. ممشى خشبي مضاء يتبع مجرى ماء داخل الجبل، والأطفال يحبونه. أعلنت بلدية طرابزون الكبرى أنه مفتوح يوميًا من 9:00 إلى 17:00 في الموسم الشتوي الحالي. خذ سترة، فالجو داخله بارد.</p>\n<p>في طريق العودة توقف في أكتشابات (Akçaabat) لتناول كفتتها المشهورة. وإن بقي وقت فزُر جامع آيا صوفيا في طرابزون، وهو كنيسة بيزنطية من القرن الثالث عشر عادت مسجدًا منذ 2020، وما زالت فيها رسوم جدارية قديمة. وإن كنت تبحث عن هدية، فاسأل في سوق الصاغة عن «حصير طرابزون» (Trabzon hasırı)، وهي مشغولات ذهبية تُنسج أسلاكها باليد.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=41.0054%2C39.7309&amp;destination=41.0054%2C39.7309&amp;waypoints=40.9549%2C39.4318%7C40.8652%2C39.3795&amp;travelmode=driving\">مسار اليوم 3 على خرائط Google</a></p>\n<h2>اليوم الرابع: إلى أوزنجول</h2>\n<p>يوم خفيف، 92 كيلومترًا في ساعة ونصف. اتبع الساحل شرقًا حتى أوف، ثم اصعد عبر تشايكارا. الخروج في التاسعة يجعلك تصل وتجد موقفًا قبل الحافلات السياحية.</p>\n<p>امشِ حول البحيرة، وهي كيلومتران على أرض مستوية، ثم اصعد إلى المطل ما دام الضوء جيدًا. بعد مغادرة الحافلات عصرًا تهدأ القرية، ولهذا اخترنا المبيت فيها. تفاصيل المواقف والمطل والمرتفعات في <a href=\"article:uzungol-driving-guide\">دليل أوزنجول</a>.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=41.0054%2C39.7309&amp;destination=40.6335%2C40.2788&amp;travelmode=driving\">مسار اليوم 4 على خرائط Google</a></p>\n<p><img src=\"/content/uzungol-valley-clouds.webp\" alt=\"وادي أوزنجول والسحب تعبر فوق القمم\" title=\"Shaakheh / Unsplash\"></p>\n<h2>اليوم الخامس: المرتفعات صباحًا والشاي عصرًا</h2>\n<p>إذا كانت السماء صافية والطريق جافًا فاصعد إلى كارستر (Karester)، نحو 16 كيلومترًا و25 إلى 40 دقيقة في كل اتجاه. اسأل الفندق عن الطريق أولًا. وإن أمطرت ليلًا فابقَ قرب البحيرة وتناول فطورك على مهل.</p>\n<p>بعدها انزل إلى أوف واتجه شرقًا إلى ريزا، 68 كيلومترًا في أكثر من ساعة بقليل. اكتب في الملاحة مدينة Of أولًا حتى لا يأخذك التطبيق جنوبًا إلى طريق بايبورت الجبلي الخطر.</p>\n<p>من ريزا يأتي نحو ثلثي إنتاج تركيا من الشاي. فوق المدينة حديقة الشاي النباتية (Ziraat Botanik Çay Bahçesi)، تأسست عام 1924 مشتلًا، ولها شرفة تطل على البحر. اجلس فيها قبل المغرب مع إبريق شاي. واحمل مظلة، فأمطار ريزا أغزر بكثير من أمطار طرابزون.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=40.6335%2C40.2788&amp;destination=41.0255%2C40.5177&amp;travelmode=driving\">مسار اليوم 5 على خرائط Google</a></p>\n<p><img src=\"/content/tea-field.webp\" alt=\"صفوف من شجيرات الشاي على سفح جبلي\" title=\"onur ozkardes / Unsplash\"></p>\n<h2>اليوم السادس: وادي فرتينا وقلعة زيل كالي وآيدر</h2>\n<p>ابدأ في التاسعة. انعطف من أردشن (Ardeşen) نحو الجبال مع نهر فرتينا (Fırtına Deresi) والجسور الحجرية المقوسة. بعد تشامليهمشين (Çamlıhemşin) طريق إسفلتي ضيق يصعد إلى قلعة زيل كالي (Zilkale) القائمة على صخرة وسط الغابة. المسافة من ريزا 86 كيلومترًا، فخصص لها ساعة ونصفًا، وانتظر في الأماكن الواسعة إذا قابلتك حافلة.</p>\n<p>عد إلى تشامليهمشين وخذ الفرع الآخر إلى آيدر (Ayder Yaylası)، على ارتفاع نحو 1,350 مترًا. بين القلعة وآيدر 37 كيلومترًا، أكثر من ساعة بقليل. تُدفع عند المدخل رسوم للسيارة بلغت 195 ليرة في 2026، وهناك موقف كبير تنقلك منه حافلة إلى القرية. ولبعض الفنادق ترتيب خاص، فاسأل فندقك أين تترك السيارة.</p>\n<p>في آيدر حمامات معدنية انتقلت إلى مبنى جديد في خريف 2026، وقد تغيّرت مواعيدها منذ ذلك الوقت. اتصل قبل الذهاب، واسأل عن الأوقات المخصصة للنساء والعائلات إن كان ذلك يهمك.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=41.0255%2C40.5177&amp;destination=40.9530%2C41.1020&amp;waypoints=40.9261%2C40.9538&amp;travelmode=driving\">مسار اليوم 6 على خرائط Google</a></p>\n<p><img src=\"/content/zilkale-castle.webp\" alt=\"قلعة زيل كالي على صخرتها فوق الغابة\" title=\"Ece Hasdemir / Unsplash\"></p>\n<p><img src=\"/content/ayder-village.webp\" alt=\"قرية آيدر بين سفوح تكسوها الغابات\" title=\"Huseyin Kaya / Unsplash\"></p>\n<h2>اليوم السابع: العودة</h2>\n<p>من آيدر إلى مطار طرابزون 155 كيلومترًا، نحو ساعتين ونصف من دون توقف. لرحلة بعد الظهر اخرج في التاسعة على الأكثر، وفي الصيف اترك خمس ساعات قبل موعد الرحلة الدولية لتشمل الطريق والزحام وتسليم السيارة.</p>\n<p>وإن وجدت رحلة من مطار ريزا-أرتفين فالصباح الأخير أسهل بكثير: نحو 50 كيلومترًا في أقل من ساعة.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=40.9530%2C41.1020&amp;destination=40.9951%2C39.7800&amp;travelmode=driving\">مسار اليوم 7 على خرائط Google</a></p>\n<h2>عندما تمطر</h2>\n<p>ستمطر في يوم ما. يكفي أن تنقل الأيام التي تعتمد على المنظر:</p>\n<ul>\n<li>بدّل بين اليومين الثاني والثالث، فالفندق واحد. الضباب يزيد سوميلا جمالًا، لكنه يُفقد زيارة حيدر نبي معناها.</li>\n<li>كهف تشال وجامع آيا صوفيا والسوق المغطى تصلح كلها ليوم ممطر.</li>\n<li>بعد المطر الغزير تجنب طرق المرتفعات، وامنح طرق الأودية وقتًا أطول لاحتمال سقوط أحجار أو أتربة.</li>\n<li>قبل اليومين الرابع والسادس اطلب من الفندق أن يسأل عن الطريق على الرقم 159.</li>\n</ul>\n<h2>ماذا تأكل في الطريق؟</h2>\n<p>لعدد من أطباق طرابزون تسجيل رسمي باسم المنطقة، ومعظمها على طريقك:</p>\n<table>\n<thead>\n<tr>\n<th>الطبق</th>\n<th>أين تجده</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>كفتة أكتشابات (Akçaabat köftesi)</td>\n<td>اليوم الثالث، أكتشابات</td>\n</tr>\n<tr>\n<td>الأرز بالحليب (Hamsiköy sütlacı)</td>\n<td>اليوم الثاني، حمسي كوي</td>\n</tr>\n<tr>\n<td>الكويماك (kuymak)، ذرة بالزبدة والجبن الذائب</td>\n<td>على الفطور، وخصوصًا من اليوم الرابع إلى السادس</td>\n</tr>\n<tr>\n<td>بيدا سورمنه (Sürmene pidesi)</td>\n<td>اليوم الرابع، على الساحل قبل أوف</td>\n</tr>\n<tr>\n<td>سمك السلمون المرقط (alabalık)</td>\n<td>أوزنجول ووادي فرتينا</td>\n</tr>\n</tbody></table>\n<p>اسأل عن السعر قبل الطلب في المطاعم التي لا تعرض قائمة أسعار، فهذا أمر عادي هناك.</p>\n<h2>مصاريف يغفل عنها كثيرون</h2>\n<p>غير السيارة والوقود والفنادق، احسب تذكرة سوميلا وحافلة النقل إليها، ومواقف أوزنجول، ورسم دخول السيارة إلى آيدر، وتذكرتي كهف تشال وزيل كالي. لغير الأتراك تذكرة خاصة في سوميلا، ذكرت المصادر التي راجعناها لعام 2026 أنها نحو 20 يورو، وتصبح 22 يورو من 1 أبريل 2027 بحسب التعرفة المنشورة للمتاحف. تتغير الرسوم في تركيا كثيرًا، فراجع الصفحة الرسمية في أسبوع سفرك.</p>\n<p>واحمل مبلغًا نقديًا بالليرة، فالمقاهي الصغيرة وبعض المواقف والحافلات قد لا تقبل البطاقات.</p>\n<h2>الملابس والأغراض</h2>\n<p>ستكون في أسبوع واحد على شاطئ البحر وعلى ارتفاع يقارب ألفي متر. خذوا لكل فرد سترة مقاومة للمطر وقطعة دافئة للمساء وحذاء لا ينزلق وزوجًا جافًا احتياطيًا. وللسيارة حامل هاتف وشاحن وأكياس للملابس المبللة، ودواء لدوار الطريق إن كان أحد الأطفال يعاني منه، وخرائط المحافظتين محفوظة على الهاتف.</p>\n<h2>عدّل البرنامج على قياسك</h2>\n<p><strong>عائلة مع أطفال:</strong> ألغِ ليلة ريزا واقضِ ليلتين في آيدر، أو زد ليلة في أوزنجول. كل فندق تستغني عنه يوفر عليك صباحًا كاملًا من ترتيب الحقائب.</p>\n<p><strong>خمسة أيام فقط:</strong> نفّذ الأيام 1 و2 و4 و5، ثم عد من ريزا إلى مطار طرابزون، والمسافة 73 كيلومترًا.</p>\n<p><strong>عشرة أيام:</strong> أضف ليلة ثانية في أوزنجول وليلة في وادي فرتينا، ثم أكمل نحو أرتفين.</p>\n<p><strong>في الشتاء:</strong> أبقِ طرابزون وسوميلا وأوزنجول وآيدر. لا تصعد إلى حيدر نبي أو كارستر أو زيل كالي قبل التأكد من الطريق، وأنهِ القيادة قبل الرابعة عصرًا. الإطارات الشتوية ضرورية، واحمل السلاسل إلى آيدر.</p>\n<h2>ماذا تحجز أولًا؟</h2>\n<p>الطيران، ثم السيارة، ثم فنادق أوزنجول وآيدر لأنها الأسرع امتلاءً في الصيف. واختر فنادق فيها مواقف.</p>\n<p>لشخصين تكفي <a href=\"vehicle:hyundai-bayon\">هيونداي بايون</a> للبرنامج كله على الطرق المعبدة. وللعائلة مع الحقائب نقترح <a href=\"vehicle:renault-duster\">رينو داستر</a> أو <a href=\"vehicle:citroen-c5-aircross\">سيتروين C5 إيركروس</a> الهجينة. وإن كنتم أكثر من خمسة أشخاص فأخبرونا مبكرًا، لأن السيارات الأربع في أسطولنا بخمسة مقاعد. الكيلومترات غير محدودة في FUMES، وهذا مهم في أسبوع من 750 كيلومترًا. وللرخصة والتأمين وفحص السيارة راجع <a href=\"article:trabzon-car-rental-guide\">دليل استئجار السيارة في طرابزون</a>.</p>\n<p>أرسل لنا على <a href=\"whatsapp:\">واتساب</a> مواعيد الطيران وعدد الأشخاص وأعمار الأطفال، ونقترح عليك السيارة ومكان الاستلام الأنسب لبرنامجك.</p>",
+    "faqs": [
+     {
+      "q": "كم كيلومترًا يبلغ برنامج الأيام السبعة؟",
+      "a": "نحو 750 كيلومترًا مع العودة إلى مطار طرابزون. أطول يوم هو الأخير، من آيدر إلى المطار، ومسافته 155 كيلومترًا."
+     },
+     {
+      "q": "كم ليلة تكفي في أوزنجول؟",
+      "a": "ليلة واحدة تكفي للبحيرة والمطل وصباح في المرتفعات. وإن كنتم مع أطفال أو تحبون الهدوء فليلتان أفضل."
+     },
+     {
+      "q": "هل يناسب البرنامج عائلة معها أطفال صغار؟",
+      "a": "نعم، بشرط تقليل تبديل الفنادق. ألغوا المبيت في ريزا واقضوا ليلتين في آيدر، وخذوا حاملة للطفل في سوميلا لأن الدرج لا يناسب العربة."
+     },
+     {
+      "q": "هل نستطيع إرجاع السيارة في مطار ريزا؟",
+      "a": "نستلم السيارات في مطار ريزا-أرتفين أيضًا. إذا كان الاستلام من طرابزون والإرجاع في ريزا فاذكر ذلك عند طلب السعر لنتفق على الشروط مسبقًا."
+     },
+     {
+      "q": "ما أفضل شهر لهذا البرنامج؟",
+      "a": "من يونيو إلى أوائل أكتوبر إذا أردت المرتفعات. سبتمبر أهدأ من يوليو وأغسطس. وفي الشتاء تبقى طرابزون وأوزنجول وآيدر ممكنة مع إطارات شتوية."
+     },
+     {
+      "q": "هل نحتاج إلى سيارة SUV؟",
+      "a": "كل أماكن المبيت في هذا البرنامج على طرق معبدة، فالسيارة العادية تكفي. تصبح SUV أفضل إذا زادت الحقائب أو أضفتم مرتفعات مثل كارستر."
+     }
+    ],
+    "cover_alt": "دير سوميلا مبنيًا في واجهة جرف صخري فوق وادي ألتندره المغطى بالغابات",
+    "whatsapp_message": "السلام عليكم، أحتاج إلى سيارة لبرنامج 7 أيام في طرابزون وريزا. تاريخ الوصول وعدد الأشخاص:",
+    "seo_title": "جدول سياحي طرابزون 7 أيام بالسيارة: أوزنجول وآيدر وسوميلا",
+    "seo_description": "برنامج سياحي لأسبوع في الشمال التركي بالسيارة: سوميلا وحمسي كوي وحيدر نبي وأوزنجول وريزا وزيل كالي وآيدر. مسافات ومدد قيادة مُراجَعة، وأماكن المبيت، ونصائح للعائلات والمطر والشتاء.",
+    "title": "برنامج سياحي 7 أيام في طرابزون وريزا بالسيارة",
+    "excerpt": "ثلاث ليالٍ في طرابزون وليلة في كل من أوزنجول وريزا وآيدر، بمجموع 750 كيلومترًا تقريبًا. لكل يوم مسافته ومدة قيادته، مع خطة للأيام الممطرة وتعديلات للعائلات."
+   },
+   "en": {
+    "slug": "7-day-trabzon-rize-itinerary",
+    "body": "<p>A map makes the eastern Black Sea look small. Trabzon to Ayder is 155 km, and on a motorway that would be an hour and a half. Here it takes nearly two and a half hours, because the last part follows a river up a narrow valley. Many published itineraries skip over this and put Uzungöl, Rize and Ayder into two days. You can do it, but you will remember the windscreen.</p>\n<p>This route keeps driving to around two or three hours on most days. You sleep three nights in Trabzon, then one each in Uzungöl, Rize and Ayder. Distances and times come from route checks made on 22 December 2026 with ordinary weekday traffic. In midsummer, add a quarter.</p>\n<h2>The week on one page</h2>\n<table>\n<thead>\n<tr>\n<th>Day</th>\n<th>Route</th>\n<th>Driving</th>\n<th>Night</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>Airport, Trabzon, Sera Lake</td>\n<td>32 km</td>\n<td>Trabzon</td>\n</tr>\n<tr>\n<td>2</td>\n<td>Sümela, Hamsiköy</td>\n<td>138 km</td>\n<td>Trabzon</td>\n</tr>\n<tr>\n<td>3</td>\n<td>Hıdırnebi, Çal Cave, Akçaabat</td>\n<td>110 km</td>\n<td>Trabzon</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Coast road to Uzungöl</td>\n<td>92 km</td>\n<td>Uzungöl</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Karester, then Rize</td>\n<td>100 km</td>\n<td>Rize</td>\n</tr>\n<tr>\n<td>6</td>\n<td>Fırtına valley, Zilkale, Ayder</td>\n<td>123 km</td>\n<td>Ayder</td>\n</tr>\n<tr>\n<td>7</td>\n<td>Ayder to Trabzon Airport</td>\n<td>155 km</td>\n<td>Flight home</td>\n</tr>\n</tbody></table>\n<p>That is 750 km in all, before detours for lunch or a second look at a view.</p>\n<h2>Day 1: Arrive, and stay close to the city</h2>\n<p>Collect the car at the airport and give yourself an easy first day. The centre is ten minutes away. Leave your bags at the hotel, ask where to park, and walk: the old streets around Meydan are quicker on foot than by car.</p>\n<p>In the afternoon drive 13 km west to Sera Lake (Sera Gölü), which exists because a landslide blocked the valley in 1950. It is a calm place for tea after a flight. Come back before sunset and go up to Boztepe, the hill behind the city. A raised wooden walkway about 1,100 metres long opened there in 2023, starting beside the old Kızlar convent, and the whole coast is laid out below it.</p>\n<p>If you land after dark, skip all of this. Sleep, and have the car brought to your hotel in the morning.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=40.9951%2C39.7800&amp;destination=40.9860%2C39.6148&amp;waypoints=41.0054%2C39.7309&amp;travelmode=driving\">Open the day 1 route in Google Maps</a></p>\n<h2>Day 2: Sümela and a bowl of rice pudding</h2>\n<p>Leave by half past eight. The road runs inland to Maçka and on into the Altındere valley, 47 km and about an hour. Private cars stop at the lower car park. From there a shuttle minibus takes you up, followed by a short forest path and a long flight of steep stone steps. Pushchairs stay in the car.</p>\n<p>According to tradition the monastery began in the late fourth century. Most of what you see was built up over the centuries that followed, against and partly inside the cliff. Plan two to three hours including the shuttle. Opening hours shrink in winter, and the sources we checked disagree on the exact closing time, so confirm on the ministry&#39;s museum site (muze.gov.tr) and go in the morning.</p>\n<p>In the afternoon, continue to Hamsiköy, 40 km and about 40 minutes away on the slopes below the Zigana pass. The village is known for its <em>sütlaç</em>, a baked rice pudding made with local milk that carries a registered geographical indication. Trabzon is 51 km from here.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=41.0054%2C39.7309&amp;destination=41.0054%2C39.7309&amp;waypoints=40.6901%2C39.6584%7C40.6844%2C39.4792&amp;travelmode=driving\">Open the day 2 route in Google Maps</a></p>\n<h2>Day 3: A plateau, a cave and meatballs</h2>\n<p>This is the day to move if the weather is poor, because Hıdırnebi is all about the view. The plateau is 40 km from the centre and about an hour&#39;s drive, at roughly 1,600 metres. On clear mornings you can see down to the coast. On others you may find yourself above a sea of cloud, or inside it.</p>\n<p>From Hıdırnebi it is 24 km to Çal Cave (Çal Mağarası), a slow 45 minutes on small roads. A lit wooden walkway follows an underground stream into the hill. The city authority lists it as open every day from 09:00 to 17:00 in the current winter season. Take a jacket and shoes that can get wet.</p>\n<p>Return through Akçaabat, on the coast, and eat <em>Akçaabat köftesi</em>, the grilled meatballs the town is known for. If you still have energy, visit the Ayasofya Mosque in Trabzon, a thirteenth-century Byzantine church with frescoes, used again as a mosque since 2020. Dress modestly and avoid prayer times.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=41.0054%2C39.7309&amp;destination=41.0054%2C39.7309&amp;waypoints=40.9549%2C39.4318%7C40.8652%2C39.3795&amp;travelmode=driving\">Open the day 3 route in Google Maps</a></p>\n<h2>Day 4: Along the coast and up to Uzungöl</h2>\n<p>An easy driving day: 92 km from the centre and an hour and a half. Follow the coast east to Of, turn inland, and climb through Çaykara. If you leave at nine you will be parked before the day-trip coaches arrive.</p>\n<p>Walk the circuit of the lake, which is flat and about two kilometres long. Go up to the viewing terrace while the light is good. When the coaches leave in the late afternoon, the village becomes a different place, and that is the reason to spend the night. Parking, viewpoints and the plateau roads are covered in our <a href=\"article:uzungol-driving-guide\">Uzungöl driving guide</a>.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=41.0054%2C39.7309&amp;destination=40.6335%2C40.2788&amp;travelmode=driving\">Open the day 4 route in Google Maps</a></p>\n<p><img src=\"/content/uzungol-valley-clouds.webp\" alt=\"Uzungöl valley with clouds moving over the ridge\" title=\"Shaakheh / Unsplash\"></p>\n<h2>Day 5: High pasture in the morning, tea in the afternoon</h2>\n<p>If the sky is clear and the road is dry, drive up to Karester, about 16 km and 25 to 40 minutes each way. Ask your hotel about the surface first. If it rained overnight, stay by the lake and enjoy a slow breakfast.</p>\n<p>Then go back down to Of and east to Rize, 68 km and a little over an hour from Uzungöl. When you leave Uzungöl, set the satnav to Of and not to any inland destination. The direct road south to Bayburt crosses the Derebaşı bends, which are dangerous and no place for a rental car.</p>\n<p>Rize province grows about two thirds of Türkiye&#39;s tea. The botanical tea garden above the town, founded in 1924 as a nursery, has a terrace over the bay and is a good place to understand how steep these fields are. Expect rain at any time of year. Rize receives far more than Trabzon, and the green is the result.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=40.6335%2C40.2788&amp;destination=41.0255%2C40.5177&amp;travelmode=driving\">Open the day 5 route in Google Maps</a></p>\n<p><img src=\"/content/tea-field.webp\" alt=\"Rows of tea bushes on a hillside\" title=\"onur ozkardes / Unsplash\"></p>\n<h2>Day 6: The Fırtına valley, Zilkale and Ayder</h2>\n<p>Start by nine. Head east along the coast, then turn inland at Ardeşen and follow the Fırtına river past old arched stone bridges. Beyond Çamlıhemşin a narrow asphalt road leads to Zilkale, a castle on a rock above the forest. Allow about an hour and a half from Rize for the 86 km. The road gets very narrow in places, so be ready to wait at a wider spot for an oncoming minibus.</p>\n<p>Come back down to Çamlıhemşin and take the other branch to Ayder, at about 1,350 metres. Zilkale to Ayder is 37 km and just over an hour. Drivers pay a vehicle entry fee at Ayder, 195 TL for a car in 2026. There is a large car park at the entrance with a shuttle into the village, and hotels usually have their own arrangements, so ask yours where to leave the car.</p>\n<p>Ayder also has thermal baths. The new building opened in autumn 2026, and hours have changed since, so call before you go.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=41.0255%2C40.5177&amp;destination=40.9530%2C41.1020&amp;waypoints=40.9261%2C40.9538&amp;travelmode=driving\">Open the day 6 route in Google Maps</a></p>\n<p><img src=\"/content/zilkale-castle.webp\" alt=\"Zilkale castle on its rock above the forest\" title=\"Ece Hasdemir / Unsplash\"></p>\n<p><img src=\"/content/ayder-village.webp\" alt=\"Ayder village between forested slopes\" title=\"Huseyin Kaya / Unsplash\"></p>\n<h2>Day 7: Back to the coast</h2>\n<p>Ayder to Trabzon Airport is 155 km and nearly two and a half hours without stops. For an afternoon flight, leave by nine. Set off at least five hours before an international departure in summer, which covers the drive, traffic around Rize and handing the car back.</p>\n<p>If you can fly from Rize-Artvin Airport, the last morning becomes much easier: it is about 50 km away and takes under an hour. Tell us early if you want to return the car there.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=40.9530%2C41.1020&amp;destination=40.9951%2C39.7800&amp;travelmode=driving\">Open the day 7 route in Google Maps</a></p>\n<h2>When it rains</h2>\n<p>It will, at some point. Trabzon has ten to thirteen rainy days in most months and Rize more. The trick is to move the days that depend on a view.</p>\n<ul>\n<li>Days 2 and 3 can be swapped without changing hotels. Sümela is atmospheric in mist, and Hıdırnebi is not worth the drive in it.</li>\n<li>Çal Cave, the Ayasofya Mosque and the city&#39;s covered bazaar all work in the rain.</li>\n<li>After heavy rain, avoid plateau roads and give valley roads extra time, because small landslips are common.</li>\n<li>Call 159, the highways information line, or ask your hotel to check closed roads before days 4 and 6.</li>\n</ul>\n<h2>What to eat along the way</h2>\n<p>The region is proud of its food, and several dishes are protected by a geographical indication. They also give you good reasons to stop.</p>\n<table>\n<thead>\n<tr>\n<th>Dish</th>\n<th>Where on this route</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><em>Akçaabat köftesi</em>, grilled meatballs</td>\n<td>Day 3, Akçaabat</td>\n</tr>\n<tr>\n<td><em>Hamsiköy sütlacı</em>, baked rice pudding</td>\n<td>Day 2, Hamsiköy</td>\n</tr>\n<tr>\n<td><em>Kuymak</em>, cornmeal with butter and melted cheese</td>\n<td>Any breakfast, especially days 4 to 6</td>\n</tr>\n<tr>\n<td><em>Sürmene pidesi</em>, long flatbread with cheese or meat</td>\n<td>Day 4, on the coast before Of</td>\n</tr>\n<tr>\n<td>Trout</td>\n<td>Uzungöl and the Fırtına valley</td>\n</tr>\n</tbody></table>\n<p>Menus outside the city often have no prices or no English. Ask before you order, which is normal and nobody will mind.</p>\n<h2>Money and small print</h2>\n<p>Apart from the car, fuel and hotels, budget for the Sümela ticket and its shuttle, parking at Uzungöl, the vehicle fee at Ayder and the entrance to Çal Cave and Zilkale. Foreign visitors pay a separate rate at Sümela, listed at about €20 in the 2026 sources we checked and at €22 from 1 April 2027 in the published tariff for museums. Fees in Türkiye are revised often, so look at the official page in the week you travel.</p>\n<p>Carry some lira in cash. Village cafés, small car parks and minibuses may not take cards.</p>\n<h2>Packing for four climates</h2>\n<p>You will be at sea level and near 2,000 metres in the same week. Bring a light waterproof jacket, a warm layer for the evenings, shoes with grip and one dry spare pair. Add a phone holder and charger for the car, motion-sickness tablets if anyone needs them, and offline maps of both provinces. A small bag for wet clothes is more useful than it sounds.</p>\n<h2>Changing the route to suit you</h2>\n<p><strong>With small children.</strong> Drop Rize town and spend two nights in Ayder. You change hotels less often and nobody has to pack on day 6. Skip the steps at Sümela with a toddler, or take turns.</p>\n<p><strong>In winter.</strong> Keep Trabzon, Sümela, Uzungöl and Ayder, and leave out Hıdırnebi, Karester and Zilkale unless you know the road is clear. Daylight is short, so start early and finish driving by four. Winter tyres are essential, and chains are sensible for Ayder.</p>\n<p><strong>With five days.</strong> Do days 1, 2, 4, 5 and then return to Trabzon from Rize, which is only 73 km from the airport.</p>\n<p><strong>With ten days.</strong> Add a second night in Uzungöl and one in the Fırtına valley before continuing towards Artvin.</p>\n<h2>What to book, and in what order</h2>\n<p>Flights first, then the car, then the hotels in Uzungöl and Ayder, which are the ones that fill in summer. Trabzon has more choice.</p>\n<p>For two people, a <a href=\"vehicle:hyundai-bayon\">Hyundai Bayon</a> covers the whole route on paved roads. With a family, luggage and an eye on Karester, the <a href=\"vehicle:renault-duster\">Renault Duster</a> or the hybrid <a href=\"vehicle:citroen-c5-aircross\">Citroën C5 Aircross</a> will be more comfortable. A week at this pace is exactly where a daily kilometre limit starts to hurt. FUMES cars come with unlimited kilometres. For licences, insurance questions and the handover check, read the <a href=\"article:trabzon-car-rental-guide\">Trabzon car rental guide</a>.</p>\n<p>Send us your flight times and the number of people on <a href=\"whatsapp:\">WhatsApp</a>, and tell us which of these days matter most to you. We will answer with a car that fits and the pickup point that saves you the most driving.</p>",
+    "faqs": [
+     {
+      "q": "How many kilometres is this seven-day route?",
+      "a": "About 750 km, including the return to Trabzon Airport. The longest single day is the last one, 155 km from Ayder to the airport."
+     },
+     {
+      "q": "Can I finish at Rize-Artvin Airport instead?",
+      "a": "Yes, and it shortens the last day to about 50 km. You would need a flight from there and an agreement with us about returning the car in Rize, so mention it when you ask for a quote."
+     },
+     {
+      "q": "Is seven days enough for Trabzon and Rize?",
+      "a": "Seven days covers the main sights without rushing and leaves room for one wet day. Reaching Artvin, Batumi or the high Kaçkar villages needs more time."
+     },
+     {
+      "q": "Which months suit this route?",
+      "a": "June to early October for the whole route, including the plateaus. In winter the towns, Uzungöl village and Ayder are still possible with winter tyres, but the plateau roads are mostly closed."
+     },
+     {
+      "q": "Do I need an SUV for a week like this?",
+      "a": "Every overnight stop is reached on paved roads, so a standard car is enough. An SUV gives more space and comfort if you add plateau roads such as Karester."
+     },
+     {
+      "q": "Should I book hotels in advance?",
+      "a": "In July, August and Turkish public holidays, yes, especially in Uzungöl and Ayder. Choose places with their own parking."
+     }
+    ],
+    "cover_alt": "Sümela Monastery built into a cliff face above the forested Altındere valley",
+    "whatsapp_message": "Hello FUMES, I would like a car for a 7-day trip through Trabzon and Rize. Arrival date and number of people:",
+    "seo_title": "7-Day Trabzon and Rize Itinerary by Car: Uzungöl, Sümela, Ayder",
+    "seo_description": "A seven-day self-drive route through Trabzon, Sümela, Uzungöl, Rize, Zilkale and Ayder. Daily distances, checked driving times, where to sleep, what to do in the rain, and how to adapt it for winter or children.",
+    "title": "Seven Days in Trabzon and Rize by Car: A Route With Realistic Driving Times",
+    "excerpt": "A week on Türkiye's eastern Black Sea coast in about 750 km: three nights in Trabzon, one by Uzungöl, one in Rize and one in Ayder, with driving times checked for every leg and a plan for wet days."
+   }
+  },
+  "relatedVehicles": [
+   "hyundai-bayon",
+   "renault-duster",
+   "citroen-c5-aircross"
+  ],
+  "gallery": [],
+  "category": "itineraries",
+  "tags": [
+   "itinerary",
+   "trabzon",
+   "rize",
+   "uzungol",
+   "ayder",
+   "planning"
+  ],
+  "relatedArticles": [
+   "uzungol-driving-guide",
+   "trabzon-car-rental-guide"
+  ],
+  "relatedDestinations": [
+   "trabzon",
+   "sumela",
+   "hidirnebi",
+   "cal-cave",
+   "uzungol",
+   "rize",
+   "zilkale",
+   "ayder"
+  ]
+ },
+ {
+  "key": "trabzon-car-rental-guide",
+  "cover": {
+   "path": "/content/trabzon-city-sea.webp",
+   "credit": "Youssef Mohamed / Unsplash",
+   "creditUrl": "https://images.unsplash.com/photo-1658795619256-b80cc474e22a",
+   "alt": null
+  },
+  "reviewStatus": "company_confirmation",
+  "lastVerified": "2026-12-22",
+  "sources": [
+   {
+    "title": "Google Maps driving directions",
+    "url": "https://www.google.com/maps",
+    "publisher": "Google",
+    "language": "en",
+    "claim": "Driving distances and times between the airport, Meydan, Sümela, Hıdırnebi, Uzungöl, Rize, Ayder and Zilkale",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "Read on Tuesday 22 December 2026 at about 15:15 local time. Recheck in July.",
+    "is_public": false
+   },
+   {
+    "title": "OSRM route tables (OpenStreetMap data)",
+    "url": "https://router.project-osrm.org/",
+    "publisher": "Project OSRM",
+    "language": "en",
+    "claim": "Distances for Of, Hamsiköy, Çal Cave, Karester, Sera Lake; free-flow times",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "Free-flow times are shorter than real ones.",
+    "is_public": false
+   },
+   {
+    "title": "Sürücü belgesi: sıkça sorulan sorular",
+    "url": "https://www.nvi.gov.tr/ssss-surucu-belgesi",
+    "publisher": "Nüfus ve Vatandaşlık İşleri Genel Müdürlüğü",
+    "language": "tr",
+    "claim": "Foreign nationals may drive on a foreign licence for 6 months, Turkish citizens for 1 year",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Yurtdışında yaşayan vatandaşlar için trafik kuralları",
+    "url": "https://www.mfa.gov.tr/yurtdisinda-yasayan-vatandaslarimizin_-ulkemize-izine-geldiklerinde-yararlanabilecekleri-trafik-kural-ve-bilgileri-.tr.mfa",
+    "publisher": "T.C. Dışişleri Bakanlığı",
+    "language": "tr",
+    "claim": "Turkish citizens: 1 year, certified translation after 6 months",
+    "published_on": "2022",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Convention on Road Traffic, Vienna 1968: status of participants",
+    "url": "https://treaties.un.org/doc/Publication/MTDSG/Volume%20I/Chapter%20XI/XI-B-19.en.xml",
+    "publisher": "United Nations Treaty Collection",
+    "language": "en",
+    "claim": "Türkiye acceded in 2013. Saudi Arabia, UAE, Kuwait, Qatar, Bahrain, Oman, Iraq, Egypt and Morocco are parties; Jordan and Lebanon not listed",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Türkiye travel advice: safety and security",
+    "url": "https://www.gov.uk/foreign-travel-advice/turkey/safety-and-security",
+    "publisher": "GOV.UK",
+    "language": "en",
+    "claim": "UK drivers need a 1968 IDP or a licence notarised in Turkish; the 1949 IDP is not accepted",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "1774 sayılı Kimlik Bildirme Kanunu",
+    "url": "https://alomaliye.com/1973/07/11/1774-sayili-kanun-kimlik-bildirme-kanunu/",
+    "publisher": "Alomaliye (law text)",
+    "language": "tr",
+    "claim": "Rental companies record the renter and notify the police before handover",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Motorlu Kara Taşıtlarının Kiralanması Hakkında Yönetmelik: özet ve SSS",
+    "url": "https://www.alomaliye.com/2026/08/15/motorlu-kara-tasitlarinin-kiralanmasi-hakkinda-yonetmelikle-ilgili-kapsamli-ozet-ve-sss/",
+    "publisher": "Alomaliye",
+    "language": "tr",
+    "claim": "2027 rental regulation: scope, deposit caps, 7-day settlement, independent damage report, kasko included, one-hour late return, HGS, child seat notice",
+    "published_on": "2026-08-15",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "Official text: Resmî Gazete, 15 August 2026. The site could not be opened from here, so a person should compare these points with the official text before publication.",
+    "is_public": true
+   },
+   {
+    "title": "Araç Kiralama Yönetmeliği: depozito ve hasar",
+    "url": "https://arabakarsilastirma.com.tr/blog/arac-kiralama-yonetmeligi-2026-depozito-hasar-resmi-gazete",
+    "publisher": "arabakarsilastirma.com.tr",
+    "language": "tr",
+    "claim": "Article numbers for the same rules (11, 12, 13, 14, 16, 17, 23)",
+    "published_on": "2026",
+    "verified_on": "2026-12-22",
+    "status": "partial",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Araç kiralamada yeni dönem: 1 Ocak'tan itibaren kurallar değişiyor",
+    "url": "https://www.haberler.com/guncel/ticaret-bakanligi-arac-kiralama-yonetmeliginin-20498447-haberi/",
+    "publisher": "Haberler.com",
+    "language": "tr",
+    "claim": "Ministry of Trade confirms the 1 January 2027 start",
+    "published_on": "2026-12-07",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Zorunlu trafik sigortası",
+    "url": "https://www.turkiyesigorta.com.tr/urunlerimiz/arac-sigortalari/trafik-sigortasi",
+    "publisher": "Türkiye Sigorta",
+    "language": "tr",
+    "claim": "Compulsory insurance covers third parties and not the driver's own vehicle",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Kasko genel şartları: teminat dışı haller",
+    "url": "https://www.tahanci.av.tr/kasko-genel-sartlari/",
+    "publisher": "Tahancı Hukuk",
+    "language": "tr",
+    "claim": "A.5.4 no licence, A.5.5 alcohol or drugs, A.5.10 leaving the scene",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "partial",
+    "notes": "Law firm summary. Compare with the TSB text.",
+    "is_public": false
+   },
+   {
+    "title": "2026 hız sınırları",
+    "url": "https://www.turkiyesigorta.com.tr/blog/arac/2026-otoban-ve-otoyol-hiz-sinirlari",
+    "publisher": "Türkiye Sigorta",
+    "language": "tr",
+    "claim": "Car speed limits 50, 90, 110 km/h",
+    "published_on": "2026-11-24",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Karayolları Trafik Yönetmeliği değişikliği, 9 Haziran 2008",
+    "url": "https://www.alomaliye.com/2008/06/09/karayollari-trafik-yonetmeliginde-degisiklik-yapilmasina-dair-yonetmelik-15/",
+    "publisher": "Alomaliye (regulation text)",
+    "language": "tr",
+    "claim": "Child restraint under 150 cm and 36 kg",
+    "published_on": "2008-06-09",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Kaza tespit tutanağı",
+    "url": "https://www.sbm.org.tr/upload/sbm/dokumanlar/kaza_tespit_tutanagi.pdf",
+    "publisher": "Sigorta Bilgi ve Gözetim Merkezi",
+    "language": "tr",
+    "claim": "When drivers may fill in the report themselves and when the police must come",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Tüm Türkiye'de tek acil numara",
+    "url": "https://www.milliyet.com.tr/gundem/icisleri-bakanligi-duyurdu-tum-turkiyede-tek-acil-numaraya-gecildi-6616677",
+    "publisher": "Milliyet",
+    "language": "tr",
+    "claim": "112 replaces separate emergency numbers in all 81 provinces",
+    "published_on": "2021-10-11",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "HGS (fast-pass system)",
+    "url": "https://www.kgm.gov.tr/Sayfalar/KGM/SiteEng/Root/HGSeng.aspx",
+    "publisher": "Karayolları Genel Müdürlüğü",
+    "language": "en",
+    "claim": "Tolls apply on motorways and bridges",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Karayollarından sürücülere uyarılar",
+    "url": "https://www.memurlar.net/haber/1155932/karayollarindan-suruculere-onemli-uyarilar.html?amp=1",
+    "publisher": "Memurlar.net",
+    "language": "tr",
+    "claim": "Alo 159 road information line",
+    "published_on": "2025-12-31",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Karayolları trafiğe kapalı yol sorgulama",
+    "url": "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+    "publisher": "e-Devlet",
+    "language": "tr",
+    "claim": "Public list of closed roads",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Trabzon iklim verileri",
+    "url": "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?m=TRABZON",
+    "publisher": "Meteoroloji Genel Müdürlüğü",
+    "language": "tr",
+    "claim": "Monthly averages 1927-2025 for Trabzon",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Rize iklim verileri",
+    "url": "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx?m=RIZE",
+    "publisher": "Meteoroloji Genel Müdürlüğü",
+    "language": "tr",
+    "claim": "October average 293.8 mm in Rize",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Trabzon'a 8 ayda 622 binin üzerinde yabancı turist",
+    "url": "https://herdemaviation.com/trabzona-ucuslar-artti-8-ayda-622-binin-uzerinde-yabanci-turist-ziyaret-etti/",
+    "publisher": "Herdem Aviation",
+    "language": "tr",
+    "claim": "622,000 foreign visitors January to August 2026, 55.6% Saudi",
+    "published_on": "2026-09-25",
+    "verified_on": "2026-12-22",
+    "status": "partial",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "2026-2027 kış lastiği zorunluluğu",
+    "url": "https://www.milligazete.com.tr/2026-2027-kis-lastigi-takvimi-nasil-baslangic-tarihi-ne-ozel-araclara-ceza-var-mi-hangi-lastikler-uygun",
+    "publisher": "Millî Gazete",
+    "language": "tr",
+    "claim": "Winter tyres compulsory for commercial vehicles only",
+    "published_on": "2026",
+    "verified_on": "2026-12-22",
+    "status": "partial",
+    "notes": "Same content read in another newspaper on 22 October 2026.",
+    "is_public": false
+   }
+  ],
+  "translations": {
+   "tr": {
+    "slug": "trabzon-arac-kiralama-rehberi",
+    "body": "<p>Trabzon Havalimanı şehrin dışında değil, neredeyse içinde. Bagajınızı aldıktan on dakika sonra Meydan&#39;dasınız. Asıl mesafe bundan sonra başlıyor: Uzungöl havalimanına 87, Ayder 155 kilometre. Sümela için Maçka&#39;dan yukarı, Altındere Vadisi&#39;ne girmek gerekiyor. Turlar buralara gidiyor ama saatini tur belirliyor. Karadeniz&#39;de sis bir anda iner, bazen bir süre sonra kalkar. Kendi aracınız varsa bir çay içip beklersiniz.</p>\n<p>Bu yazıda fiyat yok, çünkü fiyat tarihe, araca ve gün sayısına göre değişiyor. Onun yerine kiralamadan önce netleştirmeniz gereken konuları sıraladık.</p>\n<h2>Haritadaki kilometreye aldanmayın</h2>\n<p>Sahil yolu bölünmüş ve hızlı, ancak ilçe geçişlerinde ışıklar var. İç kesime döndüğünüzde yol daralıyor, tırmanış başlıyor. 40 kilometreyi bir saatte almak burada olağan.</p>\n<table>\n<thead>\n<tr>\n<th>Güzergâh</th>\n<th>Mesafe</th>\n<th>Ortalama süre</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Havalimanı – Meydan</td>\n<td>6 km</td>\n<td>10 dk</td>\n</tr>\n<tr>\n<td>Meydan – Sümela otopark bölgesi</td>\n<td>47 km</td>\n<td>1 saat</td>\n</tr>\n<tr>\n<td>Meydan – Hıdırnebi Yaylası</td>\n<td>40 km</td>\n<td>1 saat</td>\n</tr>\n<tr>\n<td>Havalimanı – Rize merkez</td>\n<td>73 km</td>\n<td>1 saat</td>\n</tr>\n<tr>\n<td>Havalimanı – Uzungöl</td>\n<td>87 km</td>\n<td>1 saat 20 dk</td>\n</tr>\n<tr>\n<td>Havalimanı – Ayder</td>\n<td>155 km</td>\n<td>2 saat 25 dk</td>\n</tr>\n</tbody></table>\n<p><em>Süreler 22 Aralık 2026&#39;da, hafta içi trafiğine göre kontrol edildi. Temmuz, ağustos ve bayram tatillerinde üzerine pay ekleyin.</em></p>\n<p>Yalnızca şehirde kalacaksanız aracı bütün tatil boyunca tutmanız gerekmeyebilir. Uzungöl veya Ayder planın içindeyse kesintisiz kiralamak daha rahat.</p>\n<h2>Havalimanında mı, otelde mi teslim almalı?</h2>\n<p>Gündüz iniyorsanız havalimanı mantıklı: taksiyle uğraşmaz, ilk günü boşa harcamazsınız. Gece uçuşunda durum değişir. Çaykara&#39;dan sonrası virajlı bir vadi yolu ve ilk kez karanlıkta geçmek yorucu. O gece Trabzon&#39;da kalıp aracı sabah otele istemek çoğu zaman daha iyi bir plan.</p>\n<p>FUMES; Trabzon Havalimanı&#39;nda, Rize-Artvin Havalimanı&#39;nda ve her iki şehirdeki otellerde araç teslim ediyor, geri alımı da buralarda yapıyor. Aracı Trabzon&#39;da alıp Rize&#39;de bırakmayı düşünüyorsanız bunu ilk mesajınızda belirtin. Farklı noktada bırakma önceden kararlaştırılmalı.</p>\n<h2>Yanınızda bulunması gerekenler</h2>\n<p>Kimliğiniz ya da pasaportunuz ve geçerli sürücü belgeniz. Kiralama şirketleri 1774 sayılı Kanun gereği kiracının kimlik ve sözleşme bilgilerini kaydetmek, aracı teslim etmeden önce de kolluğa bildirmek zorunda. Belge istenmesi bu yüzden bir formalite değil. Direksiyona birden fazla kişi geçecekse hepsinin adı sözleşmede yer almalı.</p>\n<p>Asgari yaş ve ehliyet süresi firmadan firmaya değişir. Fiyat sorarken sürücünün yaşını ve ehliyet tarihini de yazın.</p>\n<p>Yurt dışından tatile gelenler için ayrı bir kural var: Türk vatandaşları yabancı ülke ehliyetiyle girişten itibaren bir yıl, yabancı uyruklular altı ay araç kullanabiliyor. Eşiniz yabancı uyrukluysa onun süresi altı ay üzerinden hesaplanır.</p>\n<h2>Trafik sigortası, kasko, muafiyet</h2>\n<p>Kiralamada en çok karıştırılan üç kelime bunlar.</p>\n<p><strong>Zorunlu trafik sigortası</strong> karşı tarafa verdiğiniz maddi ve bedeni zararı, yasal limitler içinde karşılar. Altınızdaki aracın hasarını ödemez.</p>\n<p><strong>Kasko</strong> kiraladığınız aracı kapsar. 1 Ocak 2027&#39;den itibaren kasko ya da işletmenin eşdeğer güvencesi kira bedeline dahil olmak zorunda; ayrı bir paket diye şart koşulamıyor. Yine de ağır ihlaller kapsam dışında. Kasko genel şartlarına göre geçerli ehliyeti olmayan ya da yasal sınırın üzerinde alkollü bir sürücünün yol açtığı hasar teminat dışıdır. Kimliğini gizlemek için kaza yerinden ayrılmak da aynı sonucu doğurur.</p>\n<p><strong>Muafiyet</strong> hasarın sigorta tarafından ödenmeyen, sizde kalan ilk bölümüdür. Her poliçede bulunmaz, tutarı da değişir.</p>\n<p>FUMES araçlarını tam sigortayla kiralıyor. Kimden kiralarsanız kiralayın, onay vermeden önce şu dört sorunun cevabını yazılı alın:</p>\n<ul>\n<li>Muafiyet var mı, varsa ne kadar?</li>\n<li>Lastik, cam, ayna ve aracın altı kapsama giriyor mu?</li>\n<li>Stabilize yayla yolunda oluşan hasar nasıl değerlendiriliyor?</li>\n<li>Kaza sonrası hangi belge isteniyor?</li>\n</ul>\n<p>Üçüncü soruyu hafife almayın. Uzungöl ve Ayder&#39;in üstündeki yayla yollarının bir bölümü hâlâ asfalt değil.</p>\n<h2>Hangi araç?</h2>\n<p>Uzungöl&#39;e, Sümela&#39;ya ve Ayder&#39;in merkezine asfaltla çıkılıyor. Normal hava koşullarında her binek araç bu yollara yeter. Bagaj arttıkça ve asfalttan sonrası plana girdikçe seçim değişiyor.</p>\n<table>\n<thead>\n<tr>\n<th>Yolculuğunuz</th>\n<th>Aradığınız özellik</th>\n<th>Filomuzdaki karşılığı</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>İki kişi, şehir ve sahil, günübirlik Uzungöl</td>\n<td>Kolay park edilen, kompakt bir araç</td>\n<td><a href=\"vehicle:hyundai-bayon\">Hyundai Bayon</a></td>\n</tr>\n<tr>\n<td>Çocuklu aile, orta boy bagaj</td>\n<td>Yerden biraz yüksek, beş koltuk</td>\n<td><a href=\"vehicle:dacia-sandero\">Dacia Sandero Stepway</a></td>\n</tr>\n<tr>\n<td>Yaylalar ve daha çok eşya</td>\n<td>SUV gövde, daha fazla yerden yükseklik</td>\n<td><a href=\"vehicle:renault-duster\">Renault Duster</a></td>\n</tr>\n<tr>\n<td>Trabzon, Uzungöl, Rize arasında uzun günler</td>\n<td>Daha büyük, hibrit bir SUV</td>\n<td><a href=\"vehicle:citroen-c5-aircross\">Citroën C5 Aircross</a></td>\n</tr>\n</tbody></table>\n<p><img src=\"/content/renault-duster-boot.webp\" alt=\"Arka koltukları dik duran Renault Duster&#39;ın açık bagajı\" title=\"FUMES RENT A CAR\"></p>\n<p>Beş yetişkin ve büyük valizler bu araçların hepsinde sıkışık olur. Kişi ve bagaj sayısını yazın, tek araç yetmeyecekse açıkça söyleyelim. SUV taşlı ve çukurlu yolda rahatlık sağlar, ama karla kaplı ya da yağmurun götürdüğü bir yolu güvenli hâle getirmez.</p>\n<h2>Kilometre sınırı ve yakıt</h2>\n<p>Trabzon, Uzungöl ve Ayder&#39;i içine alan <a href=\"article:7-day-trabzon-rize-itinerary\">yedi günlük rotamız</a> sapmalar hariç yaklaşık 750 kilometre. Piyasadaki pek çok ilanda günlük kilometre sınırı var, bu yüzden iki fiyatı karşılaştırmadan önce bu satıra bakın. FUMES&#39;te kilometre sınırı yok.</p>\n<p>Yakıtın nasıl iade edileceğini teslimde konuşun, göstergenin fotoğrafını çekin. İç kesime girmeden depoyu sahilde doldurmak iyi bir alışkanlık. Bu rotalarda otoyol kullanılmıyor; sahil yolu da vadi yolları da devlet yolu.</p>\n<h2>İki teklifi karşılaştırırken</h2>\n<p>Günlük fiyat tek başına pek bir şey söylemez. Aynı soruları her firmaya sorun, cevapları yan yana yazın.</p>\n<table>\n<thead>\n<tr>\n<th>Sorulacak konu</th>\n<th>Fiyatı nasıl değiştirir?</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Günlük kilometre sınırı</td>\n<td>Düşük fiyat, sınır aşılınca haftanın sonunda daha pahalıya gelebilir</td>\n</tr>\n<tr>\n<td>Muafiyet ve depozito</td>\n<td>Karttan bloke edilen tutar ve hasarda size kalabilecek bölüm</td>\n</tr>\n<tr>\n<td>Ek sürücü, çocuk koltuğu</td>\n<td>Gün başına ücret alan firmalar var. Koltuğu en az iki gün önceden isteyin</td>\n</tr>\n<tr>\n<td>Teslim ve bırakma noktası</td>\n<td>Havalimanı, otel ve başka şehir ayrı fiyatlanabilir</td>\n</tr>\n<tr>\n<td>Yakıt</td>\n<td>Dolu alıp dolu bırakmak kontrolü en kolay yöntem</td>\n</tr>\n<tr>\n<td>Geç iade</td>\n<td>2027 kurallarına göre ilk bir saat ücretsiz, sonrasını sorun</td>\n</tr>\n<tr>\n<td>Aracın gidebileceği yerler</td>\n<td>Stabilize yolu ve bölge dışını ayrıca sorun</td>\n</tr>\n</tbody></table>\n<p>Haftalık ve aylık kiralama, günlük fiyatın yediyle ya da otuzla çarpımı değildir. Kaç gün kalacaksanız o süre için teklif isteyin. FUMES günlük, haftalık ve aylık kiralama yapıyor, gizli ücret eklemiyor. Yukarıdaki kalemlerin hepsini teklif mesajında yazılı olarak görmek hakkınız.</p>\n<h2>1 Ocak 2027&#39;de değişen kurallar</h2>\n<p>Motorlu Kara Taşıtlarının Kiralanması Hakkında Yönetmelik 15 Ağustos 2026&#39;da Resmî Gazete&#39;de yayımlandı, 1 Ocak 2027&#39;de yürürlüğe giriyor. Tüketiciye yapılan ve 29 günü geçmeyen kiralamaları kapsıyor. Yani tatil için yapılan kiralamaların neredeyse tamamını.</p>\n<table>\n<thead>\n<tr>\n<th>Konu</th>\n<th>Yeni kural</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Depozito</td>\n<td>6 güne kadar en fazla 3, 7–29 günde en fazla 7 günlük kira bedeli. Çek ve senet alınamıyor</td>\n</tr>\n<tr>\n<td>Depozitonun iadesi</td>\n<td>Araç geri verildikten sonra 7 gün içinde</td>\n</tr>\n<tr>\n<td>Hasar bedeli</td>\n<td>Bağımsız ve yetkili ekspertiz raporu şart. Olağan aşınma için kesinti yok</td>\n</tr>\n<tr>\n<td>Teslim ve iade belgesi</td>\n<td>İkisi de zorunlu. İade belgesine yazılmayan hasar sonradan istenemiyor</td>\n</tr>\n<tr>\n<td>Ön ödemeli rezervasyonun iptali</td>\n<td>Teslime 24 saat kalana kadar ücretsiz. Sonrasında, formda yazıyorsa en fazla bir günlük bedel</td>\n</tr>\n<tr>\n<td>HGS</td>\n<td>İsteyene bedelsiz veriliyor, yalnızca yapılan geçişin ücreti alınıyor</td>\n</tr>\n</tbody></table>\n<p>Bu tablo yolcular için bir özet, hukuki görüş değil. Yönetmeliğin tam metni Resmî Gazete&#39;nin 15 Ağustos 2026 tarihli sayısında.</p>\n<h2>Ne zaman rezervasyon yapmalı?</h2>\n<p>2026&#39;nın ilk sekiz ayında Trabzon&#39;a 622 binden fazla yabancı turist geldi, yarıdan fazlası Suudi Arabistan&#39;dan. Bölgenin en dolu dönemi temmuz ve ağustos. Belirli bir araç boyu istiyorsanız bu haftalar için erken yazın. Yaz ortasında ya da bayramda geliyorsanız uçak biletiyle birlikte aracı da ayırtın. Bahar, güz ve kış aylarında birkaç gün önceden yazmak çoğunlukla yeterli.</p>\n<h2>İmzadan önce on dakika</h2>\n<p>Aracın çevresinde, iyi ışıkta, tek seferde video çekerek dolaşın. Jantları ve ön camı atlamayın. Bagajı açıp stepne veya tamir kitini, reflektörü ve krikoyu görün. Motoru çalıştırıp uyarı lambalarına bakın. Sis farının düğmesini bulun, büyük ihtimalle lazım olacak. Kilometre ve yakıt göstergesinin fotoğrafı da telefonunuzda dursun.</p>\n<p>Var olan çizikler teslim belgesine yazılmalı, bir nüshası sizde kalmalı. Aracı geri verirken aynı turu bir kez daha atın ve iade belgesini almadan ayrılmayın.</p>\n<h2>Yolda</h2>\n<p>Aksi levhayla belirtilmedikçe otomobiller için hız sınırı yerleşim yerinde 50, şehirler arası çift yönlü yolda 90, bölünmüş yolda 110 km/s. Sahil yolu ilçelerin içinden geçtiği için sınır sık sık değişiyor.</p>\n<p>Boyu 150 santimin ve kilosu 36&#39;nın altındaki çocuklar için uygun çocuk koltuğu zorunlu. Rezervasyon sırasında çocuğun yaşını ve kilosunu yazın, uygunluğa bakalım.</p>\n<p>Yağmura şaşırmayın. Trabzon&#39;da ay başına ortalama 10–13 yağışlı gün düşüyor; Rize&#39;nin yalnızca ekim ortalaması 290 milimetreyi aşıyor. Islak yaprak, küçük heyelanlar ve bir anda inen sis yolun parçası. Uzun inişlerde frene yüklenmek yerine vitesi küçültün. Aralık–mart arasında sahilden yukarı çıkacaksanız kar durumunu ve lastiği önceden sorun. Zorunlu kış lastiği uygulaması ticari araçlar için geçerli, ama yayla yolunda hususi araç için de aynı ihtiyaç var.</p>\n<p>Yola çıkmadan önce Karayolları&#39;nın <strong>Alo 159</strong> hattını arayabilir ya da e-Devlet&#39;teki kapalı yol sorgulamasına bakabilirsiniz. Yayla yolları bu listede her zaman yer almaz. Onlar için en doğru bilgi, o sabah yukarıdan inmiş birinden, yani otelden ya da köydeki esnaftan gelir.</p>\n<h2>Kaza olursa</h2>\n<ol>\n<li>Dörtlüleri yakın, reflektörü yerleştirin, herkesin iyi olduğundan emin olun.</li>\n<li>Yaralı varsa <strong>112</strong>&#39;yi arayın ve araçların yerini değiştirmeyin. Polis ve jandarma da bu numaradan yönlendiriliyor.</li>\n<li>Yalnızca maddi hasar varsa ve iki sürücü de ehliyetli, alkolsüz, sigortalı ve anlaşmış durumdaysa tutanağı kendi aranızda doldurabilirsiniz. Bunlardan biri eksikse ekip çağırın.</li>\n<li>Araçların konumunu, plakaları ve karşı tarafın belgelerini fotoğraflayın.</li>\n<li>Herhangi bir onarıma onay vermeden önce bizi arayın.</li>\n</ol>\n<p>Otoparktaki küçük bir sürtmede bile tutanaksız ayrılmayın.</p>\n<h2>Aracı geri verirken</h2>\n<p>Bırakma noktasına uçuş için gereken saatten en az yarım saat önce varacak şekilde plan yapın. Yaz hafta sonlarında sahil yolu ağırlaşıyor, payı artırın. Yolda yakıtı tamamlayın, bagajı ve kapı ceplerini boşaltın, kilometre göründüğü hâlde aracı bir kez daha videoya alın. Uçuşunuz değişirse bir akşam önceden haber verin; saati kaydırmak terminal kapısında değil, o zaman kolay.</p>\n<h2>Bize ne yazmalısınız?</h2>\n<p>Tarihler, uçuş saatleri, aracı alıp bırakacağınız yer, kişi ve valiz sayısı, sürücünün yaşı, gitmek istediğiniz yerler. Bunları tek mesajda gönderirseniz tek cevapta sonuca varırız. Listenizde Uzungöl varsa önce <a href=\"article:uzungol-driving-guide\">Uzungöl yol rehberimize</a> göz atın; günübirlik mi gideceğinize, bir gece mi kalacağınıza karar vermenizi kolaylaştırır.</p>",
+    "faqs": [
+     {
+      "q": "Trabzon Havalimanı'nda araç teslimi yapıyor musunuz?",
+      "a": "Evet. Trabzon Havalimanı'nda, Rize-Artvin Havalimanı'nda ve iki şehirdeki otellerde araç teslim ediyor, aynı noktalarda geri alıyoruz. Uçuş numaranızı yazarsanız saati birlikte netleştiririz."
+     },
+     {
+      "q": "Yurt dışından aldığım ehliyetle araç kullanabilir miyim?",
+      "a": "Türk vatandaşları, yabancı ülkeden aldıkları sürücü belgesiyle Türkiye'ye girişten itibaren bir yıl, yabancı uyruklular altı ay araç kullanabilir. Türkiye'de altı aydan fazla kalan vatandaşların yanlarında belgenin onaylı Türkçe tercümesini de bulundurması gerekir."
+     },
+     {
+      "q": "Trafik sigortası kiralık araçtaki hasarı karşılar mı?",
+      "a": "Hayır. Zorunlu trafik sigortası karşı tarafa verdiğiniz zararı öder. Kullandığınız aracın hasarı kasko kapsamında değerlendirilir."
+     },
+     {
+      "q": "Araç kiralarken en fazla ne kadar depozito alınabilir?",
+      "a": "1 Ocak 2027'de yürürlüğe giren yönetmeliğe göre 6 güne kadar kiralamalarda en fazla 3, 7–29 günlük kiralamalarda en fazla 7 günlük kira bedeli. Tutarın, aracın iadesinden sonraki 7 gün içinde sonuçlandırılması gerekiyor. Tarihleriniz için kesin tutarı bize sorun."
+     },
+     {
+      "q": "Trabzon ile Rize arasında paralı yol var mı?",
+      "a": "Alışılmış güzergâh D010 sahil yoludur ve devlet yolu statüsündedir. Geçiş ücreti Türkiye'de otoyollarda, bazı erişme kontrollü yollarda ve köprülerde alınır."
+     },
+     {
+      "q": "Kiralık araçla yaylaya çıkılır mı?",
+      "a": "Ayder ve Hıdırnebi gibi yerlere binek araçla gidilir. Uzungöl ve Ayder'in üstündeki bazı yayla yolları ise stabilize ya da topraktır. Bu yollara girmeden önce hem yolun durumunu hem de sözleşmenizin buna izin verip vermediğini sorun."
+     },
+     {
+      "q": "Araçlarınız otomatik mi?",
+      "a": "Evet, filomuzdaki araçların tamamı otomatik vitesli."
+     }
+    ],
+    "cover_alt": "Trabzon'un yukarıdan görünüşü: Karadeniz'e doğru inen kırmızı çatılı apartmanlar",
+    "whatsapp_message": "Merhaba FUMES, Trabzon'da araç kiralamak istiyorum. Tarihlerim:",
+    "seo_title": "Trabzon Araç Kiralama Rehberi: Havalimanı Teslimi, Kasko, Yol Süreleri",
+    "seo_description": "Trabzon'da araç kiralarken gereken belgeler, havalimanı ve otel teslimi, trafik sigortası ile kasko farkı, araç seçimi ve Uzungöl, Sümela, Ayder için kontrol edilmiş mesafe ve süreler.",
+    "title": "Trabzon'da Araç Kiralama Rehberi: Yola Çıkmadan Bilmeniz Gerekenler",
+    "excerpt": "Aracı havalimanından mı otelden mi almalı, kaskoda neyi sormalı, yayla yolu için hangi araç uygun, Uzungöl ve Ayder gerçekte kaç saat sürüyor? Kiralamadan önce işinize yarayacak bilgiler."
+   },
+   "ar": {
+    "slug": "car-rental-trabzon-guide-ar",
+    "body": "<p>يقع مطار طرابزون على البحر مباشرة، وتفصله ستة كيلومترات فقط عن ميدان المدينة. لكن الأماكن التي يقصدها أغلب الزوار أبعد من ذلك: بحيرة أوزنجول (Uzungöl) على مسافة 87 كيلومترًا من المطار، ودير سوميلا (Sümela Manastırı) في وادٍ جبلي بعد بلدة ماتشكا، ومرتفعات آيدر (Ayder Yaylası) في محافظة ريزا المجاورة. تصل الجولات السياحية إلى هذه الأماكن كلها، غير أنها تلتزم بمواعيدها هي. ومع وجود أطفال أو كبار في السن، يهمك أن تتوقف حين تحتاج، وأن تنتظر نصف ساعة إذا غطى الضباب البحيرة.</p>\n<p>لا نذكر أسعارًا في هذا الدليل لأنها تتغير حسب الموسم والسيارة وعدد الأيام. ستجد هنا الأمور التي يحسن حسمها قبل أن تحجز، سواء مع FUMES أو مع غيرها.</p>\n<h2>المسافات كما هي على الطريق</h2>\n<p>الطريق الساحلي واسع ومزدوج، لكنه يمر داخل البلدات وفيه إشارات كثيرة. وعندما تنعطف نحو الجبال يضيق الطريق ويبدأ الصعود، فتصبح الأربعون كيلومترًا ساعة كاملة.</p>\n<table>\n<thead>\n<tr>\n<th>الطريق</th>\n<th>المسافة</th>\n<th>المدة المعتادة</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>المطار – وسط المدينة (Meydan)</td>\n<td>6 كم</td>\n<td>10 دقائق</td>\n</tr>\n<tr>\n<td>وسط المدينة – مواقف دير سوميلا</td>\n<td>47 كم</td>\n<td>ساعة</td>\n</tr>\n<tr>\n<td>وسط المدينة – مرتفعات حيدر نبي (Hıdırnebi)</td>\n<td>40 كم</td>\n<td>ساعة</td>\n</tr>\n<tr>\n<td>المطار – ريزا (Rize)</td>\n<td>73 كم</td>\n<td>ساعة</td>\n</tr>\n<tr>\n<td>المطار – أوزنجول</td>\n<td>87 كم</td>\n<td>ساعة و20 دقيقة</td>\n</tr>\n<tr>\n<td>المطار – آيدر</td>\n<td>155 كم</td>\n<td>ساعتان و25 دقيقة</td>\n</tr>\n</tbody></table>\n<p><em>راجعنا هذه المدد في 22 ديسمبر 2026 في حركة يوم عمل عادي. أضف وقتًا احتياطيًا في يوليو وأغسطس وفي إجازات الأعياد التركية.</em></p>\n<p>إذا كانت إقامتك كلها داخل طرابزون فقد تكفيك السيارة يومًا أو يومين. أما إذا أضفت أوزنجول أو آيدر، فالأسهل أن تبقى معك طوال الرحلة.</p>\n<h2>من المطار أم من الفندق؟</h2>\n<p>إن وصلت نهارًا فاستلم السيارة من المطار وابدأ يومك مباشرة. وإن وصلت ليلًا بعد رحلة طويلة ومعك أطفال، فالأفضل أن تبيت في طرابزون وأن تصلك السيارة إلى الفندق صباحًا. القسم الأخير من طريق أوزنجول يمر في وادٍ كثير المنعطفات، ومن المتعب أن تقطعه أول مرة في الظلام.</p>\n<p>تسلّم FUMES السيارات وتستلمها في مطار طرابزون ومطار ريزا-أرتفين وفي الفنادق داخل المدينتين. وإن أردت الاستلام من طرابزون والإرجاع في ريزا فاذكر ذلك في رسالتك الأولى، لأن اختلاف نقطة الإرجاع يحتاج إلى اتفاق مسبق.</p>\n<h2>الرخصة: ما الذي تحمله معك؟</h2>\n<p>يسمح النظام التركي للزوار بالقيادة برخصة بلدهم مدة لا تتجاوز ستة أشهر من تاريخ الدخول. وتركيا عضو منذ 2013 في اتفاقية فيينا للسير لعام 1968، وتضم الاتفاقية السعودية والإمارات والكويت وقطر والبحرين وعُمان والعراق ومصر والمغرب. ولم نجد الأردن ولبنان في قائمة الأمم المتحدة للدول الأعضاء عند مراجعتها في ديسمبر 2026.</p>\n<p>العضوية وحدها لا تحل مسألة اللغة. شرطي المرور أو موظف التأجير يحتاج إلى قراءة الرخصة، ولذلك ننصح بالآتي:</p>\n<ul>\n<li><strong>رخصة مكتوبة بالعربية:</strong> احمل معها رخصة دولية صادرة وفق اتفاقية 1968، أو ترجمة تركية موثقة لدى كاتب العدل (noter).</li>\n<li><strong>رخصة تتضمن بياناتك بالحروف اللاتينية أيضًا:</strong> تُقبل في الغالب للزيارات القصيرة، ومع ذلك فالرخصة الدولية تختصر النقاش عند أي نقطة تفتيش.</li>\n<li><strong>رخصة من دولة خارج الاتفاقية:</strong> احمل الترجمة الموثقة واسأل سفارة بلدك في تركيا قبل السفر.</li>\n</ul>\n<p>تُستخرج الرخصة الدولية من بلدك، ولا قيمة لها من دون الرخصة الأصلية، فاحمل الاثنتين مع جواز السفر. ويلزم القانون التركي شركات التأجير بتسجيل هوية المستأجر وإبلاغ الشرطة ببيانات العقد قبل تسليم السيارة، فلا تستغرب طلب الوثائق.</p>\n<p>الحد الأدنى للعمر ومدة حيازة الرخصة يختلفان من شركة إلى أخرى. اكتب لنا عمر السائق عند طلب السعر، وإن كان أكثر من شخص سيقود فأخبرنا، لأن اسم كل سائق يجب أن يُدرج في العقد.</p>\n<h2>التأمين الشامل والتأمين الإلزامي</h2>\n<p>في تركيا وثيقتان مختلفتان، والخلط بينهما شائع:</p>\n<p><strong>التأمين الإلزامي (Trafik sigortası)</strong> يشبه التأمين ضد الغير. يغطي الضرر الذي تسببه للآخرين ضمن حدود يقررها القانون، ولا يدفع إصلاح السيارة التي تقودها.</p>\n<p><strong>الكاسكو (Kasko)</strong> هو ما يغطي السيارة المستأجرة نفسها. واعتبارًا من 1 يناير 2027 يجب أن يكون هذا التأمين، أو ضمان مماثل من الشركة، ضمن سعر الإيجار للمستأجر وللسائق الإضافي المذكور في العقد، ولا يجوز فرضه خدمةً إضافية مدفوعة. ومع ذلك تبقى المخالفات الجسيمة خارج التغطية. وتستثني شروطه العامة الضرر إذا كان السائق بلا رخصة سارية، أو تجاوز الحد القانوني للكحول، أو كان تحت تأثير مواد مخدرة، أو غادر موقع الحادث لإخفاء هويته.</p>\n<p>تؤجر FUMES سياراتها بتأمين كامل. ومهما كانت الشركة التي تختارها، اطلب إجابة مكتوبة عن هذه الأسئلة قبل تأكيد الحجز:</p>\n<ul>\n<li>هل هناك مبلغ تحمّل (muafiyet) تدفعه أنت من قيمة الإصلاح؟ وكم يبلغ؟</li>\n<li>هل تشمل التغطية الإطارات والزجاج والمرايا وأسفل السيارة؟</li>\n<li>ماذا لو وقع الضرر على طريق ترابي في المرتفعات؟</li>\n<li>ما التقرير المطلوب بعد الحادث؟</li>\n</ul>\n<p>السؤال الثالث مهم هنا بالذات، فبعض الطرق فوق أوزنجول وآيدر ما زالت ترابية أو مفروشة بالحصى.</p>\n<h2>أي سيارة تناسب عائلتك؟</h2>\n<p>الطرق الرئيسة إلى أوزنجول وسوميلا وقرية آيدر معبدة، وتكفيها سيارة عادية في الأحوال الجوية الطبيعية. الذي يغيّر القرار عادةً هو عدد الحقائب، ثم رغبتك في الصعود إلى ما بعد الإسفلت.</p>\n<table>\n<thead>\n<tr>\n<th>رحلتك</th>\n<th>ما تحتاج إليه</th>\n<th>من أسطولنا</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>شخصان، المدينة والساحل ويوم في أوزنجول</td>\n<td>سيارة صغيرة يسهل إيقافها</td>\n<td><a href=\"vehicle:hyundai-bayon\">هيونداي بايون</a></td>\n</tr>\n<tr>\n<td>عائلة صغيرة وحقائب متوسطة</td>\n<td>خمسة مقاعد وارتفاع جيد عن الأرض</td>\n<td><a href=\"vehicle:dacia-sandero\">داسيا سانديرو ستيبواي</a></td>\n</tr>\n<tr>\n<td>مرتفعات وحقائب أكثر</td>\n<td>سيارة SUV أعلى عن الأرض</td>\n<td><a href=\"vehicle:renault-duster\">رينو داستر</a></td>\n</tr>\n<tr>\n<td>تنقل طويل بين طرابزون وأوزنجول وريزا</td>\n<td>سيارة SUV أكبر بمحرك هجين</td>\n<td><a href=\"vehicle:citroen-c5-aircross\">سيتروين C5 إيركروس</a></td>\n</tr>\n</tbody></table>\n<p><img src=\"/content/renault-duster-boot.webp\" alt=\"صندوق رينو داستر مفتوحًا والمقاعد الخلفية مرفوعة\" title=\"FUMES RENT A CAR\"></p>\n<p>كلها بخمسة مقاعد. إذا كنتم ستة، أو خمسة بالغين مع حقائب كبيرة، فلن تكفيكم سيارة واحدة منها. أرسل لنا عدد الركاب والحقائب وسنخبرك بصراحة. وتذكّر أن سيارة SUV تريحك على الطريق الوعر، لكنها لا تجعل الطريق المغطى بالثلج أو الذي جرفته الأمطار طريقًا آمنًا.</p>\n<p>ومن يسافر مع أطفال فليطلب المقعد عند الحجز لا عند الاستلام. يشترط القانون التركي مقعدًا مناسبًا للطفل الذي يقل طوله عن 150 سم ووزنه عن 36 كغ. اكتب لنا العمر والوزن لنتأكد من توفر المقعد.</p>\n<h2>الكيلومترات والوقود</h2>\n<p><a href=\"article:7-day-trabzon-rize-itinerary\">برنامجنا لسبعة أيام</a> بين طرابزون وأوزنجول وآيدر يبلغ نحو 750 كيلومترًا من دون أي جولات إضافية. فإذا كان العرض الذي أمامك يحدد عددًا من الكيلومترات في اليوم، فاحسبه قبل أن تقارن السعر. الكيلومترات في FUMES غير محدودة.</p>\n<p>اسأل عند الاستلام عن نوع الوقود وعن طريقة إعادة الخزان، وصوّر المؤشر. كلمة بنزين بالتركية <em>benzin</em> وديزل <em>dizel</em> أو <em>motorin</em>. واملأ الخزان من محطات الساحل قبل الصعود إلى الجبال.</p>\n<h2>كيف تقارن بين عرضين؟</h2>\n<p>السعر اليومي وحده لا يكفي للمقارنة. اطرح الأسئلة نفسها على كل شركة واكتب الإجابات جنبًا إلى جنب.</p>\n<table>\n<thead>\n<tr>\n<th>اسأل عن</th>\n<th>كيف يغيّر السعر</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>الكيلومترات اليومية</td>\n<td>قد يصبح السعر المنخفض أعلى إذا تجاوزت الحد</td>\n</tr>\n<tr>\n<td>مبلغ التحمّل والتأمين المسترد</td>\n<td>ما يُحجز على البطاقة وما قد تتحمله عند وقوع ضرر</td>\n</tr>\n<tr>\n<td>السائق الإضافي ومقعد الطفل</td>\n<td>تحسبهما بعض الشركات عن كل يوم. اطلب المقعد قبل يومين على الأقل</td>\n</tr>\n<tr>\n<td>مكان الاستلام والإرجاع</td>\n<td>قد يختلف السعر بين المطار والفندق ومدينة أخرى</td>\n</tr>\n<tr>\n<td>الوقود عند الإرجاع</td>\n<td>أسهل اتفاق أن تستلمها ممتلئة وتعيدها ممتلئة</td>\n</tr>\n<tr>\n<td>التأخر في الإرجاع</td>\n<td>الساعة الأولى مجانية بموجب قواعد 2027، فاسأل عما بعدها</td>\n</tr>\n<tr>\n<td>حدود التنقل</td>\n<td>الطرق الترابية والسفر خارج المنطقة</td>\n</tr>\n</tbody></table>\n<p>سعر الأسبوع أو الشهر لا يساوي عادةً سعر اليوم مضروبًا في سبعة أو ثلاثين، فاطلب عرضًا لمدتك بالضبط. تؤجر FUMES باليوم والأسبوع والشهر ومن دون رسوم خفية، ومن حقك أن ترى هذه البنود كلها مكتوبة في رسالة العرض.</p>\n<h2>قواعد جديدة من 1 يناير 2027</h2>\n<p>نشرت تركيا في أغسطس 2026 لائحة خاصة بتأجير السيارات، ويبدأ تطبيقها في 1 يناير 2027. تشمل اللائحة عقود الأفراد التي لا تزيد على 29 يومًا، أي معظم عقود السياح. وهذا أهم ما يعنيك منها:</p>\n<table>\n<thead>\n<tr>\n<th>الموضوع</th>\n<th>ما تنص عليه القواعد الجديدة</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>مبلغ التأمين المسترد</td>\n<td>لا يزيد على إيجار 3 أيام إذا كانت المدة حتى 6 أيام، ولا على إيجار 7 أيام إذا كانت من 7 إلى 29 يومًا</td>\n</tr>\n<tr>\n<td>موعد استرداده</td>\n<td>خلال 7 أيام من إرجاع السيارة</td>\n</tr>\n<tr>\n<td>المطالبة بقيمة الضرر</td>\n<td>تحتاج إلى تقرير من خبير مستقل معتمد، ولا يُحسب الاستهلاك العادي على المستأجر</td>\n</tr>\n<tr>\n<td>نموذجا التسليم والإرجاع</td>\n<td>كلاهما إلزامي، والضرر الذي لم يُكتب في نموذج الإرجاع لا يُطالَب به لاحقًا</td>\n</tr>\n<tr>\n<td>إلغاء حجز مدفوع مسبقًا</td>\n<td>مجاني حتى 24 ساعة قبل الاستلام، وبعدها إيجار يوم واحد على الأكثر إذا كان ذلك مكتوبًا في نموذج الحجز</td>\n</tr>\n<tr>\n<td>رسوم الطرق السريعة</td>\n<td>تُقدَّم بطاقة HGS مجانًا عند الطلب، وتدفع قيمة العبور فقط</td>\n</tr>\n</tbody></table>\n<p>هذا ملخص للمسافرين وليس استشارة قانونية. احتفظ بنسخة من العقد ومن النموذجين، فهي مرجعك عند أي خلاف.</p>\n<h2>متى تحجز؟</h2>\n<p>زار طرابزون في الأشهر الثمانية الأولى من عام 2026 أكثر من 622 ألف سائح أجنبي، أكثر من نصفهم من السعودية. ويتركز الطلب في يوليو وأغسطس، فإن كنت تحتاج إلى حجم معين من السيارات فاطلبه مبكرًا. وإذا كانت رحلتك في الصيف أو في إجازة عيد، فاحجز السيارة فور تأكيد الطيران. وفي الربيع والخريف والشتاء تكفي في الغالب مراسلتنا قبل الموعد بأيام.</p>\n<h2>عشر دقائق عند الاستلام</h2>\n<p>صوّر السيارة بالفيديو من كل الجهات في لقطة واحدة وفي ضوء جيد، ولا تنسَ العجلات والزجاج الأمامي. افتح الصندوق وتأكد من الإطار الاحتياطي أو عدة الإصلاح ومن مثلث التحذير. شغّل المحرك وانظر إلى أضواء التنبيه، واعرف مكان مفتاح ضوء الضباب لأنك ستحتاج إليه غالبًا. ثم صوّر عداد الكيلومترات ومؤشر الوقود.</p>\n<p>أي خدش موجود يجب أن يُكتب في نموذج التسليم، واحتفظ بنسخة منه. كرر الجولة نفسها عند الإرجاع ولا تغادر قبل أن تستلم نموذج الإرجاع.</p>\n<h2>القيادة على هذا الساحل</h2>\n<p>ما لم تحدد اللوحات غير ذلك، فالحد الأقصى للسيارات 50 كم/س داخل المدن، و90 كم/س على الطرق ذات الاتجاهين بين المدن، و110 كم/س على الطرق المزدوجة. ويتغير الحد كثيرًا على الساحل لأن الطريق يعبر البلدات واحدة تلو الأخرى.</p>\n<p>الأمطار هنا ليست حكرًا على الشتاء. معدل الأيام الممطرة في طرابزون بين 10 و13 يومًا في أغلب الشهور، وينخفض إلى نحو 8 أيام في يوليو وأغسطس. أما ريزا فأغزر مطرًا بكثير. توقع ضبابًا مفاجئًا وأوراقًا مبللة على المنعطفات، وخفف السرعة قبل المنعطف، واستخدم غيارًا منخفضًا في النزول الطويل بدل الضغط المستمر على المكابح. وبين ديسمبر ومارس اسأل عن الثلج والإطارات الشتوية قبل أي صعود.</p>\n<p>ولمعرفة حالة الطرق قبل الخروج يمكن الاتصال بخط هيئة الطرق التركية <strong>159</strong>، والرد فيه بالتركية، فاطلب المساعدة من موظف الفندق. وهذه كلمات ستراها على اللوحات وفي المحطات:</p>\n<table>\n<thead>\n<tr>\n<th>بالتركية</th>\n<th>المعنى</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Benzin / Motorin</td>\n<td>بنزين / ديزل</td>\n</tr>\n<tr>\n<td>Otopark</td>\n<td>موقف سيارات</td>\n</tr>\n<tr>\n<td>Yol kapalı</td>\n<td>الطريق مغلق</td>\n</tr>\n<tr>\n<td>Heyelan bölgesi</td>\n<td>منطقة انهيارات أرضية</td>\n</tr>\n<tr>\n<td>Gizli buzlanma</td>\n<td>جليد غير ظاهر</td>\n</tr>\n<tr>\n<td>Stabilize yol</td>\n<td>طريق مفروش بالحصى</td>\n</tr>\n</tbody></table>\n<h2>إذا وقع حادث</h2>\n<ol>\n<li>توقف وشغّل إشارات التحذير وضع المثلث، وتأكد من سلامة الجميع.</li>\n<li>إن وُجد مصاب فاتصل بالرقم <strong>112</strong> ولا تحرك السيارات قبل وصول الشرطة. الرقم نفسه للإسعاف والشرطة والدرك والإطفاء.</li>\n<li>إن كان الضرر في السيارات فقط، وكان السائقان مرخصين ومؤمَّنين ومتفقين، يمكنهما تعبئة نموذج محضر الحادث معًا. في غير ذلك اتصل بـ112 وانتظر.</li>\n<li>صوّر موقع السيارات واللوحات ووثائق الطرف الآخر.</li>\n<li>تواصل معنا قبل الموافقة على أي إصلاح.</li>\n</ol>\n<p>لا تغادر المكان من دون محضر، حتى لو كان احتكاكًا بسيطًا في موقف سيارات.</p>\n<h2>عند إرجاع السيارة</h2>\n<p>احسب وقتك لتصل إلى نقطة الإرجاع قبل موعدك في المطار بنصف ساعة على الأقل، وزد عليها في عطلات الصيف لأن الطريق الساحلي يزدحم. عبّئ الوقود في الطريق، وأفرغ الصندوق وجيوب الأبواب، وصوّر السيارة مرة ثانية مع عداد الكيلومترات. وإذا تغيّر موعد رحلتك فأخبرنا في مساء اليوم السابق إن أمكن، فتعديل الموعد وقتها أسهل بكثير من تعديله عند باب الصالة.</p>\n<h2>ماذا ترسل لنا؟</h2>\n<p>رسالة واحدة تكفي: التواريخ وموعد الرحلة، ومكان الاستلام والإرجاع، وعدد الركاب والحقائب، وعمر السائق، والأماكن التي تنوي زيارتها. وإذا كانت أوزنجول من بينها فاقرأ أولًا <a href=\"article:uzungol-driving-guide\">دليل الطريق إلى أوزنجول</a>، ففيه ما يساعدك على الاختيار بين زيارة يوم واحد والمبيت قرب البحيرة.</p>",
+    "faqs": [
+     {
+      "q": "هل أستطيع القيادة في طرابزون برخصة بلدي؟",
+      "a": "نعم، يسمح النظام التركي للزائر بالقيادة برخصة بلده مدة لا تتجاوز ستة أشهر من تاريخ دخوله. وإن كانت رخصتك مكتوبة بالعربية فاحمل معها رخصة دولية صادرة وفق اتفاقية 1968 أو ترجمة تركية موثقة لدى كاتب العدل."
+     },
+     {
+      "q": "هل تسلمون السيارة في مطار طرابزون؟",
+      "a": "نعم، التسليم والإرجاع متاحان في مطار طرابزون ومطار ريزا-أرتفين وفي الفنادق داخل المدينتين. أرسل لنا رقم الرحلة وموعد الوصول لنؤكد لك التفاصيل."
+     },
+     {
+      "q": "هل سيارات FUMES أوتوماتيك؟",
+      "a": "نعم، جميع سياراتنا بناقل حركة أوتوماتيكي."
+     },
+     {
+      "q": "كم يبلغ مبلغ التأمين المسترد عند استئجار سيارة في تركيا؟",
+      "a": "اعتبارًا من 1 يناير 2027 لا يجوز أن يزيد على إيجار 3 أيام للعقود حتى 6 أيام، وعلى إيجار 7 أيام للعقود من 7 إلى 29 يومًا، ويُسوّى خلال 7 أيام من إرجاع السيارة. اسألنا عن المبلغ المحدد لتواريخك."
+     },
+     {
+      "q": "هل توجد رسوم طرق بين طرابزون وأوزنجول وريزا؟",
+      "a": "الطريق المعتاد هو الطريق الساحلي D010 ثم طرق الأودية، وهي طرق حكومية عادية. تُفرض الرسوم في تركيا على الطرق السريعة وبعض الجسور، ولن تصادفها إلا إذا سافرت غربًا لمسافات طويلة."
+     },
+     {
+      "q": "كم عدد الكيلومترات المسموح بها يوميًا؟",
+      "a": "سيارات FUMES تؤجَّر بكيلومترات غير محدودة. وعند المقارنة مع عروض أخرى انتبه إلى الحد اليومي، فكثير من العروض في تركيا يتضمنه."
+     },
+     {
+      "q": "هل أجد من يتحدث العربية؟",
+      "a": "نعم، نرد بالعربية عبر واتساب قبل الاستلام وأثناء مدة الإيجار."
+     }
+    ],
+    "cover_alt": "مدينة طرابزون من التلال المطلة عليها، بيوت بأسطح حمراء تنحدر نحو البحر الأسود",
+    "whatsapp_message": "السلام عليكم، أرغب في استئجار سيارة في طرابزون. مواعيد الرحلة:",
+    "seo_title": "تأجير سيارات طرابزون: الرخصة والتأمين والاستلام من المطار",
+    "seo_description": "كل ما يلزمك قبل استئجار سيارة في طرابزون: الرخصة الدولية لأهل الخليج، والاستلام من المطار أو الفندق، والتأمين، واختيار السيارة حسب عدد الركاب والحقائب، ومدة الطريق إلى أوزنجول وآيدر.",
+    "title": "استئجار سيارة في طرابزون: دليل عملي قبل السفر",
+    "excerpt": "الرخصة المقبولة لزوار الخليج والدول العربية، والاستلام من المطار أو الفندق، ومعنى التأمين الشامل في تركيا، والسيارة المناسبة لعائلتك، ومدة الطريق الفعلية إلى أوزنجول وآيدر وسوميلا."
+   },
+   "en": {
+    "slug": "car-rental-trabzon-guide",
+    "body": "<p>Trabzon&#39;s airport sits on the shoreline, six kilometres from the main square, and you can be in the city centre ten minutes after collecting your bags. The places most people come for are further out. Uzungöl is 87 km from the airport, the Sümela Monastery is up a forest valley beyond Maçka, and Ayder is in the next province. Buses and tours reach all three, on their own timetable. A rented car lets you leave a fogged-in viewpoint and come back when it clears, which on this coast is a real advantage.</p>\n<p>This guide covers the decisions worth making before you land. Prices change by season, car and length of rental, so there are none here; ask for a quote for your own dates.</p>\n<h2>How far you will really be driving</h2>\n<p>Kilometres mislead in this region. The coast road is a fast dual carriageway with traffic lights in the towns. Once you turn inland, the road narrows and climbs, and 40 km can take an hour.</p>\n<table>\n<thead>\n<tr>\n<th>Drive</th>\n<th>Distance</th>\n<th>Usual time</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Trabzon Airport to the city centre (Meydan)</td>\n<td>6 km</td>\n<td>10 min</td>\n</tr>\n<tr>\n<td>City centre to Sümela car park area</td>\n<td>47 km</td>\n<td>1 hr</td>\n</tr>\n<tr>\n<td>City centre to Hıdırnebi plateau</td>\n<td>40 km</td>\n<td>1 hr</td>\n</tr>\n<tr>\n<td>Trabzon Airport to Rize</td>\n<td>73 km</td>\n<td>1 hr</td>\n</tr>\n<tr>\n<td>Trabzon Airport to Uzungöl</td>\n<td>87 km</td>\n<td>1 hr 20 min</td>\n</tr>\n<tr>\n<td>Trabzon Airport to Ayder</td>\n<td>155 km</td>\n<td>2 hr 25 min</td>\n</tr>\n</tbody></table>\n<p><em>Routes checked on 22 December 2026 with ordinary weekday traffic. In July and August, and over Turkish public holidays, allow more.</em></p>\n<p>If your plan is two nights in the city, you may only need a car for one or two of the days. If Uzungöl or Ayder is on the list, it makes sense to keep it for the whole stay.</p>\n<h2>Airport pickup or hotel delivery</h2>\n<p>Collecting the car at the airport saves a taxi and gives you the whole first day. It suits daytime arrivals. After a late flight, think about how tired you will be: the last part of the road to Uzungöl is a winding valley road, unfamiliar and dark. Sleeping in Trabzon and starting in the morning costs you very little, and the car can come to your hotel instead.</p>\n<p>FUMES hands cars over and takes them back at Trabzon Airport, at Rize-Artvin Airport and at hotels in both cities. When you write to us, include the flight number. If you would like to start in Trabzon and finish in Rize, say so in the first message, because a different return point has to be agreed in advance.</p>\n<h2>The licence question</h2>\n<p>Turkish rules let visitors drive on a foreign licence for six months from the date of entry. (Turkish citizens who hold a foreign licence have one year.) What causes trouble at the desk or at a checkpoint is usually whether anyone can read the document.</p>\n<p>Türkiye joined the 1968 Vienna Convention on Road Traffic in 2013. It recognises licences from other member countries, but a licence that is not in the expected format or script should come with an International Driving Permit or a certified translation.</p>\n<ul>\n<li><strong>Licence printed in the Latin alphabet, from a 1968 convention country:</strong> many visitors drive on this alone, but check what your own government says, because some ask you to carry more.</li>\n<li><strong>Licence in Arabic, Cyrillic, Chinese or another script:</strong> bring an International Driving Permit issued under the 1968 convention, or a notarised Turkish translation.</li>\n<li><strong>UK licence:</strong> the British government says you need either a 1968 IDP or your licence notarised in Turkish. The older 1949 permit is no longer accepted, and an IDP cannot be bought once you have left the UK.</li>\n<li><strong>Country outside the convention:</strong> carry the notarised translation and ask your own embassy what it recommends.</li>\n</ul>\n<p>An IDP is issued in your home country and is only valid together with the original licence, so arrange it before you travel. You will also need your passport. Turkish law requires rental companies to record the renter&#39;s identity and report the rental to the police before handing the car over, which is why nobody can skip the paperwork for you.</p>\n<p>Minimum age and how long you must have held your licence are set by each company. Tell us the driver&#39;s age when you ask for a price, and mention any second driver, since everyone who drives must be named on the contract.</p>\n<h2>What &quot;insurance&quot; means here</h2>\n<p>Two separate policies are involved, and the words are easy to confuse.</p>\n<p><strong>Trafik sigortası</strong> is compulsory for every vehicle in Türkiye. It pays for damage and injury you cause to other people, up to limits set by the state. It does not pay for the car you are driving.</p>\n<p><strong>Kasko</strong> covers the rental car itself. From 1 January 2027 the rental price must already include it, or an equivalent guarantee from the company, for the renter and any named second driver. It can no longer be sold as a compulsory extra. Cover still falls away in serious cases. Under the standard kasko conditions these include a driver without a valid licence, a driver over the alcohol limit or under the influence of drugs, and leaving the scene to avoid being identified.</p>\n<p>FUMES rents its cars with full insurance. Whichever company you use, get the answers to these questions in writing before you confirm:</p>\n<ul>\n<li>Is there an excess, meaning a first part of any repair bill that you pay yourself?</li>\n<li>Are tyres, windows, mirrors and the underside of the car included?</li>\n<li>What happens if the car is damaged on an unpaved plateau road?</li>\n<li>Which report do you need to bring back after an accident?</li>\n</ul>\n<p>The third question matters more in Trabzon than in most cities. Several plateau roads above Uzungöl and Ayder are still gravel or dirt.</p>\n<h2>Choosing a car for these roads</h2>\n<p>The main roads to Uzungöl, Sümela and Ayder village are paved, and an ordinary car manages them in normal conditions. Size and ground clearance start to matter with four suitcases, or when you plan to continue past the asphalt.</p>\n<table>\n<thead>\n<tr>\n<th>Your trip</th>\n<th>What to look for</th>\n<th>In our fleet</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Two people, city and coast, Uzungöl for the day</td>\n<td>Something compact that is easy to park</td>\n<td><a href=\"vehicle:hyundai-bayon\">Hyundai Bayon</a></td>\n</tr>\n<tr>\n<td>A small family with moderate luggage</td>\n<td>Raised ride height, five seats</td>\n<td><a href=\"vehicle:dacia-sandero\">Dacia Sandero Stepway</a></td>\n</tr>\n<tr>\n<td>Plateau roads and more bags</td>\n<td>SUV body with better clearance</td>\n<td><a href=\"vehicle:renault-duster\">Renault Duster</a></td>\n</tr>\n<tr>\n<td>Long days between Trabzon, Uzungöl and Rize</td>\n<td>A larger hybrid SUV</td>\n<td><a href=\"vehicle:citroen-c5-aircross\">Citroën C5 Aircross</a></td>\n</tr>\n</tbody></table>\n<p><img src=\"/content/renault-duster-boot.webp\" alt=\"The open boot of a Renault Duster with the rear seats up\" title=\"FUMES RENT A CAR\"></p>\n<p>All four seat five people, and five adults with large suitcases will be cramped in any of them. Send us the number of passengers and bags and we will tell you frankly if you need a second car. An SUV body helps with stones and ruts. It does not make a snow-covered or washed-out road safe, and no car is right for every plateau track.</p>\n<h2>Kilometres, fuel and tolls</h2>\n<p>Distances add up quietly. Our <a href=\"article:7-day-trabzon-rize-itinerary\">seven-day route</a> through Trabzon, Uzungöl and Ayder comes to roughly 750 km without a single detour. Many rental offers in Türkiye carry a daily kilometre limit, so check for one before comparing prices. FUMES rentals come with unlimited kilometres.</p>\n<p>Agree how the fuel works before you drive off, and photograph the gauge. Fill up on the coast before heading inland. As for tolls, the coast road and the roads up to Uzungöl, Sümela and Ayder are state roads rather than motorways.</p>\n<h2>Comparing two quotes</h2>\n<p>The daily rate tells you little until you know what sits behind it. Put the same questions to each company and write the answers side by side.</p>\n<table>\n<thead>\n<tr>\n<th>Ask about</th>\n<th>Why it changes the price</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Kilometres per day</td>\n<td>A low rate with a tight limit can cost more by the end of the week</td>\n</tr>\n<tr>\n<td>Excess and deposit</td>\n<td>Money blocked on a card, and what you might owe after damage</td>\n</tr>\n<tr>\n<td>Extra driver, child seat</td>\n<td>Some companies charge per day. Ask for a child seat at least two days ahead</td>\n</tr>\n<tr>\n<td>Delivery and collection point</td>\n<td>The airport, a hotel or another city may each be priced differently</td>\n</tr>\n<tr>\n<td>Fuel on return</td>\n<td>Full to full is easiest to check</td>\n</tr>\n<tr>\n<td>Late return</td>\n<td>The first hour is free under the 2027 rules. Ask what happens after that</td>\n</tr>\n<tr>\n<td>Where the car may go</td>\n<td>Ask about unpaved roads and about leaving the region</td>\n</tr>\n</tbody></table>\n<p>Weekly and monthly rentals usually work out differently from a daily rate multiplied by seven or thirty, so ask for the exact period you need. FUMES rents by the day, week and month and does not add hidden fees; the message with your quote is the place to have every item above confirmed.</p>\n<h2>The rental rules that change on 1 January 2027</h2>\n<p>Türkiye published its first detailed regulation on car rental in August 2026, and it takes effect on 1 January 2027. It covers rentals of up to 29 days to private customers, so it applies to almost every holiday booking. These are the parts you are likely to notice:</p>\n<table>\n<thead>\n<tr>\n<th>Subject</th>\n<th>What the new rule says</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Deposit</td>\n<td>No more than three days&#39; rent on rentals of up to six days, or seven days&#39; rent on rentals of 7 to 29 days</td>\n</tr>\n<tr>\n<td>Getting it back</td>\n<td>Settled within seven days of returning the car</td>\n</tr>\n<tr>\n<td>Damage charges</td>\n<td>Need a report from an independent, authorised assessor. Ordinary wear cannot be charged</td>\n</tr>\n<tr>\n<td>Handover and return forms</td>\n<td>Both are compulsory. Damage missing from the return form cannot be claimed later</td>\n</tr>\n<tr>\n<td>Cancelling a prepaid booking</td>\n<td>Free until 24 hours before pickup. After that, one day&#39;s rent at most, and only if the booking form says so</td>\n</tr>\n<tr>\n<td>Tolls</td>\n<td>A toll tag must be offered free if you ask, and you pay only for the crossings you make</td>\n</tr>\n</tbody></table>\n<p>This is a summary for travellers and not legal advice. If a company quotes you very different conditions for a trip in 2027, ask it to point to the clause in the contract.</p>\n<h2>When to book</h2>\n<p>Trabzon received more than 622,000 foreign visitors in the first eight months of 2026, over half of them from Saudi Arabia, and the region&#39;s tourism officials describe July and August as the peak. If you need a particular size of car in those weeks, ask early. Book as soon as your flights are fixed if you are coming in high summer or over a Turkish public holiday. In spring, autumn and winter you have more room to decide late, though it still helps to ask a few days ahead.</p>\n<h2>Ten minutes with the car before you sign</h2>\n<p>Walk around it in daylight or under a good light and film the whole body in one take, including the wheels and the windscreen. Then open the boot and check the spare wheel or repair kit, the warning triangle and the jack. Sit inside, start the engine and look for warning lights. Find the switch for the fog lights, because you will probably use it. Photograph the odometer and the fuel gauge, and save the company&#39;s phone number.</p>\n<p>Existing scratches should be written on the handover form, and you should keep a copy. Do the same walk-round when you return the car and wait for the return form.</p>\n<h2>Driving in the eastern Black Sea</h2>\n<p>Unless signs say otherwise, the limits for cars are 50 km/h in towns, 90 km/h on two-way roads between towns and 110 km/h on divided roads. The coast road passes straight through one settlement after another, so the limit and the traffic lights change often.</p>\n<p>A child under 150 cm and lighter than 36 kg must travel in a suitable child restraint. Ask for one when you book and give us the child&#39;s age and weight, so we can check what is available.</p>\n<p>Rain is part of the climate. Trabzon averages ten to thirteen rainy days in most months. Rize is much wetter, with about 290 mm in October alone. Wet leaves, small landslips and sudden fog on the climbs are all normal. Slow down before the bends, use low gears on long descents, and turn back from a plateau road if the surface looks washed out. From December to March, ask about snow and winter tyres before any trip above the coast.</p>\n<p>To check a road before you set out, call the highways information line on 159, or look at the closed-roads list on the e-Devlet portal (turkiye.gov.tr). Both are in Turkish, and a hotel receptionist can read them for you in a minute.</p>\n<p>A few words on signs and pumps are worth knowing:</p>\n<table>\n<thead>\n<tr>\n<th>Turkish</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Benzin / Motorin</td>\n<td>Petrol / Diesel</td>\n</tr>\n<tr>\n<td>Otopark</td>\n<td>Car park</td>\n</tr>\n<tr>\n<td>Yol kapalı</td>\n<td>Road closed</td>\n</tr>\n<tr>\n<td>Heyelan bölgesi</td>\n<td>Landslide area</td>\n</tr>\n<tr>\n<td>Gizli buzlanma</td>\n<td>Hidden ice</td>\n</tr>\n<tr>\n<td>Stabilize yol</td>\n<td>Gravel road</td>\n</tr>\n</tbody></table>\n<h2>If something goes wrong</h2>\n<ol>\n<li>Stop, switch on the hazard lights and set out the warning triangle.</li>\n<li>If anyone is hurt, call <strong>112</strong> and leave the vehicles where they are until the police allow them to be moved.</li>\n<li>With damage only, and when both drivers are licensed, sober, insured and in agreement, they can fill in the standard accident report form together. In any other case, call 112 and wait.</li>\n<li>Photograph the positions of the cars, the number plates and the other driver&#39;s documents.</li>\n<li>Call us before you agree to any repair.</li>\n</ol>\n<p>Do not drive away without a report, even after a small scrape in a car park. Insurers ask for it.</p>\n<h2>Returning the car</h2>\n<p>Aim to be at the return point at least half an hour before you need to be anywhere else, and longer on a summer weekend when the coast road is slow. Refuel on the way, empty the boot and the door pockets, and film the car again with the odometer visible. If your flight is moved or your plans change, send a message early. It is much easier to rearrange a handover the evening before than at the terminal door.</p>\n<h2>What to send us</h2>\n<p>One message is enough for a useful answer: your dates and flight times, where you want to collect and return the car, how many people and suitcases, the driver&#39;s age, and the places you hope to reach. If Uzungöl is one of them, read our <a href=\"article:uzungol-driving-guide\">Uzungöl driving guide</a> first. It will help you decide between a day trip and a night by the lake.</p>",
+    "faqs": [
+     {
+      "q": "Can I drive in Trabzon with my foreign licence?",
+      "a": "Visitors can drive in Türkiye on a foreign licence for up to six months from the date they entered the country. The licence has to be readable to a Turkish police officer, so if yours is not in the Latin alphabet, bring a 1968-convention International Driving Permit or a notarised Turkish translation with it."
+     },
+     {
+      "q": "Do I need a car if I am staying in the city?",
+      "a": "Not for the centre itself, which is compact and only about 6 km from the airport. A car starts to pay off on the days you leave the city for Uzungöl, Sümela, Hıdırnebi or the Rize valleys."
+     },
+     {
+      "q": "Are there toll roads between Trabzon, Uzungöl and Rize?",
+      "a": "The usual route follows the D010 coast road and the D915 up the valley. Both are state roads. Tolls in Türkiye apply to motorways, some access-controlled highways and certain bridges, which you would meet only on a much longer trip west."
+     },
+     {
+      "q": "Can FUMES bring the car to my hotel?",
+      "a": "Yes. We hand cars over at Trabzon Airport, at Rize-Artvin Airport and at hotels in Trabzon and Rize. Send us the hotel name and your arrival time so we can confirm the details."
+     },
+     {
+      "q": "Are the cars automatic?",
+      "a": "Every car in the FUMES fleet is automatic."
+     },
+     {
+      "q": "How much deposit can a rental company ask for in Türkiye?",
+      "a": "From 1 January 2027 the deposit on a holiday rental is capped at three days' rent for rentals of up to six days, and at seven days' rent for rentals of 7 to 29 days. It has to be settled within seven days of returning the car. Ask us for the exact amount for your dates."
+     },
+     {
+      "q": "What number do I call after an accident?",
+      "a": "112. Ambulance, police, gendarmerie and fire calls all go through that number across Türkiye. Call us as well, once everyone is safe."
+     }
+    ],
+    "cover_alt": "Trabzon seen from the hills above the city, with red-roofed apartment blocks running down to the Black Sea",
+    "whatsapp_message": "Hello FUMES, I am planning a trip to Trabzon and would like to rent a car. My dates are:",
+    "seo_title": "Car Rental in Trabzon: Licence, Insurance, Pickup and Driving Times",
+    "seo_description": "A practical guide to renting a car in Trabzon: licence rules for visitors, airport or hotel pickup, insurance terms explained, choosing a car, and checked driving times to Uzungöl, Sümela and Ayder.",
+    "title": "Car Rental in Trabzon: What to Sort Out Before You Fly",
+    "excerpt": "Which licence you need, where to pick the car up, what Turkish insurance does and does not cover, and how long the drives to Uzungöl, Sümela and Ayder really take."
+   }
+  },
+  "relatedVehicles": [
+   "hyundai-bayon",
+   "dacia-sandero",
+   "renault-duster",
+   "citroen-c5-aircross"
+  ],
+  "gallery": [],
+  "category": "car-rental",
+  "tags": [
+   "car-rental",
+   "insurance",
+   "driving-rules",
+   "choosing-a-car",
+   "trabzon",
+   "planning"
+  ],
+  "relatedArticles": [
+   "uzungol-driving-guide",
+   "7-day-trabzon-rize-itinerary"
+  ],
+  "relatedDestinations": [
+   "trabzon",
+   "uzungol"
+  ]
+ },
+ {
+  "key": "uzungol-driving-guide",
+  "cover": {
+   "path": "/content/uzungol-lake-from-above.webp",
+   "credit": "Mahmoud Fawzy / Unsplash",
+   "creditUrl": "https://images.unsplash.com/photo-1605022936264-d57a9e20942a",
+   "alt": null
+  },
+  "reviewStatus": "fact_check",
+  "lastVerified": "2026-12-22",
+  "sources": [
+   {
+    "title": "Google Maps driving directions",
+    "url": "https://www.google.com/maps",
+    "publisher": "Google",
+    "language": "en",
+    "claim": "Driving distances and times between the airport, Meydan, Sümela, Hıdırnebi, Uzungöl, Rize, Ayder and Zilkale",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "Read on Tuesday 22 December 2026 at about 15:15 local time. Recheck in July.",
+    "is_public": false
+   },
+   {
+    "title": "OSRM route tables (OpenStreetMap data)",
+    "url": "https://router.project-osrm.org/",
+    "publisher": "Project OSRM",
+    "language": "en",
+    "claim": "Distances for Of, Hamsiköy, Çal Cave, Karester, Sera Lake; free-flow times",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "Free-flow times are shorter than real ones.",
+    "is_public": false
+   },
+   {
+    "title": "Uzungöl yönetim planı",
+    "url": "https://webdosya.csb.gov.tr/db/tabiat/editordosya/uzungol_yonetim_plani.pdf",
+    "publisher": "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı",
+    "language": "tr",
+    "claim": "Lake area 0.16 km², altitude, plateau heights, protection status in 1989 and 2004",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Trabzon highlands",
+    "url": "https://www.ktb.gov.tr/EN-99398/trabzon-highlands.html",
+    "publisher": "T.C. Kültür ve Turizm Bakanlığı",
+    "language": "en",
+    "claim": "Uzungöl 20 km from Çaykara; road notes",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "partial",
+    "notes": "Old page with some outdated road notes.",
+    "is_public": false
+   },
+   {
+    "title": "Uzungöl etrafında yürüyüş",
+    "url": "https://tr.outdooractive.com/tr/route/doga-yuerueyuesue-rotasi/trabzon/uzungoel-etrafinda-yuerueyues/66843905/",
+    "publisher": "Outdooractive",
+    "language": "tr",
+    "claim": "Lake circuit 2 km, 1 hour",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Uzungöl Seyir Terası",
+    "url": "https://karadenizturlari.com.tr/ulasim/uzungol-seyir-terasi-nasil-gidilir",
+    "publisher": "karadenizturlari.com.tr",
+    "language": "tr",
+    "claim": "Viewing terrace, access by car or on foot, no entry fee",
+    "published_on": "2025-11-16",
+    "verified_on": "2026-12-22",
+    "status": "partial",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Uzungöl'de trafik sorununu bitirecek proje fizibiliteye takıldı",
+    "url": "https://www.61saat.com/trabzon-uzungolde-trafik-sorununu-bitirecek-proje-fizibiliteye-takildi",
+    "publisher": "61saat",
+    "language": "tr",
+    "claim": "Park-and-ride project suspended for ground conditions",
+    "published_on": "2026-11-18",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "Uzungöl'de son yılların en yoğun ağustosu",
+    "url": "https://www.haber61.net/trabzon/karaismailoglu-acikladi-uzungolde-son-yillarin-en-yogun-agustosu/641118",
+    "publisher": "Haber61",
+    "language": "tr",
+    "claim": "August 2026 described as the busiest in recent years",
+    "published_on": "2026-08-20",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Uzungöl'e akın, kilometrelerce araç kuyruğu",
+    "url": "https://www.dha.com.tr/foto-galeri/uzungole-akin-kilometrelerce-arac-kuyrugu-olustu-2099774",
+    "publisher": "DHA",
+    "language": "tr",
+    "claim": "Queue of more than 10 km in the July 2022 holiday",
+    "published_on": "2022-07-13",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Uzungöl'de Koşon deresi yine taştı",
+    "url": "https://www.ensonhaber.com/uzungolde-saganak-alarmi-koson-deresi-yine-tasti-turistler-mahsur-kaldi-h1561732",
+    "publisher": "Ensonhaber",
+    "language": "tr",
+    "claim": "Streams overflowed on 29 and 30 August 2026, visitors waited for the road",
+    "published_on": "2026-08-30",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Uzungöl rehberi",
+    "url": "https://mencunakonaklari.com/uzungol-rehberi/",
+    "publisher": "Mençuna Konakları",
+    "language": "tr",
+    "claim": "Route, winter closures, unpaved plateau roads",
+    "published_on": "2026-11-29",
+    "verified_on": "2026-12-22",
+    "status": "partial",
+    "notes": "Local accommodation business.",
+    "is_public": false
+   },
+   {
+    "title": "Uzungöl yaylaları",
+    "url": "https://sumelatur.com/blog/uzungol-yaylalari",
+    "publisher": "Sümela Tur",
+    "language": "tr",
+    "claim": "Plateau season late June to September, clear mornings",
+    "published_on": "2026-10-05",
+    "verified_on": "2026-12-22",
+    "status": "partial",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Navigasyon yönlendirmesiyle Derebaşı virajları",
+    "url": "https://www.gzt.com/hayat/derebasi-virajlarinda-korku-dolu-anlar-navigasyon-turkiyenin-en-tehlikeli-yoluna-yonlendirdi-4242927",
+    "publisher": "GZT",
+    "language": "tr",
+    "claim": "Family sent from Uzungöl onto the D915 by a navigation app",
+    "published_on": "2026-07-20",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   },
+   {
+    "title": "D915 Of–Bayburt yolu",
+    "url": "https://www.sozcu.com.tr/dunyanin-en-tehlikeli-yolu-turkiye-de-p314472",
+    "publisher": "Sözcü",
+    "language": "tr",
+    "claim": "29 bends, no barriers, often closed in winter",
+    "published_on": "2026-04-26",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Memişağa Konağı ziyarete açıldı",
+    "url": "https://www.dha.com.tr/kultur-sanat/trabzonda-tarihi-memisaga-konagi-ziyarete-acildi-2071471",
+    "publisher": "DHA",
+    "language": "tr",
+    "claim": "Late 18th-century mansion in Sürmene reopened with a restaurant",
+    "published_on": "2022-05-18",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Trabzon museum to display goods made from tree roots",
+    "url": "https://www.dailysabah.com/arts-culture/2018/11/13/trabzon-museum-to-display-goods-made-from-tree-roots",
+    "publisher": "Daily Sabah",
+    "language": "en",
+    "claim": "Dursun Ali İnan collection in Uzungöl",
+    "published_on": "2018-11-13",
+    "verified_on": "2026-12-22",
+    "status": "partial",
+    "notes": "Opening hours not found.",
+    "is_public": false
+   },
+   {
+    "title": "Karayollarından sürücülere uyarılar",
+    "url": "https://www.memurlar.net/haber/1155932/karayollarindan-suruculere-onemli-uyarilar.html?amp=1",
+    "publisher": "Memurlar.net",
+    "language": "tr",
+    "claim": "Alo 159 road information line",
+    "published_on": "2025-12-31",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": false
+   },
+   {
+    "title": "Karayolları trafiğe kapalı yol sorgulama",
+    "url": "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+    "publisher": "e-Devlet",
+    "language": "tr",
+    "claim": "Public list of closed roads",
+    "published_on": "",
+    "verified_on": "2026-12-22",
+    "status": "verified",
+    "notes": "",
+    "is_public": true
+   }
+  ],
+  "translations": {
+   "tr": {
+    "slug": "arabayla-uzungol-rehberi",
+    "body": "<p>Uzungöl&#39;ün suyu fotoğraflarda göründüğünden küçük: 0,16 kilometrekare. Dereye yuvarlanan kayalar vadiyi kapatmış, göl arkasında birikmiş. Deniz seviyesinden yaklaşık 1.100 metre yukarıda, Çaykara&#39;nın 19 kilometre ötesinde. 1989&#39;da tabiat parkı, 2004&#39;te özel çevre koruma bölgesi ilan edilmiş. Kıyısındaki yapılaşma yıllardır tartışılıyor, gidince nedenini göreceksiniz. Yamaca çıktığınızda ise insanların buraya neden akın ettiğini anlıyorsunuz.</p>\n<p>Bu yazı oraya kendi direksiyonunuzla gidecekler için. Yolun hangi bölümü yavaş, arabayı nereye bırakmalı, göl üstündeki yaylalara hangi koşulda çıkmalı, onları anlattık.</p>\n<h2>Kısa bilgiler</h2>\n<table>\n<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Trabzon Havalimanı&#39;ndan</td>\n<td>87 km, yaklaşık 1 saat 20 dk</td>\n</tr>\n<tr>\n<td>Meydan&#39;dan</td>\n<td>92 km, yaklaşık 1 saat 30 dk</td>\n</tr>\n<tr>\n<td>Rize&#39;den</td>\n<td>68 km, yaklaşık 1 saat 5 dk</td>\n</tr>\n<tr>\n<td>Yol</td>\n<td>Köye kadar asfalt</td>\n</tr>\n<tr>\n<td>Göl çevresi</td>\n<td>Yaklaşık 2 km, düz, en çok bir saat</td>\n</tr>\n<tr>\n<td>Yaylalar için uygun dönem</td>\n<td>Haziran sonu – eylül</td>\n</tr>\n</tbody></table>\n<h2>Yol tarifi</h2>\n<p>Trabzon&#39;dan sahil yoluyla doğuya, Of&#39;a kadar 47 kilometre. Of&#39;ta güneye dönüp D915 üzerinden Solaklı Vadisi&#39;ne giriyorsunuz. Çaykara&#39;ya kadar yol geniş sayılır. Çaykara&#39;dan sonra karakter değişiyor: şerit daralıyor, virajlar sıklaşıyor, karşıdan tur otobüsü geliyor. Son 19 kilometreyi acele etmeden geçin.</p>\n<p>Depoyu ve markette alacaklarınızı sahilde halledin. Of çıkışından sonra seçenekler azalıyor, göl çevresinde fiyatlar da turistik.</p>\n<p>Sahil bölümünde mola vermek isterseniz Sürmene&#39;nin Kastel mevkisindeki Memişağa Konağı yol üstünde. On sekizinci yüzyılın sonunda yapılmış taş konak, ahşap işçiliğiyle tanınıyor; restorasyonun ardından 2022&#39;de restoran olarak yeniden açıldı. Öğle yemeğini orada planlıyorsanız önceden arayın. Sürmene deyince akla gelen bir diğer şey de pidesi.</p>\n<p>Of&#39;tan sonra yol boyunca çay bahçelerini göreceksiniz. Yol kenarında durup fotoğraf çekmek cazip gelir ama şerit dar, arkadan kamyon geliyor olabilir. Cep bulunan yerlerde durun.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=40.9951%2C39.7800&amp;destination=40.6335%2C40.2788&amp;travelmode=driving\">Trabzon Havalimanı – Uzungöl güzergâhını Google Haritalar&#39;da aç</a></p>\n<h2>Dönüşte navigasyona dikkat</h2>\n<p>D915 Çaykara&#39;da bitmiyor. Soğanlı Dağı&#39;nı aşıp Bayburt&#39;a iniyor ve bu bölümde meşhur Derebaşı virajları var: 29 keskin dönüş, dar şerit, uçurum tarafında bariyer yok. Temmuz 2026&#39;da Uzungöl&#39;den Diyarbakır&#39;a gitmek isteyen bir aile navigasyonun önerisiyle bu yola girdi. Yukarıda telefon çekmedi, sonunda jandarma karşıladı.</p>\n<p>Uzungöl&#39;den güneye ya da iç bölgelere devam edecekseniz önce Of&#39;a, sahile inin. Navigasyonda ara durak olarak Of&#39;u seçerseniz bu hatadan kurtulursunuz.</p>\n<h2>Otopark meselesi</h2>\n<p>Göl kıyısında ve köy girişinde otoparklar var, bazıları ücretli. Yaz ortasında öğleden önce doluyorlar. Kurban Bayramı&#39;nda, Temmuz 2022&#39;de kuyruğun 10 kilometreyi geçtiği haber olmuştu.</p>\n<p>Köyün dışına otopark, içine ring seferi fikri birkaç yıldır konuşuluyor. Kasım 2026&#39;da yerel basında projenin seçilen alanın zemin sorunu yüzünden askıya alındığı yazıldı. Araç sınırlaması ve elektrikli servis ise henüz tasarı aşamasında. Şimdilik herkes kendi aracıyla giriyor.</p>\n<p>Sabah ondan önce varın. İlk uygun yere park edip yürüyün, gölün çevresi zaten iki kilometre. Konaklayacaksanız otelin kendi otoparkı olup olmadığını rezervasyondan önce sorun.</p>\n<h2>Seyir terası</h2>\n<p>Gölün oval göründüğü, caminin kıyıda durduğu o kare yukarıdan çekiliyor. Seyir terasının yolu köyden tabelalı. Yürüyerek ya da arabayla kısa sürede çıkılıyor, baktığımız kaynakta giriş ücreti yok. Sabah saatlerini seçin, öğleden sonra vadiye sık sık bulut doluyor.</p>\n<p><img src=\"/content/uzungol-village-lake.webp\" alt=\"Yüksek yeşil yamaçların dibinde Uzungöl köyü ve göl\" title=\"damoon katooei / Unsplash\"></p>\n<h2>Göl üstü: Karester ve diğerleri</h2>\n<p>Uzungöl&#39;e gelip göl kıyısında kalmak, bölgenin yarısını görmeden dönmek demek. Yukarıda yaz boyunca yaşanan yaylalar var.</p>\n<p><strong>Karester</strong> en çok gidileni. Kontrol ettiğimiz güzergâhta 16 kilometre; zemine göre tek yön 25–40 dakika. <strong>Yaylaönü</strong> 1.720–1.940, <strong>Demirkapı</strong> 1.830–2.130, <strong>Arpaözü</strong> 1.960–2.140 metre arasında. Yükseldikçe tesis azalıyor, sis çoğalıyor.</p>\n<p>Son yıllarda kimi bölümlere asfalt ya da beton döküldü, kimi bölümler hâlâ stabilize. Ağustos 2026&#39;nın sonunda köyün üstündeki dereler iki gün üst üste taştı, bazı turistler yol temizlenene kadar karşı tarafta bekledi. Sağanak varsa ya da yeni dindiyse çıkmayın. Sözleşmenizde asfalt dışı kullanımla ilgili maddeyi okuyun; izin yoksa ya da yol kötüyse köyden kalkan minibüs turlarına katılmak daha akıllıca.</p>\n<h2>Günübirlik mi, konaklamalı mı?</h2>\n<p>Sabah sekizde Trabzon&#39;dan çıkan biri dokuz buçukta göldedir. Çevresini yürür, terasa çıkar, öğle yemeğini yer, dört gibi döner, kışın üçü geçirmemekte yarar var. Toplamda üç saate yakın direksiyon demek ve bir gün için makul.</p>\n<p>Kalırsanız kazandığınız şey sessizlik. Tur otobüsleri akşamüstü gidiyor, sabahın ilk saatlerinde köy boş. Ertesi gün yaylaya erken çıkma şansınız da oluyor. Rotanız Rize&#39;ye uzanıyorsa konaklamak zaten daha mantıklı, çünkü Uzungöl–Rize arası 68 kilometre ve Trabzon&#39;a geri dönmeniz gerekmiyor. <a href=\"article:7-day-trabzon-rize-itinerary\">Yedi günlük rotamızı</a> buna göre kurduk.</p>\n<p>Sofrada alabalık, kuymak ve odun ekmeği var. Kuymağı öğlen yiyin, sonrasında araba kullanacaksanız bir saat dinlenin.</p>\n<h3>Bir gününüz varsa</h3>\n<table>\n<thead>\n<tr>\n<th>Saat</th>\n<th>Plan</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>08.00</td>\n<td>Trabzon&#39;dan çıkış</td>\n</tr>\n<tr>\n<td>09.30</td>\n<td>Göle varış, park, kahvaltı</td>\n</tr>\n<tr>\n<td>10.30</td>\n<td>Seyir terası</td>\n</tr>\n<tr>\n<td>11.30</td>\n<td>Göl çevresinde yürüyüş</td>\n</tr>\n<tr>\n<td>13.00</td>\n<td>Öğle yemeği</td>\n</tr>\n<tr>\n<td>14.00</td>\n<td>Hava açıksa kısa bir yayla çıkışı, değilse köy içi</td>\n</tr>\n<tr>\n<td>16.00</td>\n<td>Dönüş</td>\n</tr>\n</tbody></table>\n<p>Yaylayı eklediğiniz gün dönüş akşama kalır. Çocuk varsa saat ikiden sonrasını boş bırakmak herkes için iyi olur.</p>\n<h2>Hava bozarsa</h2>\n<p>Sis çoğu zaman yamaçta asılı kalır, teras görünmezken göl kıyısı açık olabilir. Sırayı değiştirin: önce yürüyüş ve yemek, bir saat sonra yeniden teras. Köydeki Dursun Ali İnan Müzesi yağmurlu saatler için iyi bir seçenek. Ağaç köklerinden yapılmış figürler ve yöreye ait eşyalar sergileniyor, açılış saatini gitmeden sorun.</p>\n<p>Bütün gün yağış veriyorsa ve konaklamayacaksanız Uzungöl&#39;ü başka güne bırakın, o gün Trabzon&#39;u gezin. Ana yollar için Alo 159 ve e-Devlet&#39;teki kapalı yol listesi var. Yayla yolunun o sabahki hâlini ise en iyi, yukarıdan yeni inmiş biri bilir.</p>\n<h2>Yanınıza alın</h2>\n<p>Ağustosta bile ince bir mont, kaymayan ayakkabı, küçük bir çöp poşeti, telefon için araç şarjı ve biraz nakit. Yaylalardaki küçük işletmelerin hepsinde kart geçmeyebilir. Haritayı çevrimdışı indirin, çünkü yukarıda şebeke yer yer kesilebiliyor.</p>\n<h2>Hangi ayda gitmeli?</h2>\n<p><strong>Nisan–haziran:</strong> Dereler dolu, yamaçlar aşağıdan yukarıya yeşilleniyor. Yüksek yaylalarda kar kalmış olabilir. Kalabalık az.</p>\n<p><strong>Temmuz–ağustos:</strong> Yaylalar açık, köy en kalabalık hâlinde. Yetkililer Ağustos 2026&#39;yı son yılların en yoğun ağustosu olarak anlattı.</p>\n<p><strong>Eylül–ekim:</strong> Kalabalık dağılıyor, orman renk değiştiriyor. Sahilde yağış artıyor, plana bir yedek gün koyun.</p>\n<p><strong>Kasım–mart:</strong> Karlı göl manzarası güzel, oteller sakin. Yol geçici olarak kapanabilir, küçük işletmelerin bir kısmı kapalı. Kış lastiği olmadan yola çıkmayın.</p>\n<p><img src=\"/content/uzungol-winter.webp\" alt=\"Uzungöl çevresindeki ormanlık yamaçlarda kar\" title=\"Moayad Zaghdani / Unsplash\"></p>\n<h2>Araç seçimi</h2>\n<p>Yalnızca göle gidip dönecekseniz <a href=\"vehicle:hyundai-bayon\">Hyundai Bayon</a> gibi kompakt bir araç işinizi görür, park etmesi de kolay. Aile ve bagajla geliyorsanız ya da havanın iyi olduğu bir günde Karester&#39;e çıkmayı düşünüyorsanız <a href=\"vehicle:renault-duster\">Renault Duster</a> yerden yüksekliğiyle daha rahat. Asfalt dışına çıkmadan önce sormanız gereken sigorta sorularını <a href=\"article:trabzon-car-rental-guide\">Trabzon araç kiralama rehberimizde</a> topladık.</p>\n<p>Tarihinizi, kaç kişi olduğunuzu ve yaylaya çıkıp çıkmayacağınızı <a href=\"whatsapp:\">WhatsApp&#39;tan</a> yazın, uygun aracı birlikte seçelim.</p>",
+    "faqs": [
+     {
+      "q": "Trabzon Uzungöl arası kaç kilometre, kaç saat?",
+      "a": "Trabzon Havalimanı'ndan 87, Meydan'dan 92 kilometre. Olağan trafikte 1 saat 20 dakika ile 1 saat 30 dakika arası sürüyor. Bayramda ve yaz hafta sonlarında son bölümde kuyruk oluşabiliyor."
+     },
+     {
+      "q": "Uzungöl yolu asfalt mı?",
+      "a": "Evet, köye kadar asfalt. Çaykara'dan sonraki 19 kilometre dar ve virajlı. Gölün üstündeki yayla yollarında stabilize bölümler var."
+     },
+     {
+      "q": "Karester Yaylası'na binek araçla çıkılır mı?",
+      "a": "Kuru havada çıkan binek araçlar var, ancak zemin yer yer bozuk ve yağmurdan sonra kayganlaşıyor. Yerden yüksek bir araç daha rahat eder. O günkü durumu konakladığınız yerden öğrenin."
+     },
+     {
+      "q": "Uzungöl'e araç girişi yasak mı?",
+      "a": "Aralık 2026'daki kontrolümüzde özel araçla giriş serbestti. Yoğun dönem için araç sınırlaması ve ring seferi yetkililerin gündeminde, yaz öncesinde güncel durumu kontrol edin."
+     },
+     {
+      "q": "Uzungöl'den Bayburt yoluna devam edilir mi?",
+      "a": "Kiralık araçla önermiyoruz. Çaykara'dan sonra Bayburt'a giden D915, Derebaşı virajlarından geçiyor. Dar, bariyersiz ve kışın çoğunlukla kapalı."
+     },
+     {
+      "q": "Kışın Uzungöl'e gidilir mi?",
+      "a": "Gidilir, köy yolu genellikle açık tutuluyor. Yoğun karda geçici kapanma olabiliyor. Kış lastiği şart, zincir bulundurmak da iyi olur. Yayla yollarına bu mevsimde çıkılmıyor."
+     }
+    ],
+    "cover_alt": "Orman kaplı yamaçların arasında Uzungöl ve köy, yukarıdan görünüş",
+    "whatsapp_message": "Merhaba FUMES, Uzungöl'e arabayla gitmek istiyorum. Tarih ve kişi sayım:",
+    "seo_title": "Arabayla Uzungöl Rehberi: Kaç Km, Otopark, Karester Yolu",
+    "seo_description": "Trabzon Havalimanı'ndan Uzungöl 87 km ve yaklaşık 1 saat 20 dakika. Yol tarifi, yaz trafiği ve otopark, seyir terası, Karester ve diğer yaylaların yol durumu, kış notları.",
+    "title": "Arabayla Uzungöl: Yol, Otopark, Seyir Terası ve Göl Üstü Yaylalar",
+    "excerpt": "Trabzon'dan Uzungöl'e hangi yoldan gidilir, otopark sırasından nasıl kaçılır, Karester'e her araç çıkar mı, dönüşte navigasyona neden güvenmemeli? Günübirlik ve konaklamalı plan için notlar."
+   },
+   "ar": {
+    "slug": "uzungol-driving-guide-ar",
+    "body": "<p>معنى أوزنجول (Uzungöl) بالتركية «البحيرة الطويلة»، وهي أصغر مما توحي به الصور: مساحتها 0.16 كيلومتر مربع، وترتفع نحو 1,100 متر عن سطح البحر. تكوّنت عندما سدّت صخور منهارة مجرى النهر، ونشأت حولها قرية فيها مسجد بمئذنتين على طرف الماء وفنادق خشبية على السفوح.</p>\n<p>أغلب الزوار العرب يعرفونها قبل أن يصلوا إلى طرابزون. ما لا تذكره الصور هو الطريق: أين يزدحم، وأين تقف، وماذا يوجد فوق البحيرة. هذا الدليل عن ذلك.</p>\n<h2>معلومات سريعة</h2>\n<table>\n<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n<tbody><tr>\n<td>من مطار طرابزون</td>\n<td>87 كم، نحو ساعة و20 دقيقة</td>\n</tr>\n<tr>\n<td>من وسط طرابزون</td>\n<td>92 كم، نحو ساعة ونصف</td>\n</tr>\n<tr>\n<td>من ريزا (Rize)</td>\n<td>68 كم، نحو ساعة و5 دقائق</td>\n</tr>\n<tr>\n<td>حالة الطريق</td>\n<td>معبد حتى القرية</td>\n</tr>\n<tr>\n<td>المشي حول البحيرة</td>\n<td>نحو 2 كم على أرض مستوية، ساعة على الأكثر</td>\n</tr>\n<tr>\n<td>أفضل فترة للمرتفعات</td>\n<td>من أواخر يونيو إلى سبتمبر</td>\n</tr>\n</tbody></table>\n<h2>وصف الطريق</h2>\n<p>اخرج من طرابزون شرقًا على الطريق الساحلي والبحر عن يسارك حتى مدينة أوف (Of)، والمسافة من المطار 47 كيلومترًا. هناك انعطف يمينًا نحو الجبال على الطريق D915 المحاذي لنهر سولاكلي. يبقى الطريق مريحًا حتى بلدة تشايكارا (Çaykara)، ثم تبدأ آخر 19 كيلومترًا، وهي الأضيق والأكثر منعطفات، وستقابلك فيها حافلات سياحية.</p>\n<p>املأ الوقود واشترِ الماء واستخدم دورات المياه في محطات الساحل قبل أن تنعطف، وخصوصًا إن كان معك أطفال. ومن يعاني من دوار الطريق فليجلس في المقعد الأمامي في الجزء الأخير.</p>\n<p>وإن أردت استراحة على الساحل، فقصر ميميش آغا (Memişağa Konağı) يقع على الطريق نفسه في منطقة كاستل ببلدة سورمنه (Sürmene). بُني البيت الحجري في أواخر القرن الثامن عشر، ويشتهر بزخارفه الخشبية، وأُعيد افتتاحه بعد الترميم عام 2022 وفيه مطعم، فاتصل قبل أن تعتمد عليه للغداء. وتُعرف سورمنه أيضًا بفطيرة البيدا (pide) بالجبن أو اللحم.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=40.9951%2C39.7800&amp;destination=40.6335%2C40.2788&amp;travelmode=driving\">مسار مطار طرابزون – أوزنجول على خرائط Google</a></p>\n<h2>تنبيه مهم عند المغادرة</h2>\n<p>الطريق D915 لا ينتهي عند تشايكارا، بل يكمل فوق جبال سوغانلي إلى مدينة بايبورت عبر منعطفات ديريباشي (Derebaşı): 29 منعطفًا حادًا على طريق ضيق بلا حواجز. في يوليو 2026 اتبعت عائلة متجهة من أوزنجول إلى جنوب شرق تركيا تطبيق الملاحة فأدخلها هذا الطريق، وانقطعت شبكة الهاتف عنها قرب القمة حتى وصل إليها الدرك.</p>\n<p>عندما تغادر، اكتب في التطبيق مدينة Of أولًا، ثم أكمل من الساحل إلى وجهتك. وإذا اقترح عليك المرور ببايبورت فتجاهل الاقتراح، فهذا الطريق لا يناسب سيارة مستأجرة في أي فصل.</p>\n<h2>المواقف والازدحام</h2>\n<p>توجد مواقف قرب البحيرة وعند مدخل القرية، وبعضها برسوم. في يوليو وأغسطس تمتلئ قبل الظهر. وفي إجازة عيد الأضحى عام 2022 تحدثت الصحافة التركية عن طابور سيارات زاد على عشرة كيلومترات.</p>\n<p>طُرحت أكثر من مرة فكرة مواقف خارج القرية مع حافلات نقل. وفي نوفمبر 2026 ذكرت الصحافة المحلية أن المشروع توقف بسبب طبيعة الأرض في الموقع المختار، وما زال تقييد دخول السيارات في الموسم فكرة قيد الإعداد. أي أنك تدخل بسيارتك حاليًا، لكن اسأل قبل زيارتك إذا كانت في الصيف.</p>\n<p>لتتجنب الزحام، صِل قبل العاشرة صباحًا، واترك السيارة في أول موقف مناسب وأكمل مشيًا. وإن كنت ستبيت، فاسأل الفندق عن موقف خاص به قبل الحجز.</p>\n<h2>من أين تُلتقط الصورة المشهورة؟</h2>\n<p>من السفح، لا من ضفة البحيرة. توجد لوحات في القرية تدلك على المطل (Seyir Terası)، ويمكن الوصول إليه بالسيارة أو مشيًا، ولم يذكر المصدر الذي راجعناه رسمًا للدخول. اذهب صباحًا، ففي أيام كثيرة تملأ السحب الوادي بعد الظهر.</p>\n<p><img src=\"/content/uzungol-village-lake.webp\" alt=\"قرية أوزنجول والبحيرة عند أسفل سفوح خضراء مرتفعة\" title=\"damoon katooei / Unsplash\"></p>\n<p>بعد ذلك امشِ حول البحيرة كاملة. المسار مستوٍ ويناسب عربة الأطفال، ويكون أهدأ في الصباح الباكر وآخر النهار.</p>\n<h2>المرتفعات فوق البحيرة</h2>\n<p>كلمة <em>yayla</em> تعني المرعى الجبلي الذي ينتقل إليه الأهالي بمواشيهم صيفًا، ومنها جاءت تسمية المرتفعات. أشهرها عند الزوار <strong>كارستر (Karester)</strong>، على مسافة نحو 16 كيلومترًا من البحيرة بحسب المسار الذي راجعناه، وتستغرق من 25 إلى 40 دقيقة في كل اتجاه. وأعلى منها <strong>دمير كابي (Demirkapı)</strong> بين 1,830 و2,130 مترًا، و<strong>أربا أوزو (Arpaözü)</strong> بين 1,960 و2,140 مترًا.</p>\n<p>عُبِّدت أجزاء من هذه الطرق في السنوات الأخيرة وبقيت أجزاء أخرى من الحصى والتراب، وتصبح زلقة بعد المطر. وفي أواخر أغسطس 2026 فاضت الجداول فوق القرية يومين متتاليين، وانتظر بعض السياح في الجهة الأخرى حتى فُتح الطريق. لذلك:</p>\n<ol>\n<li>اسأل الفندق عن حالة الطريق في اليوم نفسه.</li>\n<li>تأكد من أن عقد الإيجار يسمح بالطرق غير المعبدة.</li>\n<li>إذا لم تطمئن إلى أي من الأمرين، فاحجز جولة محلية بحافلة صغيرة واترك سيارتك في القرية.</li>\n</ol>\n<h2>يوم واحد أم مبيت؟</h2>\n<p>زيارة اليوم الواحد من طرابزون ممكنة. تخرج في الثامنة، وتصل في التاسعة والنصف، وتمشي حول البحيرة وتصعد إلى المطل وتتغدى، ثم تعود في الرابعة، أو قبل الثالثة في الشتاء. مجموع القيادة قرابة ثلاث ساعات.</p>\n<p>أما المبيت فميزته الهدوء. تغادر الحافلات في آخر العصر، فتبقى لك أمسية هادئة وصباح مبكر قبل وصول الزوار، وهو أنسب وقت للصعود إلى المرتفعات. وإذا كانت وجهتك التالية ريزا أو آيدر فالمبيت يوفر عليك العودة إلى طرابزون، وعلى هذا بنينا <a href=\"article:7-day-trabzon-rize-itinerary\">برنامج الأيام السبعة</a>.</p>\n<p>جرّب سمك السلمون المرقط (alabalık) وطبق الكويماك (kuymak) المصنوع من دقيق الذرة والزبدة والجبن المحلي. واحمل معك سترة حتى في أغسطس، فمساء البحيرة أبرد بوضوح من مساء الساحل.</p>\n<h3>جدول مقترح ليوم واحد مع العائلة</h3>\n<table>\n<thead>\n<tr>\n<th>الوقت</th>\n<th>الخطة</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>8:00</td>\n<td>الخروج من طرابزون</td>\n</tr>\n<tr>\n<td>9:30</td>\n<td>الوصول وإيقاف السيارة وتناول الفطور</td>\n</tr>\n<tr>\n<td>10:30</td>\n<td>الصعود إلى المطل</td>\n</tr>\n<tr>\n<td>11:30</td>\n<td>المشي حول البحيرة</td>\n</tr>\n<tr>\n<td>13:00</td>\n<td>الصلاة والغداء، والمسجد على ضفة البحيرة</td>\n</tr>\n<tr>\n<td>14:00</td>\n<td>وقت حر للأطفال، أو جولة قصيرة في المرتفعات إن كان الجو صحوًا</td>\n</tr>\n<tr>\n<td>16:00</td>\n<td>العودة إلى طرابزون</td>\n</tr>\n</tbody></table>\n<p>إذا أضفت المرتفعات إلى اليوم نفسه فستعود مساءً. ومع الأطفال الصغار نقترح الاكتفاء بالبحيرة والمطل.</p>\n<h2>إذا كان الجو غائمًا</h2>\n<p>كثيرًا ما يبقى الضباب معلقًا على السفوح بينما تكون ضفة البحيرة واضحة. غيّر ترتيب اليوم: ابدأ بالمشي والغداء، ثم جرّب المطل بعد ساعة. وفي القرية متحف خاص باسم دورسون علي إينان (Dursun Ali İnan Müzesi) يعرض أشكالًا مصنوعة من جذور الأشجار وأدوات من حياة المنطقة، وهو خيار جيد وقت المطر، واسأل عن مواعيده قبل الذهاب.</p>\n<p>أما إذا كانت الأمطار متوقعة طوال اليوم ولم تكن تنوي المبيت، فأجّل أوزنجول وخصص اليوم لطرابزون نفسها.</p>\n<h2>ماذا تحمل معك؟</h2>\n<p>سترة خفيفة لكل فرد حتى في الصيف، وحذاء لا ينزلق، وشاحن للسيارة، ومبلغ نقدي بالليرة لأن بعض المحلات الصغيرة في المرتفعات قد لا تقبل البطاقة. ونزّل الخريطة على هاتفك قبل الصعود، فالشبكة تضعف في بعض المواضع.</p>\n<h2>أفضل وقت للزيارة</h2>\n<p><strong>من أبريل إلى يونيو:</strong> مياه غزيرة وخضرة جديدة وزوار أقل، وقد يبقى الثلج في أعلى المرتفعات.</p>\n<p><strong>يوليو وأغسطس:</strong> موسم الهروب من حر الخليج. المرتفعات مفتوحة والجو معتدل، والزحام في ذروته. احجز الفندق والسيارة قبل السفر بمدة كافية.</p>\n<p><strong>سبتمبر وأكتوبر:</strong> يقل الزحام ويبدأ تغير ألوان الغابة. الأمطار أكثر، فاترك في برنامجك يومًا مرنًا.</p>\n<p><strong>من نوفمبر إلى مارس:</strong> ثلوج وهدوء. قد يُغلق الطريق مؤقتًا، وتقفل بعض المحلات الصغيرة. لا تصعد من دون إطارات شتوية، ويحسن أن تحمل سلاسل للثلج.</p>\n<p><img src=\"/content/uzungol-winter.webp\" alt=\"الثلج على السفوح المحيطة ببحيرة أوزنجول\" title=\"Moayad Zaghdani / Unsplash\"></p>\n<h2>السيارة المناسبة</h2>\n<p>إن كانت وجهتك البحيرة فقط، فسيارة صغيرة مثل <a href=\"vehicle:hyundai-bayon\">هيونداي بايون</a> تكفي ويسهل إيقافها. وإذا كنتم عائلة مع حقائب، أو تنوون زيارة كارستر في يوم صحو، فـ<a href=\"vehicle:renault-duster\">رينو داستر</a> أعلى عن الأرض وأنسب. وقبل أن تخرج بأي سيارة عن الإسفلت راجع أسئلة التأمين في <a href=\"article:trabzon-car-rental-guide\">دليل استئجار السيارة في طرابزون</a>.</p>\n<p>أخبرنا على <a href=\"whatsapp:\">واتساب</a> بالتاريخ وعدد الأشخاص والأطفال، وهل تنوون الصعود إلى المرتفعات، ونقترح عليكم السيارة الأنسب.</p>",
+    "faqs": [
+     {
+      "q": "كم تبعد أوزنجول عن مطار طرابزون؟",
+      "a": "87 كيلومترًا تستغرق نحو ساعة و20 دقيقة في الحركة العادية. في عطلات الصيف والأعياد قد تنتظر في طابور طويل عند الجزء الأخير."
+     },
+     {
+      "q": "هل أحتاج إلى سيارة دفع رباعي للوصول إلى أوزنجول؟",
+      "a": "لا، الطريق معبد حتى البحيرة وتكفيه سيارة عادية. أما طرق المرتفعات فوقها ففيها أجزاء ترابية، والسيارة الأعلى عن الأرض أريح فيها."
+     },
+     {
+      "q": "هل زيارة يوم واحد كافية؟",
+      "a": "تكفي للتجول حول البحيرة وزيارة المطل وتناول الغداء. إذا أردت الصعود إلى المرتفعات أو كان معك أطفال صغار فالمبيت ليلة أهدأ وأقل تعبًا."
+     },
+     {
+      "q": "هل يمكن الجمع بين أوزنجول وآيدر في يوم واحد؟",
+      "a": "لا ننصح بذلك. بينهما نحو 150 كيلومترًا وأكثر من ساعتين من القيادة، ولن يبقى لك وقت للاستمتاع بأي منهما."
+     },
+     {
+      "q": "هل الدخول إلى أوزنجول برسوم؟",
+      "a": "لم نجد رسم دخول رسميًا للبحيرة ولا للمطل. بعض المواقف القريبة من الماء مدفوعة وتختلف أسعارها."
+     },
+     {
+      "q": "هل أوزنجول مناسبة للزيارة في الشتاء؟",
+      "a": "نعم، والثلج حول البحيرة منظر جميل. الطريق إلى القرية مفتوح عادة، وقد يُغلق مؤقتًا عند تساقط الثلوج بكثافة. الإطارات الشتوية ضرورية، وطرق المرتفعات مغلقة في أغلبها."
+     }
+    ],
+    "cover_alt": "بحيرة أوزنجول والقرية المحيطة بها بين جبال تكسوها الغابات، من مكان مرتفع",
+    "whatsapp_message": "السلام عليكم، أخطط لزيارة أوزنجول وأحتاج إلى سيارة. التاريخ وعدد الأشخاص:",
+    "seo_title": "أوزنجول بالسيارة من طرابزون: المسافة والمواقف وأفضل وقت للزيارة",
+    "seo_description": "المسافة من مطار طرابزون إلى أوزنجول 87 كم في نحو ساعة وعشرين دقيقة. شرح الطريق والمواقف والمطل ومرتفعات كارستر، والفرق بين زيارة يوم والمبيت، ونصائح للعائلات وللشتاء.",
+    "title": "الطريق إلى أوزنجول بالسيارة: المواقف والمطل والمرتفعات فوق البحيرة",
+    "excerpt": "كم تبعد أوزنجول عن مطار طرابزون، وأين تترك السيارة في موسم الصيف، ومن أين تُلتقط الصورة المشهورة، ومتى يصلح طريق كارستر، ولماذا لا تعتمد على الملاحة وحدها عند المغادرة."
+   },
+   "en": {
+    "slug": "uzungol-driving-guide",
+    "body": "<p>Uzungöl means &quot;long lake&quot;, and it is smaller than its photographs suggest: about 0.16 square kilometres of water at the head of a steep valley, some 1,100 metres above sea level. Rocks that fell across the stream created it. A village has grown up around the shore, with a twin-minareted mosque at one end and wooden hotels climbing the slopes behind.</p>\n<p>Most visitors come from Trabzon, drive up in the morning and leave before dinner. That works. You will like the place more, though, if you know where the traffic builds up and which roads continue above the lake.</p>\n<h2>At a glance</h2>\n<table>\n<thead>\n<tr>\n<th></th>\n<th></th>\n</tr>\n</thead>\n<tbody><tr>\n<td>From Trabzon Airport</td>\n<td>87 km, about 1 hr 20 min</td>\n</tr>\n<tr>\n<td>From Trabzon city centre</td>\n<td>92 km, about 1 hr 30 min</td>\n</tr>\n<tr>\n<td>From Rize</td>\n<td>68 km, about 1 hr 5 min</td>\n</tr>\n<tr>\n<td>Road surface</td>\n<td>Paved to the village</td>\n</tr>\n<tr>\n<td>Lake circuit on foot</td>\n<td>About 2 km, flat, up to an hour</td>\n</tr>\n<tr>\n<td>Clearest season</td>\n<td>Late spring to early autumn, with crowds in July and August</td>\n</tr>\n</tbody></table>\n<h2>The route in three stages</h2>\n<p><strong>Trabzon to Of, 47 km.</strong> Follow the D010 coast road east, with the sea on your left. It is a dual carriageway through a string of towns, so expect traffic lights and changing speed limits. This is the place to fill the tank, buy water and use a clean toilet.</p>\n<p><strong>Of to Çaykara, a little over 20 km.</strong> At Of, turn inland on the D915 and follow the Solaklı stream. The valley starts wide, with tea on the lower slopes, and closes in as you go.</p>\n<p><strong>Çaykara to Uzungöl, 19 km.</strong> The road leaves the main valley and becomes narrower, with bends, parked cars and coaches coming the other way. Drive it in daylight the first time. In fog or rain, twenty minutes becomes thirty-five without anyone doing anything wrong.</p>\n<p>If you want a break on the coast section, the Memişağa Mansion stands beside the main road at Kastel, in Sürmene. It is a late eighteenth-century stone house with a carved wooden interior, restored and reopened in 2022 with a restaurant inside. Check that it is open before you count on lunch there. Sürmene is also known for its <em>pide</em>, a long flatbread baked with cheese or meat.</p>\n<p><a href=\"https://www.google.com/maps/dir/?api=1&amp;origin=40.9951%2C39.7800&amp;destination=40.6335%2C40.2788&amp;travelmode=driving\">Trabzon Airport to Uzungöl in Google Maps</a></p>\n<h2>Do not let the satnav choose your way out</h2>\n<p>The D915 does not end at Çaykara. It climbs over the Soğanlı mountains to Bayburt by way of the Derebaşı bends, a run of 29 hairpins with steep drops and no barriers. In July 2026 a family driving from Uzungöl to the south-east followed their navigation app onto that road, lost their phone signal near the top and had to be met by the gendarmerie.</p>\n<p>When you leave Uzungöl, set your destination to Of, or to the coast, and check the overview before you start. If the app proposes a road to Bayburt, ignore it. The road is often closed in winter and it is a poor choice in a rental car at any time of year.</p>\n<h2>Parking and the summer queue</h2>\n<p>There are parking areas near the lake and along the approach. They fill first. The road through the village is narrow, and on holiday weekends the queue starts well below it: during the July 2022 Eid holiday, Turkish news reported a line of cars more than ten kilometres long.</p>\n<p>A park-and-ride scheme has been announced more than once. In November 2026 local press reported that it had been suspended because of the ground conditions at the chosen site, and other ideas, including seasonal limits on private cars, were still at the design stage. For now you drive in and look for a space.</p>\n<p>Three things help. Arrive before ten in the morning. Park at the first reasonable spot and walk, because the lake circuit is only about two kilometres. If you are staying overnight, ask your hotel whether it has its own parking before you book.</p>\n<h2>Where the famous view is</h2>\n<p>The picture you have seen, with the lake as an oval and the mosque at its edge, is taken from the hillside and not from the shore. A viewing terrace on the slope is signposted from the village. You can walk up or drive most of the way, and the source we checked lists no entry fee. Go early. Cloud often fills the valley by afternoon.</p>\n<p><img src=\"/content/uzungol-village-lake.webp\" alt=\"Uzungöl village and its lake at the foot of high green slopes\" title=\"damoon katooei / Unsplash\"></p>\n<p>Down at the water, walk the full circle. The path is flat enough for a pushchair, and early or late in the day you will have long stretches of it to yourself.</p>\n<h2>The roads above the lake</h2>\n<p>Uzungöl belongs to a wider landscape of <em>yaylas</em>, the summer pastures where families bring their animals. The nearest one that visitors ask for is Karester. By the route we checked it is about 16 km from the lake and 25 to 40 minutes each way, depending on the surface.</p>\n<table>\n<thead>\n<tr>\n<th>Plateau</th>\n<th>Height or distance</th>\n<th>What to expect</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Karester</td>\n<td>About 16 km by road, south of the lake</td>\n<td>The usual half-day trip, with mixed surface</td>\n</tr>\n<tr>\n<td>Yaylaönü</td>\n<td>1,720 to 1,940 m</td>\n<td>Summer settlement, narrow road</td>\n</tr>\n<tr>\n<td>Demirkapı</td>\n<td>1,830 to 2,130 m</td>\n<td>Further up the valley, fewer services</td>\n</tr>\n<tr>\n<td>Arpaözü</td>\n<td>1,960 to 2,140 m</td>\n<td>High and open, changes quickly in fog</td>\n</tr>\n</tbody></table>\n<p>Some stretches have been paved or concreted in recent years, and others are still gravel that turns slippery after rain. The usual window is late June to September. Mornings are the safest bet for a view. At the end of August 2026, streams above the village burst their banks on two consecutive days and some visitors had to wait on the far side until crews cleared the road. Heavy rain is a reason to stay down.</p>\n<p>Before you go up, ask your hotel about the road that day, and check that your rental agreement allows unpaved roads. If the answer to either is unclear, book a local minibus tour for that part and leave the car in the village.</p>\n<h2>A day trip or a night by the lake</h2>\n<p>A day trip from Trabzon gives you roughly this: leave at eight, reach the lake by half past nine, walk the circuit, drive up to the terrace, eat lunch, and start back around four, or by three in winter. Expect just under three hours at the wheel in total.</p>\n<p>Staying the night changes the experience in one specific way: the coaches leave in the late afternoon. Evening and early morning are the quiet hours, and you are already in place for an early start to the plateaus. It also makes sense if you are continuing east, since Rize is about an hour and five minutes away and there is no need to return to Trabzon. Our <a href=\"article:7-day-trabzon-rize-itinerary\">seven-day route</a> is built that way.</p>\n<p>For food, look for trout, <em>kuymak</em> (cornmeal, butter and stretchy local cheese) and bread from a wood oven. On cool evenings, and most of them are cool, you will want a jacket even in August.</p>\n<h2>If the weather turns</h2>\n<p>Fog and rain are common enough to plan for. Low cloud usually sits on the slopes, so when the terrace disappears the lakeshore often stays clear. Swap the order of the day: walk first, eat early and try the viewpoint again an hour later. The Dursun Ali İnan museum in the village, a private collection of figures made from tree roots and local objects, is a dry option with children, but call or ask at your hotel for its opening times.</p>\n<p>If the forecast is bad for the whole day and you are not staying the night, change the day and see Trabzon instead. The highways line on 159 and the closed-roads list on the e-Devlet portal cover the main roads. For the plateau roads, someone who drove down that morning knows more than any website.</p>\n<h2>Season by season</h2>\n<p><strong>April to June.</strong> Waterfalls and streams are full, the slopes turn green from the bottom up, and the highest pastures may still have snow. Fewer people.</p>\n<p><strong>July and August.</strong> The plateaus are open and the village is at its busiest. Officials described August 2026 as the busiest in recent years.</p>\n<p><strong>September and October.</strong> The crowds thin out and the forest starts to turn. Rain on the coast increases, so keep a day in reserve.</p>\n<p><strong>November to March.</strong> The lake under snow is a beautiful sight and the hotels are calm. Snow can close roads at short notice, small businesses shut, and the plateau roads are mostly out of reach. Winter tyres are essential, and carrying chains is sensible.</p>\n<p><img src=\"/content/uzungol-winter.webp\" alt=\"Snow on the forested slopes around Uzungöl lake\" title=\"Moayad Zaghdani / Unsplash\"></p>\n<h2>Which car to take</h2>\n<p>For the lake alone, a compact car such as the <a href=\"vehicle:hyundai-bayon\">Hyundai Bayon</a> is enough and is easier to park. For a family with luggage, or a plan that includes Karester in good weather, the <a href=\"vehicle:renault-duster\">Renault Duster</a> gives you more clearance and boot space. Read our <a href=\"article:trabzon-car-rental-guide\">Trabzon car rental guide</a> for the insurance questions to ask before taking any car off the asphalt.</p>\n<p>If you tell us the date, the number of people and whether you want to go above the lake, we can suggest a car on <a href=\"whatsapp:\">WhatsApp</a>.</p>",
+    "faqs": [
+     {
+      "q": "How long is the drive from Trabzon to Uzungöl?",
+      "a": "It is 87 km from Trabzon Airport and takes about 1 hour 20 minutes in ordinary traffic. On summer weekends and public holidays the last stretch can add a long queue."
+     },
+     {
+      "q": "Do I need an SUV for Uzungöl?",
+      "a": "No. The road to the lake is paved. A higher car becomes useful if you want to continue to the plateaus, where parts of the roads are gravel or dirt."
+     },
+     {
+      "q": "Can I drive right up to the lake?",
+      "a": "At the time of our last check in December 2026, yes. Officials have been discussing limits on private cars and a shuttle system for the busy season, so check locally before a summer visit."
+     },
+     {
+      "q": "Is there an entrance fee for Uzungöl?",
+      "a": "We found no official entrance fee for the lake or for the viewing terrace. Some of the parking areas near the water charge, and rates vary."
+     },
+     {
+      "q": "Can I see Uzungöl and Ayder on the same day?",
+      "a": "They are about 150 km apart by road and the drive takes more than two hours. Give each its own day, and break the journey in Rize if you can."
+     },
+     {
+      "q": "Is the road open in winter?",
+      "a": "The road to the village is normally kept open, though heavy snow can close it for a while. The highland roads above it are largely closed. Ask for winter tyres and check conditions on the morning you leave."
+     }
+    ],
+    "cover_alt": "Uzungöl lake and its village between forested slopes, seen from the hillside above",
+    "whatsapp_message": "Hello FUMES, I am planning to drive to Uzungöl and need a car. My dates and group size:",
+    "seo_title": "Uzungöl by Car: Route from Trabzon, Parking, Viewpoints, Best Months",
+    "seo_description": "Driving from Trabzon to Uzungöl takes about 1 hour 20 minutes. Route in three stages, summer traffic and parking, viewpoints, Karester and the highland roads, and what changes in winter.",
+    "title": "Driving to Uzungöl: The Route, the Parking and the Roads Above the Lake",
+    "excerpt": "How to reach Uzungöl from Trabzon, why your satnav should be switched off when you leave, where the view everyone photographs is taken from, and when the highland roads are worth trying."
+   }
+  },
+  "relatedVehicles": [
+   "hyundai-bayon",
+   "renault-duster"
+  ],
+  "gallery": [],
+  "category": "destinations",
+  "tags": [
+   "uzungol",
+   "trabzon",
+   "highlands",
+   "winter",
+   "family"
+  ],
+  "relatedArticles": [
+   "trabzon-car-rental-guide",
+   "7-day-trabzon-rize-itinerary"
+  ],
+  "relatedDestinations": [
+   "uzungol",
+   "trabzon",
+   "sultan-murat"
+  ]
+ }
+]

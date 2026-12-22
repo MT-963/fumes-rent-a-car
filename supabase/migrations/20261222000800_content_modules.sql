@@ -323,7 +323,8 @@ begin
     ('blog_posts',                'is_published and published_at <= now()'),
     ('special_offers',            'is_published and (starts_at is null or starts_at <= now()) and (ends_at is null or ends_at > now())'),
     ('reviews',                   'is_published'),
-    ('gallery_items',             'is_published'),
+    -- A photo that only belongs to an article or a destination waits for it.
+    ('gallery_items',             'is_published and (category_id is not null or ((post_id is null or exists (select 1 from public.blog_posts p where p.id = post_id)) and (destination_id is null or exists (select 1 from public.destinations d where d.id = destination_id))))'),
     ('faq_translations',          'exists (select 1 from public.faqs p where p.id = item_id)'),
     ('service_translations',      'exists (select 1 from public.services p where p.id = item_id)'),
     ('destination_translations',  'exists (select 1 from public.destinations p where p.id = item_id)'),

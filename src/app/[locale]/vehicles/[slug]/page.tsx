@@ -133,7 +133,7 @@ export default async function VehicleDetailPage({ params }: PageProps<"/[locale]
 
   return (
     <>
-      <div className="bg-white pt-16 lg:pt-20" />
+      <div data-track={`vehicle:${vehicle.slug}`} className="bg-white pt-16 lg:pt-20" />
       <section className="bg-white pt-8 pb-20 md:pt-12 md:pb-28">
         <div className="container-x">
           <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-sm text-muted">

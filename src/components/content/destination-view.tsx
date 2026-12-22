@@ -55,7 +55,7 @@ export async function DestinationView({ destination: d, locale }: { destination:
   return (
     <>
       <PageWhatsAppMessage message={message} />
-      <article className="bg-white pt-28 pb-16 md:pt-36 md:pb-24">
+      <article data-track={`destination:${d.key}`} className="bg-white pt-28 pb-16 md:pt-36 md:pb-24">
         <header className="container-x">
           <Breadcrumbs items={crumbs} label={nav.breadcrumb} />
           <div className="mt-10 grid items-end gap-6 md:mt-14 lg:grid-cols-12 lg:gap-14">
