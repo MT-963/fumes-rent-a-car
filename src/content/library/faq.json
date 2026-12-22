@@ -47,15 +47,15 @@
   "translations": {
    "tr": {
     "question": "Araç teslimatı ücretli mi?",
-    "answer": "Trabzon ve Rize-Artvin havalimanlarına teslimat ücretsiz. Otele teslimatta ücret, otelin ofisimize uzaklığına göre hesaplanıyor. Otelin adını yazın, tutarı teklife ekleyelim."
+    "answer": "Trabzon Havalimanı'na teslimat ücretsiz, Rize-Artvin Havalimanı'na teslimat ücretli. Otele teslimatta ücret, otelin ofisimize uzaklığına göre hesaplanıyor. Havalimanını ya da otelin adını yazın, tutarı teklife ekleyelim."
    },
    "ar": {
     "question": "هل توصيل السيارة مجاني؟",
-    "answer": "التوصيل إلى مطار طرابزون ومطار ريزا-أرتفين مجاني. أما الفندق فتُحسب أجرته على بعده عن مكتبنا. اكتب لنا اسم الفندق لنضيف المبلغ إلى عرض السعر."
+    "answer": "التوصيل إلى مطار طرابزون مجاني، وإلى مطار ريزا-أرتفين بأجرة. أما الفندق فتُحسب أجرته على بعده عن مكتبنا. اكتب لنا المطار أو اسم الفندق لنضيف المبلغ إلى عرض السعر."
    },
    "en": {
     "question": "Is delivery of the car free?",
-    "answer": "Delivery to Trabzon Airport and Rize-Artvin Airport is free. For a hotel we charge according to its distance from our office. Send us the name of the hotel and the quote will include the amount."
+    "answer": "Delivery to Trabzon Airport is free. Delivery to Rize-Artvin Airport is charged. For a hotel we charge according to its distance from our office. Send us the airport or the name of the hotel and the quote will include the amount."
    }
   }
  },
@@ -447,15 +447,15 @@
   "translations": {
    "tr": {
     "question": "Aracı havalimanında teslim alabilir miyim?",
-    "answer": "Evet, Trabzon Havalimanı'nda ve Rize-Artvin Havalimanı'nda, ücretsiz. Uçuş numaranızı ve iniş saatinizi yazın, buluşma noktasını size mesajla bildirelim."
+    "answer": "Evet, Trabzon Havalimanı'nda ücretsiz, Rize-Artvin Havalimanı'nda ücretli. Uçuş numaranızı ve iniş saatinizi yazın, buluşma noktasını size mesajla bildirelim."
    },
    "ar": {
     "question": "هل أستلم السيارة في المطار؟",
-    "answer": "نعم، في مطار طرابزون ومطار ريزا-أرتفين، من دون أجرة توصيل. أرسل لنا رقم الرحلة وموعد الهبوط لنكتب لك مكان اللقاء."
+    "answer": "نعم، في مطار طرابزون مجانًا، وفي مطار ريزا-أرتفين بأجرة توصيل. أرسل لنا رقم الرحلة وموعد الهبوط لنكتب لك مكان اللقاء."
    },
    "en": {
     "question": "Can I collect the car at the airport?",
-    "answer": "Yes, at Trabzon Airport and at Rize-Artvin Airport, with no delivery charge. Send us your flight number and landing time and we will message you the meeting point."
+    "answer": "Yes, at Trabzon Airport free of charge, and at Rize-Artvin Airport for a delivery charge. Send us your flight number and landing time and we will message you the meeting point."
    }
   }
  },
