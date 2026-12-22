@@ -23,8 +23,8 @@ export function VehicleCard({ vehicle, locale, labels, whatsappNumber, priority 
   const waUrl = buildWhatsAppUrl(whatsappNumber, fmt(labels.whatsappTemplate, { vehicle: vehicle.name }));
 
   return (
-    <article className="group relative flex h-full flex-col border border-ivory/8 bg-graphite transition-[box-shadow,border-color] duration-500 hover:border-ivory/15 hover:shadow-[0_30px_60px_-30px_rgba(11,11,13,0.35)]">
-      <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-graphite" tabIndex={-1} aria-hidden>
+    <article className="group relative flex h-full flex-col border border-coal/10 bg-white shadow-[0_2px_12px_rgba(21,23,26,0.04)] transition-[box-shadow,border-color,transform] duration-500 ease-[var(--ease-premium)] after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 hover:border-coal/15 hover:shadow-[0_24px_48px_-20px_rgba(21,23,26,0.22)] hover:after:scale-x-100 motion-safe:hover:-translate-y-1 rtl:after:origin-right">
+      <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-mist" tabIndex={-1} aria-hidden>
         {vehicle.primaryImage ? (
           <Image
             src={vehicle.primaryImage.url}
@@ -39,20 +39,20 @@ export function VehicleCard({ vehicle, locale, labels, whatsappNumber, priority 
           <VehicleImagePlaceholder label={labels.vehicle.noImage} />
         )}
         {vehicle.availability && (
-          <span className="absolute end-4 top-4 inline-flex items-center gap-2 bg-ink/85 px-3 py-1.5 text-xs font-semibold">
-            <span aria-hidden className={`size-1.5 rounded-full ${vehicle.availability === "available" ? "bg-ivory" : "bg-steel"}`} />
+          <span className="absolute end-4 top-4 inline-flex items-center gap-2 bg-white px-3 py-1.5 text-xs font-semibold text-coal">
+            <span aria-hidden className={`size-1.5 rounded-full ${vehicle.availability === "available" ? "bg-success" : "bg-muted"}`} />
             {labels.availability[vehicle.availability]}
           </span>
         )}
         {vehicle.category && (
-          <span className="absolute start-4 top-4 bg-ink/80 px-2.5 py-1 text-[0.68rem] font-semibold text-ivory backdrop-blur-sm">
+          <span className="absolute start-4 top-4 bg-white px-3 py-1.5 text-xs font-semibold text-coal">
             {labels.categories[vehicle.category]}
           </span>
         )}
       </Link>
 
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-[0.7rem] font-semibold text-steel">{vehicle.brand}</p>
+        <p className="text-[0.7rem] font-semibold text-muted">{vehicle.brand}</p>
         <h3 className="mt-1.5 text-xl font-semibold">
           <Link href={href} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
             {vehicle.name}
@@ -68,17 +68,17 @@ export function VehicleCard({ vehicle, locale, labels, whatsappNumber, priority 
               <span className="text-2xl font-semibold" dir="ltr">
                 {formatPrice(vehicle.dailyPrice, vehicle.currency, locale)}
               </span>
-              <span className="ms-1 text-sm text-steel">{labels.perDay}</span>
+              <span className="ms-1 text-sm text-muted">{labels.perDay}</span>
             </p>
           ) : (
             <span />
           )}
         </div>
 
-        <div className="relative z-10 mt-5 grid grid-cols-[1fr_auto] gap-2 border-t border-ivory/8 pt-5">
+        <div className="relative z-10 mt-5 grid grid-cols-[1fr_auto] gap-2 border-t border-coal/12 pt-5">
           <Link
             href={href}
-            className="inline-flex h-11 items-center justify-between gap-2 rounded-xs bg-ink px-4 text-sm font-semibold text-ivory transition-colors hover:bg-graphite"
+            className="inline-flex h-11 items-center justify-between gap-2 rounded-xs bg-night px-4 text-sm font-semibold text-white transition-colors hover:bg-coal/85"
           >
             {labels.viewDetails}
             <ArrowRight className="flip-rtl size-4 transition-transform duration-300 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" aria-hidden />
@@ -89,7 +89,7 @@ export function VehicleCard({ vehicle, locale, labels, whatsappNumber, priority 
             rel="noopener noreferrer"
             aria-label={`${labels.inquire} — ${vehicle.name}`}
             title={labels.inquire}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xs border border-ivory/25 px-4 text-sm font-semibold transition-colors hover:border-ivory hover:bg-ivory hover:text-ink"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xs border border-coal/20 px-4 text-sm font-semibold transition-colors hover:border-coal hover:bg-coal hover:text-white"
           >
             <WhatsAppIcon className="size-[18px]" />
             <span className="hidden sm:inline">WhatsApp</span>

@@ -105,7 +105,7 @@ export function VehicleGallery({ images, vehicleName, labels, rtl }: Props) {
 
   return (
     <div>
-      <div className="group relative aspect-[16/10] overflow-hidden bg-graphite">
+      <div className="group relative aspect-[16/10] overflow-hidden bg-mist">
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
             key={current.id}
@@ -162,8 +162,8 @@ export function VehicleGallery({ images, vehicleName, labels, rtl }: Props) {
                 aria-label={alt(i + 1)}
                 aria-current={i === index ? "true" : undefined}
                 className={cn(
-                  "relative block h-16 w-24 overflow-hidden bg-graphite transition md:h-20 md:w-32",
-                  i === index ? "ring-2 ring-gold ring-offset-2 ring-offset-ink" : "opacity-60 hover:opacity-100",
+                  "relative block h-16 w-24 overflow-hidden bg-mist transition md:h-20 md:w-32",
+                  i === index ? "ring-2 ring-gold ring-offset-2 ring-offset-white" : "opacity-60 hover:opacity-100",
                 )}
               >
                 <Image src={img.url} alt="" fill sizes="128px" quality={70} className="object-cover" />
@@ -179,7 +179,7 @@ export function VehicleGallery({ images, vehicleName, labels, rtl }: Props) {
             role="dialog"
             aria-modal="true"
             aria-label={vehicleName}
-            className="fixed inset-0 z-[70] flex flex-col bg-ink/97"
+            className="on-dark fixed inset-0 z-[70] flex flex-col bg-ink/97"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

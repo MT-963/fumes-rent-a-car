@@ -19,10 +19,10 @@ export function VehicleSpecRow({ vehicle, labels }: { vehicle: VehicleView; labe
 
   if (!items.length) return null;
   return (
-    <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[0.82rem] text-slate">
+    <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[0.82rem] text-muted">
       {items.map(({ key, Icon, label, value }) => (
         <li key={key} className="flex items-center gap-1.5" title={label}>
-          <Icon className="size-3.5 text-steel" aria-hidden />
+          <Icon className="size-3.5 text-muted" aria-hidden />
           <span className="sr-only">{label}: </span>
           <span dir={key === "year" ? "ltr" : undefined}>{value}</span>
         </li>

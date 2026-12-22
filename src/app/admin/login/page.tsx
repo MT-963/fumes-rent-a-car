@@ -25,7 +25,7 @@ export default async function LoginPage() {
       <div className="relative hidden overflow-hidden bg-ink lg:block">
         <HorizonField className="bottom-1/3" />
         <div className="absolute start-16 bottom-16">
-          <Logo companyName="FUMES RENT A CAR" />
+          <Logo variant="shield" priority />
           <p className="mt-6 max-w-sm text-ivory/50">{t.brand}</p>
         </div>
       </div>
@@ -36,7 +36,7 @@ export default async function LoginPage() {
         </div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
           <div className="mb-10 lg:hidden">
-            <Logo companyName="FUMES RENT A CAR" />
+            <Logo variant="shield" priority />
           </div>
           <h1 className="text-3xl font-semibold">{t.login.title}</h1>
           <p className="mt-2 text-sm text-steel">{t.login.subtitle}</p>

@@ -32,7 +32,7 @@ export function AdminShell({ email, children }: { email: string; children: React
   const sidebar = (
     <div className="flex h-full flex-col border-e border-ivory/10 bg-ink text-ivory">
       <div className="flex items-start justify-between px-6 pt-6 pb-2">
-        <Link href="/admin"><Logo companyName="FUMES RENT A CAR" /></Link>
+        <Link href="/admin"><Logo variant="shield" priority /></Link>
         <button type="button" className="flex size-10 items-center justify-center lg:hidden" onClick={() => setOpen(false)} aria-label={t.common.close}>
           <X className="size-5" />
         </button>

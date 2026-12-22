@@ -15,7 +15,7 @@ const LINES = (() => {
 
 export function HorizonField({ className }: { className?: string }) {
   return (
-    <svg aria-hidden viewBox="0 0 100 400" preserveAspectRatio="none" className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-1/2 w-full text-ivory", className)}>
+    <svg aria-hidden viewBox="0 0 100 400" preserveAspectRatio="none" className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-1/2 w-full text-current", className)}>
       {LINES.map((y) => (
         <line key={y} x1="0" x2="100" y1={y} y2={y} stroke="currentColor" strokeOpacity="0.08" strokeWidth="1" vectorEffect="non-scaling-stroke" />
       ))}

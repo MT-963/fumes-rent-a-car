@@ -15,53 +15,52 @@ type Props = {
   whatsappUrl: string;
 };
 
-/** The photo keeps the whole car in view and fades into Midnight where the text sits. */
+/**
+ * Phones and tablets: the photo fills the top of the screen and the text sits on
+ * white below it, so nothing covers the car. Large screens: the photo fills the
+ * whole section and the text sits over the sky and sea beside the car.
+ */
 export function Hero({ content, imageUrl, fleetHref, whatsappUrl }: Props) {
   return (
-    <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink text-ivory">
-      {imageUrl ? (
-        <motion.div
-          className="absolute inset-x-0 top-0 -z-10 h-[44svh] lg:start-auto lg:end-0 lg:h-auto lg:w-[80%] lg:aspect-video"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <Image src={imageUrl} alt="" fill priority sizes="(min-width: 1024px) 80vw, 160vw" quality={80} className="object-cover object-[61%_center]" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,13,0.72)_0%,rgba(11,11,13,0.2)_28%,rgba(11,11,13,0.15)_50%,rgba(11,11,13,1)_100%)]" />
-          <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(11,11,13,1)_0%,rgba(11,11,13,0.55)_28%,rgba(11,11,13,0)_60%)] lg:block rtl:bg-[linear-gradient(270deg,rgba(11,11,13,1)_0%,rgba(11,11,13,0.55)_28%,rgba(11,11,13,0)_60%)]" />
-        </motion.div>
-      ) : (
-        <div className="absolute inset-0 -z-10">
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-white lg:justify-start lg:bg-night">
+      <motion.div
+        className="relative min-h-[20rem] flex-1 overflow-hidden bg-mist lg:absolute lg:inset-0 lg:-z-10"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {imageUrl ? (
+          <Image src={imageUrl} alt="" fill priority sizes="(min-width: 1024px) 100vw, 220vw" quality={90} className="object-cover object-[37%_center] lg:object-[0%_center] rtl:object-[66%_center] rtl:lg:object-[100%_center]" />
+        ) : (
           <HeroBackdrop />
-        </div>
-      )}
+        )}
+        {/* One light layer: a little shade for the navigation and, on large screens, behind the text. */}
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,20,32,0.5)_0%,rgba(12,20,32,0)_8rem)] lg:bg-[radial-gradient(70%_78%_at_0%_22%,rgba(12,20,32,0.56)_0%,rgba(12,20,32,0.42)_50%,rgba(12,20,32,0)_100%),linear-gradient(180deg,rgba(12,20,32,0.5)_0%,rgba(12,20,32,0.38)_4rem,rgba(12,20,32,0)_10rem)] lg:rtl:bg-[radial-gradient(70%_78%_at_100%_22%,rgba(12,20,32,0.56)_0%,rgba(12,20,32,0.42)_50%,rgba(12,20,32,0)_100%),linear-gradient(180deg,rgba(12,20,32,0.5)_0%,rgba(12,20,32,0.38)_4rem,rgba(12,20,32,0)_10rem)]" />
+      </motion.div>
 
-      <div className="container-x relative pt-36 pb-20 md:pb-24">
-        <div className="max-w-3xl">
-          <div aria-hidden className="mb-8 h-0.5 w-24 origin-left bg-gold motion-safe:animate-[line-in_1s_var(--ease-premium)_0.1s_both] rtl:origin-right" />
-          <p style={{ animationDelay: "0.10s" }} className="eyebrow motion-safe:animate-float-in">
+      <div className="container-x relative pt-7 pb-8 text-coal lg:pt-28 lg:pb-24 lg:text-white">
+        <div className="lg:max-w-[36rem]">
+          <div aria-hidden className="mb-5 h-0.5 w-16 origin-left bg-gold motion-safe:animate-[line-in_1s_var(--ease-premium)_0.1s_both] lg:mb-6 lg:w-20 rtl:origin-right" />
+          <p style={{ animationDelay: "0.10s" }} className="text-[0.95rem] font-semibold text-muted motion-safe:animate-float-in lg:text-white/90">
             {content.eyebrow}
           </p>
-          <h1 style={{ animationDelay: "0.22s" }} className="motion-safe:animate-float-in font-display mt-4 text-[length:var(--text-display)] leading-[var(--text-display--line-height)] text-balance"
-          >
+          <h1 style={{ animationDelay: "0.18s" }} className="motion-safe:animate-float-in font-display mt-2 text-[clamp(1.85rem,1.2rem+2.6vw,3.6rem)] leading-[1.1] text-balance lg:mt-3">
             {content.title}
           </h1>
-          <p style={{ animationDelay: "0.34s" }} className="motion-safe:animate-float-in mt-7 max-w-xl text-base leading-relaxed text-ivory/75 md:text-lg"
-          >
+          <p style={{ animationDelay: "0.26s" }} className="motion-safe:animate-float-in mt-3 max-w-md text-base leading-relaxed text-muted lg:mt-5 lg:text-lg lg:text-white">
             {content.description}
           </p>
-          <div style={{ animationDelay: "0.46s" }} className="motion-safe:animate-float-in mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
-          >
+          <div style={{ animationDelay: "0.34s" }} className="motion-safe:animate-float-in mt-6 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-8">
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={buttonClasses("whatsapp", "lg", "w-full sm:w-auto")}
+              className={buttonClasses("whatsapp", "lg", "w-full sm:w-auto lg:px-6")}
             >
               <WhatsAppIcon className="size-5" />
               {content.secondaryCta}
             </a>
-            <Link href={fleetHref} className={buttonClasses("outline-light", "lg", "w-full sm:w-auto")}>
+            <Link href={fleetHref} className={buttonClasses("line", "lg", "w-full sm:w-auto lg:border-white lg:px-6")}>
               {content.primaryCta}
               <ArrowRight className="flip-rtl size-4 transition-transform duration-300 group-hover/btn:translate-x-1 rtl:group-hover/btn:-translate-x-1" />
             </Link>

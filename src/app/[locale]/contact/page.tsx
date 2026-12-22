@@ -40,32 +40,32 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   return (
     <>
       <PageHero eyebrow={dict.nav.contact} title={content.title} description={content.description} />
-      <section className="bg-ink py-20 md:py-28">
+      <section className="bg-soft py-20 md:py-28">
         <div className="container-x grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <Reveal className="border border-ivory/10 bg-graphite p-6 md:p-10">
+          <Reveal className="border border-coal/12 bg-white shadow-[0_10px_40px_-20px_rgba(21,23,26,0.18)] p-6 md:p-10">
             <h2 className="font-display text-2xl">{dict.contactForm.title}</h2>
-            <p className="mt-3 mb-8 max-w-lg leading-relaxed text-slate">{dict.contactForm.text}</p>
+            <p className="mt-3 mb-8 max-w-lg leading-relaxed text-muted">{dict.contactForm.text}</p>
             <ContactForm t={dict.contactForm} vehicles={vehicles.map((v) => v.name)} whatsappNumber={contact.whatsappNumber} />
           </Reveal>
           <Reveal delay={0.1}>
             <WhatsAppIcon className="size-8" />
             <h2 className="mt-6 text-lg font-semibold">{t.whatsappTitle}</h2>
-            <p className="mt-2 text-slate">{t.whatsappText}</p>
-            <a href={waUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("outline", "lg", "mt-6 mb-12 w-full sm:w-auto")}>
+            <p className="mt-2 text-muted">{t.whatsappText}</p>
+            <a href={waUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("line", "lg", "mt-6 mb-12 w-full sm:w-auto")}>
               <WhatsAppIcon className="size-5" />
               {t.whatsappButton}
             </a>
             {rows.length > 0 && (
-              <dl className="divide-y divide-ivory/10 border-y border-ivory/10">
+              <dl className="divide-y divide-coal/12 border-y border-coal/12">
                 {rows.map(({ Icon, label, value, href, ltr }) => (
                   <div key={label} className="flex gap-5 py-6">
                     <Icon className="mt-1 size-5 shrink-0 stroke-[1.5]" aria-hidden />
                     <div className="min-w-0">
-                      <dt className="text-xs font-semibold text-steel">{label}</dt>
+                      <dt className="text-xs font-semibold text-muted">{label}</dt>
                       <dd className="mt-1.5 text-lg break-words">
                         {href ? (
                           <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 hover:text-gold" dir={ltr ? "ltr" : undefined}>
+                            className="inline-flex items-center gap-2 hover:underline" dir={ltr ? "ltr" : undefined}>
                             {value}
                             {href.startsWith("http") && <ExternalLink className="size-4" />}
                           </a>
@@ -80,7 +80,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
             )}
             {hasSocial(social) && (
               <div className="mt-8">
-                <p className="mb-4 text-xs font-semibold text-ivory/50">{dict.footer.followUs}</p>
+                <p className="mb-4 text-xs font-semibold text-muted">{dict.footer.followUs}</p>
                 <SocialLinks social={social} />
               </div>
             )}

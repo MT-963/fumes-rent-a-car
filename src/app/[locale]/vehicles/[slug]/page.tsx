@@ -132,11 +132,11 @@ export default async function VehicleDetailPage({ params }: PageProps<"/[locale]
 
   return (
     <>
-      <div className="bg-ink pt-[84px] md:pt-24" />
-      <section className="bg-ink pt-8 pb-20 md:pt-12 md:pb-28">
+      <div className="bg-white pt-16 lg:pt-20" />
+      <section className="bg-white pt-8 pb-20 md:pt-12 md:pb-28">
         <div className="container-x">
-          <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-sm text-steel">
-            <Link href={`/${locale}/vehicles`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-ivory hover:text-gold">
+          <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-sm text-muted">
+            <Link href={`/${locale}/vehicles`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-coal hover:underline">
               <ArrowLeft className="flip-rtl size-4" />
               {dict.common.backToFleet}
             </Link>
@@ -162,33 +162,33 @@ export default async function VehicleDetailPage({ params }: PageProps<"/[locale]
 
             <aside className="min-w-0 lg:col-span-5">
               <div className="lg:sticky lg:top-32">
-                <p className="text-xs font-semibold text-steel">
+                <p className="text-xs font-semibold text-muted">
                   {vehicle.brand}
                   {vehicle.category && <span> · {categories[vehicle.category]}</span>}
                 </p>
                 <h1 className="font-display mt-3 text-4xl md:text-5xl">{vehicle.name}</h1>
                 {vehicle.modelYear != null && (
-                  <p className="mt-3 text-lg text-slate">
+                  <p className="mt-3 text-lg text-muted">
                     {t.year}: <span dir="ltr">{vehicle.modelYear}</span>
                   </p>
                 )}
 
                 {vehicle.dailyPrice != null && (
-                  <div className="mt-8 border-y border-ivory/10 py-6">
-                    <p className="text-xs font-semibold text-steel">{t.dailyPrice}</p>
+                  <div className="mt-8 border-y border-coal/12 py-6">
+                    <p className="text-xs font-semibold text-muted">{t.dailyPrice}</p>
                     <p className="mt-2">
                       <span className="text-4xl font-semibold" dir="ltr">
                         {formatPrice(vehicle.dailyPrice, vehicle.currency, locale)}
                       </span>
-                      <span className="ms-2 text-slate">{dict.common.perDay}</span>
+                      <span className="ms-2 text-muted">{dict.common.perDay}</span>
                     </p>
-                    <p className="mt-2 text-sm text-steel">{t.priceNote}</p>
+                    <p className="mt-2 text-sm text-muted">{t.priceNote}</p>
                   </div>
                 )}
 
-                <div className="mt-8 border border-ivory/10 bg-graphite p-6 text-ivory md:p-8">
+                <div className="mt-8 border border-coal/12 bg-soft p-6 text-coal md:p-8">
                   <p className="text-lg font-semibold">{t.inquireTitle}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-ivory/60">{t.inquireText}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{t.inquireText}</p>
                   <a href={waUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("whatsapp", "lg", "mt-6 w-full")}>
                     <WhatsAppIcon className="size-5" />
                     {dict.common.inquire}
@@ -203,7 +203,7 @@ export default async function VehicleDetailPage({ params }: PageProps<"/[locale]
               {vehicle.description && (
                 <Reveal>
                   <h2 className="eyebrow">{t.overview}</h2>
-                  <div className="prose-fumes mt-6 text-lg text-slate">
+                  <div className="prose-fumes mt-6 text-lg text-muted">
                     {vehicle.description.split(/\n{2,}/).map((p, i) => (
                       <p key={i} className="whitespace-pre-line">{p}</p>
                     ))}
@@ -215,7 +215,7 @@ export default async function VehicleDetailPage({ params }: PageProps<"/[locale]
                   <h2 className="eyebrow">{t.features}</h2>
                   <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                     {vehicle.features.map((f, i) => (
-                      <li key={i} className="flex items-start gap-3 border-b border-ivory/8 pb-3">
+                      <li key={i} className="flex items-start gap-3 border-b border-coal/12 pb-3">
                         <Check className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
                         <span>{f}</span>
                       </li>
@@ -226,10 +226,10 @@ export default async function VehicleDetailPage({ params }: PageProps<"/[locale]
             </div>
             <Reveal className="lg:col-span-5">
               <h2 className="eyebrow">{t.specs}</h2>
-              <dl className="mt-6 divide-y divide-ivory/8 border-y border-ivory/8">
+              <dl className="mt-6 divide-y divide-coal/12 border-y border-coal/12">
                 {specs.map((s) => (
                   <div key={s.label} className="flex items-center justify-between gap-6 py-4">
-                    <dt className="text-steel">{s.label}</dt>
+                    <dt className="text-muted">{s.label}</dt>
                     <dd className="text-end font-semibold" dir={s.ltr ? "ltr" : undefined}>{s.value}</dd>
                   </div>
                 ))}
@@ -240,11 +240,11 @@ export default async function VehicleDetailPage({ params }: PageProps<"/[locale]
       </section>
 
       {similar.length > 0 && (
-        <section className="border-t border-ivory/8 bg-graphite py-20 md:py-28">
+        <section className="bg-soft py-20 md:py-28">
           <div className="container-x">
             <div className="flex items-end justify-between gap-6">
               <h2 className="font-display text-3xl md:text-4xl">{t.similar}</h2>
-              <Link href={`/${locale}/vehicles`} className={buttonClasses("outline", "sm", "hidden sm:inline-flex")}>
+              <Link href={`/${locale}/vehicles`} className={buttonClasses("line", "sm", "hidden sm:inline-flex")}>
                 {dict.common.viewAll}
               </Link>
             </div>
@@ -261,7 +261,7 @@ export default async function VehicleDetailPage({ params }: PageProps<"/[locale]
 
       {/* Sticky mobile inquiry bar */}
       <div className="h-20 lg:hidden" aria-hidden />
-      <div data-inquiry-bar className="fixed inset-x-0 bottom-0 z-30 border-t border-ivory/10 bg-ink/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+      <div data-inquiry-bar className="fixed inset-x-0 bottom-0 z-30 border-t border-coal/12 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
         <a href={waUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("whatsapp", "lg", "w-full")}>
           <WhatsAppIcon className="size-5" />
           {dict.common.inquire}

@@ -36,7 +36,7 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 60);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -68,18 +68,23 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
   const isActive = (href: string, exact?: boolean) =>
     exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
+  // Only the homepage starts with a photograph; every other page is light from the top.
+  const solid = scrolled || open || pathname !== `/${locale}`;
+
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500",
-        scrolled || open
-          ? "border-b border-ivory/10 bg-ink/85 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent",
+        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300 ease-out",
+        solid
+          ? "border-coal/8 bg-white shadow-[0_1px_16px_rgba(21,23,26,0.05)]"
+          : "on-dark border-transparent bg-transparent",
       )}
     >
-      <div className="container-x flex h-[84px] items-center justify-between gap-6 md:h-24">
-        <Link href={`/${locale}`} className="shrink-0" aria-label={companyName}>
-          <Logo logoUrl={logoUrl} companyName={companyName} />
+      <div className="container-x flex h-16 items-center justify-between gap-6 lg:h-20">
+        <Link href={`/${locale}`} className="relative shrink-0" aria-label={companyName}>
+          {/* Both files stay mounted at the same size, so the change is a pure crossfade. */}
+          <Logo variant="black" logoUrl={logoUrl} priority className={cn("transition-opacity duration-300 ease-out", solid ? "opacity-100" : "opacity-0")} />
+          <Logo variant="white" logoUrl={logoUrl} alt="" priority className={cn("absolute inset-0 transition-opacity duration-300 ease-out", solid ? "opacity-0" : "opacity-100")} />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -91,9 +96,10 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
                   aria-current={isActive(l.href, l.exact) ? "page" : undefined}
                   className={cn(
                     "relative py-2 text-[0.9rem] font-medium transition-colors",
-                    "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 rtl:after:origin-right",
-                    "hover:text-ivory hover:after:scale-x-100",
-                    isActive(l.href, l.exact) ? "text-ivory after:scale-x-100" : "text-ivory/70",
+                    "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 rtl:after:origin-right",
+                    "duration-300 hover:after:scale-x-100",
+                    isActive(l.href, l.exact) && "after:scale-x-100",
+                    solid ? (isActive(l.href, l.exact) ? "text-coal" : "text-muted hover:text-coal") : "text-white",
                   )}
                 >
                   {l.label}
@@ -105,13 +111,16 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
 
         <div className="hidden items-center gap-6 lg:flex">
           <Suspense fallback={null}>
-            <LanguageSwitcher current={locale} label={labels.language} />
+            <LanguageSwitcher current={locale} label={labels.language} tone={solid ? "dark" : "light"} />
           </Suspense>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center gap-2.5 rounded-xs border border-ivory/30 px-5 text-sm font-semibold text-ivory transition-colors duration-300 hover:border-ivory hover:bg-ivory hover:text-ink"
+            className={cn(
+              "inline-flex h-11 items-center gap-2.5 rounded-xs border px-5 text-sm font-semibold transition-colors duration-300",
+              solid ? "border-coal/20 text-coal hover:border-coal hover:bg-coal hover:text-white" : "border-white/70 text-white hover:bg-white hover:text-coal",
+            )}
           >
             <WhatsAppIcon className="size-4" />
             {labels.whatsapp}
@@ -124,7 +133,7 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={labels.whatsapp}
-            className="inline-flex size-11 items-center justify-center rounded-xs text-ivory"
+            className={cn("inline-flex size-11 items-center justify-center rounded-xs transition-colors duration-300", solid ? "text-coal" : "text-white")}
           >
             <WhatsAppIcon className="size-5" />
           </a>
@@ -134,7 +143,7 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? labels.close : labels.menu}
-            className="inline-flex size-11 items-center justify-center rounded-xs text-ivory"
+            className={cn("inline-flex size-11 items-center justify-center rounded-xs transition-colors duration-300", solid ? "text-coal" : "text-white")}
           >
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
@@ -149,7 +158,7 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed inset-x-0 top-[84px] bottom-0 z-40 overflow-y-auto bg-ink lg:hidden"
+            className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-white lg:hidden"
           >
             <div className="container-x flex min-h-full flex-col pt-8 pb-10">
               <nav aria-label="Mobile">
@@ -160,7 +169,7 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
                       initial={{ opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.06 * i + 0.05, duration: 0.5 }}
-                      className="border-b border-ivory/10"
+                      className="border-b border-coal/10"
                     >
                       <Link
                         href={l.href}
@@ -168,7 +177,7 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
                         aria-current={isActive(l.href, l.exact) ? "page" : undefined}
                         className={cn(
                           "flex items-center justify-between py-5 text-[1.65rem] font-medium",
-                          isActive(l.href, l.exact) ? "text-gold" : "text-ivory",
+                          isActive(l.href, l.exact) ? "text-coal underline decoration-gold decoration-2 underline-offset-8" : "text-coal",
                         )}
                       >
                         {l.label}
@@ -182,6 +191,7 @@ export function Header({ locale, labels, logoUrl, companyName }: Props) {
                   <LanguageSwitcher
                     current={locale}
                     label={labels.language}
+                    tone="dark"
                     onNavigate={() => setOpen(false)}
                     className="[&_a]:min-h-11 [&_a]:px-3 [&_a]:text-base"
                   />

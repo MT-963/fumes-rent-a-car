@@ -18,6 +18,12 @@
   --color-steel: #a09d96;
   --color-danger: #e0655c;
   --color-success: #5cbf8a;
+  /* Public website: light surfaces and dark text (the admin panel stays dark) */
+  --color-soft: #f7f8fa;
+  --color-mist: #eff1f3;
+  --color-coal: #15171a;
+  --color-muted: #626872;
+  --color-night: #141518;
 
   --font-sans: var(--font-manrope), var(--font-plex-arabic), Arial, sans-serif;
   --font-display: var(--font-archivo), var(--font-alexandria), Arial, sans-serif;
@@ -58,6 +64,13 @@
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
   }
+  html.site {
+    color-scheme: light;
+    --color-danger: #b3322a;
+  }
+  .site body { background: #fff; color: var(--color-coal); }
+  .site :focus-visible { outline-color: var(--color-coal); }
+  .site .on-dark :focus-visible, .site .on-dark:focus-visible { outline-color: var(--color-gold); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
@@ -102,6 +115,9 @@
 
   .eyebrow { font-size: 0.95rem; font-weight: 600; color: var(--color-steel); }
 
+  .site .eyebrow { color: var(--color-muted); }
+  .site .on-dark .eyebrow { color: rgb(255 255 255 / 0.75); }
+
   .hairline { border-color: color-mix(in oklab, var(--color-ivory) 10%, transparent); }
   .hairline-light { border-color: color-mix(in oklab, var(--color-ivory) 12%, transparent); }
 
@@ -110,6 +126,8 @@
     background-size: 200% 100%;
     animation: var(--animate-shimmer);
   }
+
+  .site .skeleton { background-image: linear-gradient(90deg, var(--color-mist) 0%, #fff 50%, var(--color-mist) 100%); }
 
   .prose-fumes p { margin-block: 0 1.1em; line-height: 1.8; }
   .prose-fumes h2 { font-size: 1.15rem; font-weight: 700; margin-block: 2em 0.6em; }
