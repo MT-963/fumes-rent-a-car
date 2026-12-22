@@ -16,7 +16,7 @@ const post = {
   "04-direksiyon-sizde": "Direksiyon sizde, manzara da öyle.\n\nRenault Duster’ın kabinine bir göz atın. Merak ettiğiniz her detayı WhatsApp’tan sorabilirsiniz.",
   "05-hyundai-bayon": "Bir bakışta Bayon.\n\n2026 model Hyundai Bayon, otomatik vites ve benzinli. Kiralama detayları için bize yazın.",
   "06-uc-adimda-kiralama": "Araç kiralamak için üç adım yeter:\n\n1. Aracınızı seçin.\n2. WhatsApp’tan bize yazın.\n3. Kiralama koşullarını birlikte netleştirelim.",
-  "07-dacia-sandero": "Sade, pratik, Sandero.\n\n2026 model Dacia Sandero, benzinli ve 5 kişilik. Kiralama detayları için bize yazın.",
+  "07-dacia-sandero": "Sade, pratik, Sandero.\n\n2026 model Dacia Sandero, otomatik vites, benzinli ve 5 kişilik. Kiralama detayları için bize yazın.",
   "08-bir-mesajla-baslayin": "Bir mesajla başlayın.\n\nİlgilendiğiniz aracı ve planınızı yazın, size detaylı bilgi verelim.",
   "09-citroen-c5-aircross": "Işığından tanırsınız: Citroën C5 Aircross.\n\n2026 model, otomatik vites, hibrit. Kiralama detayları için bize yazın.",
   "10-arka-koltuk": "Arkada da yer var.\n\nHyundai Bayon ile yol, birlikte daha keyifli. Bir sonraki yolculuğunuzda yanınızda kim olsun? Etiketleyin.",
@@ -26,7 +26,7 @@ const post = {
 
 const campaign = {
   "renault-duster": "Rotanızı siz çizin.\n\nBazen en güzel yer, plansız verdiğiniz molada çıkar karşınıza. 2026 model, otomatik vitesli Renault Duster ile yola çıkmak için bize yazın.",
-  "dacia-sandero": "Şehrin temposuna ayak uydurun.\n\nHafta içi işler, hafta sonu kaçamaklar. 5 kişilik, benzinli Dacia Sandero hakkında bilgi almak için bize yazın.",
+  "dacia-sandero": "Şehrin temposuna ayak uydurun.\n\nHafta içi işler, hafta sonu kaçamaklar. Otomatik vitesli, 5 kişilik Dacia Sandero hakkında bilgi almak için bize yazın.",
   "hyundai-bayon": "Şehirden çıkın, keyfini sürün.\n\nOtomatik vitesli Hyundai Bayon ile hafta sonu planınızı biraz daha uzağa taşıyın. Detaylar bir mesaj uzağınızda.",
   "citroen-c5-aircross": "Varış kadar yolculuk da güzel.\n\nHibrit ve otomatik vitesli Citroën C5 Aircross ile uzun yola konforla çıkın. Kiralama detayları için bize yazın.",
 };

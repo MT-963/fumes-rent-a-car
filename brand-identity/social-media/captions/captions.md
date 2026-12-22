@@ -43,7 +43,7 @@ Bağlantı: https://wa.me/905616119228?text=Merhaba%2C%20Renault%20Duster%20arac
 ```text
 Şehrin temposuna ayak uydurun.
 
-Hafta içi işler, hafta sonu kaçamaklar. 5 kişilik, benzinli Dacia Sandero hakkında bilgi almak için bize yazın.
+Hafta içi işler, hafta sonu kaçamaklar. Otomatik vitesli, 5 kişilik Dacia Sandero hakkında bilgi almak için bize yazın.
 
 📲 WhatsApp: +90 561 611 92 28
 
@@ -164,7 +164,7 @@ Araç kiralamak için üç adım yeter:
 ```text
 Sade, pratik, Sandero.
 
-2026 model Dacia Sandero, benzinli ve 5 kişilik. Kiralama detayları için bize yazın.
+2026 model Dacia Sandero, otomatik vites, benzinli ve 5 kişilik. Kiralama detayları için bize yazın.
 
 📲 WhatsApp: +90 561 611 92 28
 
