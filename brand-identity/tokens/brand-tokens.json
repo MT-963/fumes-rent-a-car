@@ -1,0 +1,33 @@
+{
+  "$description": "FUMES RENT A CAR brand tokens. v1.0, 2026-12-22. Direction: Black cinematic luxury.",
+  "color": {
+    "midnight": { "hex": "#0B0B0D", "rgb": [11, 11, 13], "role": "Main background" },
+    "graphite": { "hex": "#191A1E", "rgb": [25, 26, 30], "role": "Panels, cards, second surface" },
+    "gold": { "hex": "#C6A46A", "rgb": [198, 164, 106], "role": "One accent per layout, main action" },
+    "ivory": { "hex": "#F4F1EA", "rgb": [244, 241, 234], "role": "Text on dark, light surface" }
+  },
+  "colorDerived": {
+    "textSecondaryOnDark": "rgba(244,241,234,0.72)",
+    "textSecondaryOnIvory": "rgba(11,11,13,0.72)",
+    "hairlineOnDark": "rgba(244,241,234,0.16)",
+    "hairlineOnIvory": "rgba(11,11,13,0.16)"
+  },
+  "colorBalance": { "midnight": 70, "graphite": 15, "ivory": 12, "gold": 3 },
+  "contrast": { "ivoryOnMidnight": 17.4, "ivoryOnGraphite": 15.4, "goldOnMidnight": 8.4, "goldOnGraphite": 7.4, "goldOnIvory": 2.1 },
+  "font": {
+    "display": { "latin": "Archivo", "arabic": "Alexandria", "width": 125, "weightLatin": 500, "weightArabic": 400, "stack": "'Archivo','Alexandria',Arial,sans-serif" },
+    "text": { "latin": "Manrope", "arabic": "IBM Plex Sans Arabic", "weights": [400, 600], "stack": "'Manrope','IBM Plex Sans Arabic',Arial,sans-serif" }
+  },
+  "type": {
+    "display": { "ratio": 4, "lineHeight": 1.05, "lineHeightArabic": 1.35, "tracking": "-0.01em" },
+    "heading": { "ratio": 2.5, "lineHeight": 1.12, "lineHeightArabic": 1.4, "tracking": "-0.01em" },
+    "subhead": { "ratio": 1.5, "lineHeight": 1.3, "lineHeightArabic": 1.5, "tracking": "0" },
+    "body": { "ratio": 1, "lineHeight": 1.6, "lineHeightArabic": 1.8, "tracking": "0" },
+    "label": { "ratio": 0.8, "lineHeight": 1.4, "lineHeightArabic": 1.6, "tracking": "0", "weight": 600 }
+  },
+  "space": [4, 8, 12, 16, 24, 32, 48, 64, 96, 128],
+  "radius": { "photo": 0, "panel": 0, "control": 2 },
+  "line": { "hairline": "1px", "lightLine": "2px" },
+  "layout": { "webColumns": 12, "webMaxWidth": 1408, "marginShare": 0.0667 },
+  "logo": { "file": "logo/fumes-logo-original.png", "sha256": "0f75c3cb3ddf3e67a73c76e982c38557e62110f7f689cb1a635740b2a6ff7ea8", "pixels": [2650, 1536], "clearSpace": "0.26 x logo height on every side", "minWidthScreenPx": 120, "minWidthPrintMm": 30 }
+}

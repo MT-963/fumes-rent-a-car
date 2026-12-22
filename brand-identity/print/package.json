@@ -1,0 +1,19 @@
+{
+  "name": "fumes-print",
+  "private": true,
+  "type": "module",
+  "description": "FUMES print materials and QR codes. Separate from the website's own dependencies.",
+  "scripts": {
+    "qr": "node src/qr.mjs",
+    "build": "node src/qr.mjs && node src/build.mjs"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "pdf-lib": "^1.17.1",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0"
+  }
+}

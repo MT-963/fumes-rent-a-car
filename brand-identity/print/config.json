@@ -1,0 +1,12 @@
+{
+  "siteUrl": null,
+  "whatsappNumber": "905616119228",
+  "whatsappDisplay": "+90 561 611 92 28",
+  "people": [],
+  "vehicles": [
+    { "slug": "renault-duster", "name": "Renault Duster" },
+    { "slug": "dacia-sandero", "name": "Dacia Sandero Stepway" },
+    { "slug": "hyundai-bayon", "name": "Hyundai Bayon" },
+    { "slug": "citroen-c5-aircross", "name": "Citroën C5 Aircross" }
+  ]
+}
