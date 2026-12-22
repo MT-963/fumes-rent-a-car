@@ -13,7 +13,10 @@
     "db:types": "supabase gen types typescript --local > src/lib/supabase/database.types.ts",
     "db:seed:generate": "node --experimental-strip-types scripts/generate-seed.ts",
     "db:bundle": "node scripts/bundle-sql.mjs",
-    "test:e2e": "node tests/e2e.mjs"
+    "content:build": "node scripts/build-content.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:content": "node tests/cms.mjs",
+    "test:match": "node --experimental-strip-types tests/match.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

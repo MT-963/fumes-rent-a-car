@@ -55,6 +55,9 @@ whole of [`supabase/setup.sql`](supabase/setup.sql) and press Run. It runs in a
 single transaction, so if anything fails nothing is changed. Run it once, on an
 empty project.
 
+A database that already runs the site is brought up to date with the newest
+`supabase/update-*.sql` file instead. Update files only add; they never delete.
+
 **B. Supabase CLI.**
 
 ```bash
@@ -164,11 +167,14 @@ Any Node.js host that runs `next build && next start` works the same way.
   Supabase Storage (allowed by RLS for admins only). The server checks the file
   exists before saving it to the database.
 - **Prices.** Optional per vehicle and shown only when "show price" is on.
+- **Content (FAQ, services, blog, destinations, offers, reviews, gallery).**
+  Managed in admin and described in [docs/CONTENT.md](docs/CONTENT.md): drafts,
+  scheduling, sources, prepared articles, statistics and Google reviews.
 - **SEO.** Per-page titles and descriptions, canonical and hreflang links, Open
   Graph and Twitter cards, `sitemap.xml`, `robots.txt` (admin excluded),
   JSON-LD for the business, vehicles and breadcrumbs.
 
-## 8. End-to-end test
+## 8. End-to-end tests
 
 `tests/e2e.mjs` drives a real Chrome through the whole loop: login (wrong
 password, non-admin refused), creating a vehicle with photos, checking it on the
@@ -185,6 +191,10 @@ NONADMIN_EMAIL=... NONADMIN_PASSWORD=... \
 TEST_IMAGE_DIR=/path/to/jpgs CHROME_PATH=/path/to/chrome \
 npm run test:e2e
 ```
+
+`npm run test:content` does the same for the content features and the database
+rules. It also needs `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, and refuses
+to run against a remote database. `npm run test:match` checks Find my car.
 
 ## 9. Before going live
 

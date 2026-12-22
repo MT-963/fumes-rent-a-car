@@ -221,7 +221,7 @@ async function statistics() {
     await toast(page, /saved/i);
   }
   log("Nothing is counted while statistics are off");
-  const ctx = await browser.newContext({ userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1", viewport: { width: 390, height: 844 } });
+  const ctx = await browser.newContext({ userAgent: `Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148 Test/${Date.now()}`, viewport: { width: 390, height: 844 } });
   const start = await report();
   const visit = watch(await ctx.newPage());
   await ctx.route("https://wa.me/**", (r) => r.fulfill({ body: "ok" }));

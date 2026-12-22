@@ -74,7 +74,7 @@ export async function ArticleView({ post, locale }: { post: PostView; locale: Lo
           </div>
         </header>
         {post.coverUrl && (
-          <figure className="mt-8 md:container-x md:mt-10">
+          <figure className="mt-8 mx-auto max-w-[88rem] md:px-10 xl:px-16 md:mt-10">
             <div className="relative aspect-[3/2] overflow-hidden bg-mist md:aspect-[21/9]">
               <Image src={post.coverUrl} alt={post.coverAlt} fill priority quality={80} sizes="(min-width: 768px) 92vw, 100vw" className="object-cover" />
             </div>

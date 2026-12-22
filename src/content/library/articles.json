@@ -5,7 +5,11 @@
    "path": "/content/sumela-monastery-cliff.webp",
    "credit": "Adem Percem / Unsplash",
    "creditUrl": "https://images.unsplash.com/photo-1767614448461-d5a9c8f282b0",
-   "alt": null
+   "alt": {
+    "tr": "Altındere Vadisi'nin üzerinde, kayalığa kurulu Sümela Manastırı",
+    "ar": "دير سوميلا مبنيًا في واجهة جرف صخري فوق وادي ألتندره المغطى بالغابات",
+    "en": "Sümela Monastery built into a cliff face above the forested Altındere valley"
+   }
   },
   "reviewStatus": "fact_check",
   "lastVerified": "2026-12-22",
@@ -410,7 +414,48 @@
    "renault-duster",
    "citroen-c5-aircross"
   ],
-  "gallery": [],
+  "gallery": [
+   {
+    "path": "/content/uzungol-valley-clouds.webp",
+    "credit": "Shaakheh / Unsplash",
+    "creditUrl": "https://images.unsplash.com/photo-1574546394781-e04936dac450",
+    "alt": {
+     "tr": "Sırtın üzerinden bulutlar geçerken Uzungöl vadisi",
+     "ar": "وادي أوزنجول والسحب تعبر فوق القمم",
+     "en": "Uzungöl valley with clouds moving over the ridge"
+    }
+   },
+   {
+    "path": "/content/tea-field.webp",
+    "credit": "onur ozkardes / Unsplash",
+    "creditUrl": "https://images.unsplash.com/photo-1609311512950-6818754ea7dd",
+    "alt": {
+     "tr": "Yamaçta sıra sıra çay ocakları",
+     "ar": "صفوف من شجيرات الشاي على سفح جبلي",
+     "en": "Rows of tea bushes on a hillside"
+    }
+   },
+   {
+    "path": "/content/zilkale-castle.webp",
+    "credit": "Ece Hasdemir / Unsplash",
+    "creditUrl": "https://images.unsplash.com/photo-1765475448409-da0db4e1ee19",
+    "alt": {
+     "tr": "Ormanın üstünde, kaya üzerinde Zilkale",
+     "ar": "قلعة زيل كالي على صخرتها فوق الغابة",
+     "en": "Zilkale castle on its rock above the forest"
+    }
+   },
+   {
+    "path": "/content/ayder-village.webp",
+    "credit": "Huseyin Kaya / Unsplash",
+    "creditUrl": "https://images.unsplash.com/photo-1540063366917-7b9d9a911efb",
+    "alt": {
+     "tr": "Ormanlık yamaçlar arasında Ayder",
+     "ar": "قرية آيدر بين سفوح تكسوها الغابات",
+     "en": "Ayder village between forested slopes"
+    }
+   }
+  ],
   "category": "itineraries",
   "tags": [
    "itinerary",
@@ -441,7 +486,11 @@
    "path": "/content/trabzon-city-sea.webp",
    "credit": "Youssef Mohamed / Unsplash",
    "creditUrl": "https://images.unsplash.com/photo-1658795619256-b80cc474e22a",
-   "alt": null
+   "alt": {
+    "tr": "Trabzon'un yukarıdan görünüşü: Karadeniz'e doğru inen kırmızı çatılı apartmanlar",
+    "ar": "مدينة طرابزون من التلال المطلة عليها، بيوت بأسطح حمراء تنحدر نحو البحر الأسود",
+    "en": "Trabzon seen from the hills above the city, with red-roofed apartment blocks running down to the Black Sea"
+   }
   },
   "reviewStatus": "company_confirmation",
   "lastVerified": "2026-12-22",
@@ -851,7 +900,18 @@
    "renault-duster",
    "citroen-c5-aircross"
   ],
-  "gallery": [],
+  "gallery": [
+   {
+    "path": "/content/renault-duster-boot.webp",
+    "credit": "FUMES RENT A CAR",
+    "creditUrl": null,
+    "alt": {
+     "tr": "Arka koltukları dik duran Renault Duster'ın açık bagajı",
+     "ar": "صندوق رينو داستر مفتوحًا والمقاعد الخلفية مرفوعة",
+     "en": "The open boot of a Renault Duster with the rear seats up"
+    }
+   }
+  ],
   "category": "car-rental",
   "tags": [
    "car-rental",
@@ -876,7 +936,11 @@
    "path": "/content/uzungol-lake-from-above.webp",
    "credit": "Mahmoud Fawzy / Unsplash",
    "creditUrl": "https://images.unsplash.com/photo-1605022936264-d57a9e20942a",
-   "alt": null
+   "alt": {
+    "tr": "Orman kaplı yamaçların arasında Uzungöl ve köy, yukarıdan görünüş",
+    "ar": "بحيرة أوزنجول والقرية المحيطة بها بين جبال تكسوها الغابات، من مكان مرتفع",
+    "en": "Uzungöl lake and its village between forested slopes, seen from the hillside above"
+   }
   },
   "reviewStatus": "fact_check",
   "lastVerified": "2026-12-22",
@@ -1212,7 +1276,38 @@
    "hyundai-bayon",
    "renault-duster"
   ],
-  "gallery": [],
+  "gallery": [
+   {
+    "path": "/content/uzungol-village-lake.webp",
+    "credit": "damoon katooei / Unsplash",
+    "creditUrl": "https://images.unsplash.com/photo-1639766149153-33de8c4906b5",
+    "alt": {
+     "tr": "Yüksek yeşil yamaçların dibinde Uzungöl köyü ve göl",
+     "ar": "قرية أوزنجول والبحيرة عند أسفل سفوح خضراء مرتفعة",
+     "en": "Uzungöl village and its lake at the foot of high green slopes"
+    }
+   },
+   {
+    "path": "/content/uzungol-valley-clouds.webp",
+    "credit": "Shaakheh / Unsplash",
+    "creditUrl": "https://images.unsplash.com/photo-1574546394781-e04936dac450",
+    "alt": {
+     "tr": "Sırtın üzerinden bulutlar geçerken Uzungöl vadisi",
+     "ar": "وادي أوزنجول والسحب تعبر فوق القمم",
+     "en": "Uzungöl valley with clouds moving over the ridge"
+    }
+   },
+   {
+    "path": "/content/uzungol-winter.webp",
+    "credit": "Moayad Zaghdani / Unsplash",
+    "creditUrl": "https://images.unsplash.com/photo-1582250494451-11016ac6b2ef",
+    "alt": {
+     "tr": "Uzungöl çevresindeki ormanlık yamaçlarda kar",
+     "ar": "الثلج على السفوح المحيطة ببحيرة أوزنجول",
+     "en": "Snow on the forested slopes around Uzungöl lake"
+    }
+   }
+  ],
   "category": "destinations",
   "tags": [
    "uzungol",

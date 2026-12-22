@@ -64,7 +64,7 @@ export async function DestinationView({ destination: d, locale }: { destination:
           </div>
         </header>
         {d.coverUrl && (
-          <figure className="mt-10 md:container-x md:mt-12">
+          <figure className="mt-10 mx-auto max-w-[88rem] md:px-10 xl:px-16 md:mt-12">
             <div className="relative aspect-[4/3] overflow-hidden bg-mist md:aspect-[21/9]">
               <Image src={d.coverUrl} alt={d.coverAlt} fill priority quality={80} sizes="(min-width: 768px) 92vw, 100vw" className="object-cover" />
             </div>

@@ -19,8 +19,6 @@ import { MotionProvider } from "@/components/site/motion-provider";
 
 // Static HTML, refreshed immediately after any admin change and at least every five
 // minutes, so scheduled articles appear and ended offers disappear on time.
-// Not "force-static": that would hide the administrator's session from the
-// preview page. The other pages use nothing from the request and stay static.
 export const revalidate = 300;
 
 export function generateStaticParams() {
