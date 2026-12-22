@@ -69,6 +69,7 @@ const cms: CmsDictionary = {
   library: {
     title: "Prepared content", subtitle: "Researched articles, destinations and questions. They are added to the panel as drafts and stay off the website until you publish them.", articles: "Articles", destinations: "Destinations", faq: "Questions", empty: "This version contains no prepared content.",
     add: "Add the missing ones as drafts ({n})", refresh: "Also refresh unpublished drafts (your edits to them are replaced)", working: "Adding {n} of {total}", done: "{n} items added as drafts.", failed: "{n} items could not be added: {names}", missing: "Not in the panel", draft: "Draft", published: "Published",
+    publish: "Publish all drafts ({n})", publishText: "{n} items will be visible to visitors at once, including prepared drafts you have edited.", publishing: "Publishing {n} of {total}", publishDone: "{n} items published.", publishFailed: "{n} items could not be published: {names}",
   },
   media: { title: "Media library", subtitle: "Images uploaded for the website content.", upload: "Upload images", choose: "Choose an image", empty: "No images uploaded yet.", deleteTitle: "Delete image?", deleteText: "The file will be permanently deleted.", inUse: "This image is used in the website content, so it was not deleted.", uploaded: "Images uploaded.", copy: "Copy link", copied: "Copied." },
 };

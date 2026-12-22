@@ -3,13 +3,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import { setContentFlag } from "@/app/admin/_actions/cms";
 import { importLibraryItem, linkLibraryArticles } from "@/app/admin/_actions/library";
 import { Button } from "@/components/ui/button";
 import { fmt } from "@/lib/i18n/format";
 import { useAdmin } from "../admin-context";
+import { ConfirmDialog } from "../confirm-dialog";
 import { Badge, Card, Toggle } from "../ui";
 
 type Kind = "destinations" | "articles" | "faq";
+const COLLECTION = { destinations: "destinations", articles: "blog", faq: "faq" } as const;
 export type LibraryRow = { kind: Kind; key: string; title: string; id: string | null; state: "missing" | "draft" | "published" };
 
 export function LibraryPanel({ rows }: { rows: LibraryRow[] }) {
@@ -18,6 +21,10 @@ export function LibraryPanel({ rows }: { rows: LibraryRow[] }) {
   const router = useRouter();
   const [refresh, setRefresh] = useState(false);
   const [progress, setProgress] = useState<number | null>(null);
+  const [confirming, setConfirming] = useState(false);
+  const [published, setPublished] = useState<number | null>(null);
+  const busy = progress !== null || published !== null;
+  const drafts = rows.filter((r) => r.state === "draft");
   const todo = rows.filter((r) => r.state === "missing" || (refresh && r.state === "draft"));
 
   const run = async () => {
@@ -38,15 +45,40 @@ export function LibraryPanel({ rows }: { rows: LibraryRow[] }) {
     router.refresh();
   };
 
+  const publish = async () => {
+    const failed: string[] = [];
+    setConfirming(false);
+    setPublished(0);
+    // Same order as the import: articles link to destinations.
+    for (const [i, r] of drafts.entries()) {
+      const res = await setContentFlag(COLLECTION[r.kind], r.id!, "is_published", true).catch(() => ({ ok: false }));
+      if (!res.ok) failed.push(r.title);
+      setPublished(i + 1);
+    }
+    if (failed.length) toast.error(fmt(l.publishFailed, { n: failed.length, names: failed.slice(0, 5).join(", ") }));
+    if (failed.length < drafts.length) toast.success(fmt(l.publishDone, { n: drafts.length - failed.length }));
+    setPublished(null);
+    router.refresh();
+  };
+
   if (!rows.length) return <p className="text-steel">{l.empty}</p>;
   return (
     <div className="space-y-6">
       <Card>
         <Toggle id="library-refresh" label={l.refresh} checked={refresh} onChange={setRefresh} />
-        <Button type="button" variant="gold" className="mt-5" disabled={!todo.length || progress !== null} onClick={run}>
+        <Button type="button" variant="gold" className="mt-5" disabled={!todo.length || busy} onClick={run}>
           {progress === null ? fmt(l.add, { n: todo.length }) : fmt(l.working, { n: progress, total: todo.length })}
         </Button>
+        {drafts.length > 0 && (
+          <Button type="button" variant="outline" id="library-publish" className="ms-3 mt-5" disabled={busy} onClick={() => setConfirming(true)}>
+            {published === null ? fmt(l.publish, { n: drafts.length }) : fmt(l.publishing, { n: published, total: drafts.length })}
+          </Button>
+        )}
       </Card>
+      <ConfirmDialog
+        open={confirming} title={fmt(l.publish, { n: drafts.length })} text={fmt(l.publishText, { n: drafts.length })}
+        confirmLabel={t.cms.list.publish} cancelLabel={t.common.cancel} onCancel={() => setConfirming(false)} onConfirm={publish}
+      />
       {(["articles", "destinations", "faq"] as const).map((kind) => {
         const list = rows.filter((r) => r.kind === kind);
         return list.length > 0 && (
