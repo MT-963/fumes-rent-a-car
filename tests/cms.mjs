@@ -41,8 +41,9 @@ async function eventually(check, message, timeout = 20000) {
   }
 }
 async function clean() {
-  for (const [table, column] of [["blog_posts", "slug"], ["special_offers", "slug"], ["destinations", "slug"], ["faqs", "content_key"]]) assert.ifError((await db.from(table).delete().like(column, "e2e-%")).error);
+  for (const [table, column] of [["blog_posts", "slug"], ["special_offers", "slug"], ["destinations", "slug"], ["services", "slug"], ["faqs", "content_key"]]) assert.ifError((await db.from(table).delete().like(column, "e2e-%")).error);
   const { data } = await db.from("faq_translations").select("item_id").like("question", "E2E%");
+  await db.from("reviews").delete().like("author_name", "E2E%");
   if (data?.length) await db.from("faqs").delete().in("id", data.map((x) => x.item_id));
 }
 
@@ -157,6 +158,40 @@ async function questions() {
   log("A campaign disappears by itself when its end date has passed");
 }
 
+/** Services, destinations, offers, reviews and photos: add, publish, see, delete. */
+async function editors() {
+  const page = watch(await admin.newPage());
+  const pickPhoto = async (field) => {
+    await page.click(field);
+    await page.locator("[data-media-input]").setInputFiles(path.join(IMG_DIR, readdirSync(IMG_DIR).find((f) => f.endsWith(".jpg"))));
+    await page.locator(field, { hasText: "Change" }).waitFor({ timeout: 40000 });
+  };
+  const cases = [
+    ["services", "services", "/tr/services", "E2E Hizmet", async () => { await page.fill("#title-tr", "E2E Hizmet"); await page.fill("#description-tr", "Metin"); await page.fill("#slug", "e2e-service"); }],
+    ["destinations", "destinations", "/tr/destinations", "E2E Yer", async () => { await page.fill("#name-tr", "E2E Yer"); await page.fill("#summary-tr", "Metin"); await page.fill("#slug", "e2e-place"); await page.fill("#distance_km", "42.5"); }],
+    ["offers", "special_offers", "/tr/offers", "E2E Kampanya", async () => { await page.fill("#title-tr", "E2E Kampanya"); await page.fill("#description-tr", "Metin"); await page.fill("#slug", "e2e-offer"); }],
+    ["reviews", "reviews", "/tr", "E2E Misafir", async () => { await page.fill("#author_name", "E2E Misafir"); await page.fill("#rating", "5"); await page.fill("#body", "Metin"); await page.fill("#review_date", "2026-12-01"); await page.click("#is_featured"); }],
+    ["gallery", "gallery_items", "/tr/gallery", "E2E Foto", async () => { await pickPhoto("#image_path"); await page.fill("#alt-tr", "E2E Foto"); await page.selectOption("#category_id", { index: 1 }); }],
+  ];
+  for (const [key, table, url, text, fill] of cases) {
+    await page.goto(`${BASE}/admin/${key}/new`);
+    await fill();
+    await page.click("[data-publish]");
+    await page.waitForURL(new RegExp(`/admin/${key}/[0-9a-f-]{36}$`), { timeout: 30000 });
+    const id = page.url().split("/").pop();
+    const visible = async () => (await get(url)).html.includes(text);
+    await eventually(async () => (await anon.from(table).select("id").eq("id", id)).data.length === 1, `${key} published`);
+    await eventually(visible, `${key} on ${url}`);
+    await page.goto(`${BASE}/admin/${key}`);
+    await page.getByRole("button", { name: `Delete: ${text}` }).click();
+    await page.locator("dialog[open]").getByRole("button", { name: "Delete", exact: true }).click();
+    await eventually(async () => (await db.from(table).select("id").eq("id", id)).data.length === 0, `${key} deleted`);
+    await eventually(async () => !(await visible()), `${key} gone from ${url}`);
+  }
+  await page.close();
+  log("Services, destinations, offers, reviews and photos can be added, published and deleted, and the website follows");
+}
+
 async function visitor() {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = watch(await ctx.newPage());
@@ -257,7 +292,7 @@ try {
   await login.waitForURL(`${BASE}/admin`);
   await login.close();
   const only = env.ONLY?.split(",");
-  const parts = Object.entries({ articles, questions, visitor, rules, statistics }).filter(([name]) => !only || only.includes(name));
+  const parts = Object.entries({ articles, questions, editors, visitor, rules, statistics }).filter(([name]) => !only || only.includes(name));
   const results = await Promise.allSettled(parts.map(([, run]) => run()));
   results.forEach((r, i) => r.status === "rejected" && console.error(`✗ ${parts[i][0]}: ${r.reason?.stack ?? r.reason}`));
   if (results.some((r) => r.status === "rejected")) for (const [i, p] of admin.pages().entries()) await p.screenshot({ path: `/tmp/cms-failure-${i}.png` });
