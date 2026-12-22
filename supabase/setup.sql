@@ -1582,17 +1582,28 @@ lateral (values ('tr', s.tr_t, s.tr_d), ('ar', s.ar_t, s.ar_d), ('en', s.en_t, s
 -- Service texts brought in line with the rental terms Mahmud gave on
 -- 22 December 2026. Only the original starting text is replaced: a
 -- description that was edited in the admin panel is left as it is.
+-- The first version of this file called delivery free at both airports;
+-- that text is replaced as well.
 -- =====================================================================
 with t(slug, locale, old_text, new_text) as (values
   ('airport-delivery','tr',
    'Aracınızı Trabzon veya Rize-Artvin Havalimanı''nda teslim alıp aynı yerde bırakabilirsiniz.',
-   'Aracınızı Trabzon veya Rize-Artvin Havalimanı''nda günün her saatinde ücretsiz teslim alıp aynı yerde bırakabilirsiniz.'),
+   'Trabzon Havalimanı''nda teslimat ücretsizdir. Rize-Artvin Havalimanı''nda teslimat ücretlidir, tutarı önceden bildiririz. Günün her saatinde teslim alıp aynı yerde bırakabilirsiniz.'),
   ('airport-delivery','ar',
    'استلم سيارتك في مطار طرابزون أو مطار ريزة أرتفين، وأعدها في المكان نفسه.',
-   'استلم سيارتك مجانًا في مطار طرابزون أو مطار ريزة أرتفين في أي ساعة، وأعدها في المكان نفسه.'),
+   'التسليم في مطار طرابزون مجاني. التسليم في مطار ريزة أرتفين مدفوع، ونخبرك بالمبلغ مسبقًا. يمكنك الاستلام في أي ساعة والإرجاع في المكان نفسه.'),
   ('airport-delivery','en',
    'Collect and return your car at Trabzon Airport or Rize-Artvin Airport.',
-   'Collect your car free of charge at Trabzon Airport or Rize-Artvin Airport, at any hour, and return it there.'),
+   'Handover at Trabzon Airport is free. Handover at Rize-Artvin Airport is charged, and we tell you the amount in advance. Collect at any hour and return the car there.'),
+  ('airport-delivery','tr',
+   'Aracınızı Trabzon veya Rize-Artvin Havalimanı''nda günün her saatinde ücretsiz teslim alıp aynı yerde bırakabilirsiniz.',
+   'Trabzon Havalimanı''nda teslimat ücretsizdir. Rize-Artvin Havalimanı''nda teslimat ücretlidir, tutarı önceden bildiririz. Günün her saatinde teslim alıp aynı yerde bırakabilirsiniz.'),
+  ('airport-delivery','ar',
+   'استلم سيارتك مجانًا في مطار طرابزون أو مطار ريزة أرتفين في أي ساعة، وأعدها في المكان نفسه.',
+   'التسليم في مطار طرابزون مجاني. التسليم في مطار ريزة أرتفين مدفوع، ونخبرك بالمبلغ مسبقًا. يمكنك الاستلام في أي ساعة والإرجاع في المكان نفسه.'),
+  ('airport-delivery','en',
+   'Collect your car free of charge at Trabzon Airport or Rize-Artvin Airport, at any hour, and return it there.',
+   'Handover at Trabzon Airport is free. Handover at Rize-Artvin Airport is charged, and we tell you the amount in advance. Collect at any hour and return the car there.'),
   ('hotel-delivery','tr',
    'Aracı konakladığınız otelde teslim alabilirsiniz. Otelinizin adını yazın, ayrıntıları birlikte netleştirelim.',
    'Aracı konakladığınız otelde teslim alabilirsiniz. Ücret, otelin ofisimize uzaklığına göre hesaplanır. Otelinizin adını yazın, tutarı önceden bildirelim.'),
