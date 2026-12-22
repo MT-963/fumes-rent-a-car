@@ -64,6 +64,8 @@ async function articles() {
   await page.locator("#body-tr").click();
   await page.keyboard.type("Birinci bölüm");
   await page.getByRole("button", { name: "Heading", exact: true }).first().click();
+  // The editor takes the focus back in the next frame; an earlier Enter would press the button again.
+  await page.waitForFunction(() => document.activeElement?.id === "body-tr");
   await page.keyboard.press("Enter");
   await page.keyboard.type("Merhaba okuyucu.");
   await page.waitForURL(/\/admin\/blog\/[0-9a-f-]{36}$/, { timeout: 30000 });
@@ -97,7 +99,7 @@ async function articles() {
   await page.click("[data-save]");
   await eventually(async () => (await get("/tr/blog/e2e-yazi")).status === 200, "article is public");
   const pub = await get("/tr/blog/e2e-yazi");
-  assert.match(pub.html, /<h2[^>]*>Birinci bölüm/);
+  assert.match(pub.html.match(/id="article-body"[\s\S]{0,400}/)?.[0] ?? "no article text", /<h2[^>]*>Birinci bölüm/);
   assert.match(pub.html, /"@type":"Article"/);
   assert.match((await get("/en/blog/e2e-yazi")).location ?? "", /\/en\/blog$/); // not translated: to the English list
   assert.ok(!/hreflang="en" href="[^"]*blog\/e2e/i.test(pub.html));
