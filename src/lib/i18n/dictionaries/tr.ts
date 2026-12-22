@@ -64,6 +64,7 @@ const tr = {
     convertible: "Cabrio",
     pickup: "Pick-up",
   },
+  availability: { label: "Durum", available: "Müsait", rented: "Kirada", unavailable: "Şu an uygun değil" },
   transmissions: { manual: "Manuel", automatic: "Otomatik", semi_automatic: "Yarı Otomatik" },
   fuels: {
     petrol: "Benzin",
@@ -120,14 +121,31 @@ const tr = {
     hours: "Çalışma saatleri",
     openMap: "Haritada aç",
   },
+  contactForm: {
+    title: "Mesajınızı hazırlayın",
+    text: "Formu doldurun, mesajınız WhatsApp'ta hazır olarak açılsın. Bilgileriniz bu sitede saklanmaz.",
+    name: "Adınız",
+    vehicle: "İlgilendiğiniz araç",
+    vehicleAny: "Henüz karar vermedim",
+    message: "Mesajınız",
+    placeholder: "Örneğin: hafta sonu için bir araç arıyorum.",
+    submit: "WhatsApp'ta Aç",
+    nameError: "Lütfen adınızı yazın.",
+    messageError: "Lütfen mesajınızı yazın.",
+    intro: "Merhaba, ben {name}.",
+    vehicleLine: "İlgilendiğim araç: {vehicle}",
+  },
   legal: {
     draftNotice: "Bu metin taslaktır ve yayın öncesi şirkete özel bilgilerle doğrulanmalıdır.",
     lastUpdated: "Son güncelleme",
   },
   whatsapp: {
     general: "Merhaba, FUMES RENT A CAR araçları ve kiralama koşulları hakkında bilgi almak istiyorum.",
-    vehicle:
-      "Merhaba, FUMES RENT A CAR üzerinden {vehicle} aracıyla ilgileniyorum. Araç ve kiralama koşulları hakkında bilgi alabilir miyim?",
+    home: "Merhaba, FUMES RENT A CAR araç kiralama hizmeti hakkında bilgi almak istiyorum.",
+    fleet: "Merhaba, filonuzdaki araçlar hakkında bilgi almak istiyorum.",
+    about: "Merhaba, FUMES RENT A CAR hakkında bilgi almak istiyorum.",
+    contact: "Merhaba, araç kiralama konusunda sizinle iletişime geçmek istiyorum.",
+    vehicle: "Merhaba, {vehicle} aracı hakkında bilgi almak istiyorum.",
     floating: "WhatsApp ile yazın",
   },
   notFound: {

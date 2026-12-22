@@ -6,6 +6,7 @@ export type VehicleFormState = {
   slug: string;
   model_year: string;
   category: string;
+  availability: string;
   transmission: string;
   fuel_type: string;
   passenger_capacity: string;
@@ -24,7 +25,7 @@ export type VehicleFormState = {
 export type VehicleFormInitial = VehicleFormState;
 
 export const emptyVehicleForm = (displayOrder = 0): VehicleFormState => ({
-  brand: "", model: "", slug: "", model_year: "", category: "", transmission: "", fuel_type: "",
+  brand: "", model: "", slug: "", model_year: "", category: "", availability: "", transmission: "", fuel_type: "",
   passenger_capacity: "", doors: "", luggage_capacity: "", air_conditioning: "", daily_price: "",
   currency: "TRY", show_price: false, is_active: true, is_featured: false, display_order: String(displayOrder),
   translations: { tr: { name: "", description: "", features: "" }, ar: { name: "", description: "", features: "" }, en: { name: "", description: "", features: "" } },

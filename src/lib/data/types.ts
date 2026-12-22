@@ -6,7 +6,10 @@ export const TRANSMISSIONS = ["manual", "automatic", "semi_automatic"] as const;
 export const FUEL_TYPES = ["petrol", "diesel", "hybrid", "plug_in_hybrid", "electric", "lpg"] as const;
 export const CURRENCIES = ["TRY", "EUR", "USD", "GBP"] as const;
 
-export type VehicleCategory = (typeof VEHICLE_CATEGORIES)[number];
+/** Slug of a row in vehicle_categories (managed from /admin/categories). */
+export type VehicleCategory = string;
+export const AVAILABILITIES = ["available", "rented", "unavailable"] as const;
+export type Availability = (typeof AVAILABILITIES)[number];
 export type Transmission = (typeof TRANSMISSIONS)[number];
 export type FuelType = (typeof FUEL_TYPES)[number];
 
@@ -29,6 +32,8 @@ export type VehicleView = {
   features: string[];
   modelYear: number | null;
   category: VehicleCategory | null;
+  /** Only set when the administrator manages it. */
+  availability: Availability | null;
   transmission: Transmission | null;
   fuelType: FuelType | null;
   passengerCapacity: number | null;

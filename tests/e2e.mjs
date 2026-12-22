@@ -10,7 +10,7 @@
  */
 import { chromium } from "playwright-core";
 import { strict as assert } from "node:assert";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
@@ -116,25 +116,28 @@ try {
   assert.ok(r.html.includes("Apple CarPlay"));
   assert.ok(r.html.includes("Otomatik") && r.html.includes("Hibrit") && r.html.includes("470 L"));
   assert.match(r.html, /1\.500/);
-  const trMsg = encodeURIComponent("Merhaba, FUMES RENT A CAR üzerinden E2E Testcar aracıyla ilgileniyorum.");
+  const trMsg = encodeURIComponent("Merhaba, E2E Testcar aracı hakkında bilgi almak istiyorum.");
   assert.ok(r.html.includes(`https://wa.me/905616119228?text=${trMsg}`), "TR WhatsApp message");
   r = await publicHtml(`/ar/vehicles/${SLUG}`);
   assert.ok(r.html.includes('dir="rtl"') && r.html.includes("وصف عربي للاختبار."));
-  assert.ok(r.html.includes(encodeURIComponent("مرحباً، أنا مهتم بسيارة E2E Testcar")), "AR WhatsApp message");
+  assert.ok(r.html.includes(encodeURIComponent("مرحباً، أريد الاستفسار عن سيارة E2E Testcar.")), "AR WhatsApp message");
   r = await publicHtml(`/en/vehicles/${SLUG}`);
   assert.ok(r.html.includes("English E2E description."));
-  assert.ok(r.html.includes(encodeURIComponent("Hello, I am interested in renting the E2E Testcar")));
+  assert.ok(r.html.includes(encodeURIComponent("Hello, I would like to inquire about the E2E Testcar.")));
   r = await publicHtml(`/en`);
   assert.ok(r.html.includes("E2E Testcar"), "featured vehicle on homepage");
   log("Public TR/AR/EN pages show the new vehicle, price, specs and localized WhatsApp links");
 
   // --------------------------------------------------------- edit
   await page.fill("#year", "2025");
+  await page.selectOption("#availability", "rented");
   await page.click("form:has(#brand) button[type=submit]");
   await toast(/güncellendi|updated|تحديث/);
   r = await publicHtml(`/tr/vehicles/${SLUG}`);
   assert.ok(r.html.includes("2025") && !r.html.includes(">2024<"));
-  log("Editing the model year is reflected on the public page");
+  assert.ok(r.html.includes("Kirada"), "availability label");
+  assert.ok((await publicHtml(`/en/vehicles/${SLUG}`)).html.includes("Rented"));
+  log("Editing the model year and availability is reflected on the public page");
 
   await page.locator("#images li").nth(1).getByRole("button", { name: /Ana görsel yap|Set as main|تعيين/ }).click();
   await toast(/Ana görsel|Main image|الرئيسية/);
@@ -143,6 +146,73 @@ try {
   await toast(/silindi|deleted|حذف/);
   await page.waitForFunction(() => document.querySelectorAll("#images li").length === 1);
   log("Main photo changed and a photo deleted (with confirmation)");
+
+  // --------------------------------------------------------- categories
+  await page.goto(`${BASE}/admin/categories`);
+  await page.getByRole("button", { name: /^(Yeni kategori|New category|فئة جديدة)$/ }).click();
+  await page.fill("#cat-tr", "E2E Kategori");
+  await page.fill("#cat-ar", "فئة اختبار");
+  await page.fill("#cat-en", "E2E Category");
+  await page.getByRole("button", { name: /^(Kaydet|Save|حفظ)$/ }).click();
+  const category = page.locator("[data-category]", { hasText: "E2E Kategori" });
+  await category.waitFor();
+  const categorySlug = await category.getAttribute("data-category");
+  await page.goto(`${BASE}/admin/vehicles/${vehicleId}`);
+  await page.selectOption("#category", categorySlug);
+  await page.click("form:has(#brand) button[type=submit]");
+  await toast(/güncellendi|updated|تحديث/);
+  assert.ok((await publicHtml(`/tr/vehicles/${SLUG}`)).html.includes("E2E Kategori"));
+  assert.ok((await publicHtml(`/ar/vehicles/${SLUG}`)).html.includes("فئة اختبار"));
+  await page.goto(`${BASE}/admin/categories`);
+  await category.getByRole("button", { name: /^(Sil|Delete|حذف):/ }).click();
+  await page.locator("[data-sonner-toast][data-type=error]").waitFor();
+  log("New category appears on the site in each language; a category in use cannot be deleted");
+
+  // --------------------------------------------------------- marketing studio
+  await page.goto(`${BASE}/admin/marketing`);
+  const canvasReady = () => page.locator("canvas[data-status=ready]").waitFor({ timeout: 20000 });
+  await canvasReady();
+  await page.selectOption("#studio-vehicle", vehicleId);
+  assert.ok((await page.inputValue("#studio-headline")).includes("E2E Testcar"), "vehicle name is filled in");
+  assert.ok((await page.inputValue("#studio-link")).includes(encodeURIComponent("E2E Testcar aracı")));
+  for (const [format, w, h] of [["portrait", 1080, 1350], ["square", 1080, 1080], ["story", 1080, 1920], ["status", 1080, 1920]]) {
+    await page.selectOption("#studio-format", format);
+    await page.waitForFunction(([cw, ch]) => {
+      const c = document.querySelector("canvas[data-status=ready]");
+      return c?.width === cw && c.height === ch;
+    }, [w, h]);
+    const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "PNG", exact: true }).click()]);
+    const png = readFileSync(await download.path());
+    assert.equal(png.toString("latin1", 1, 4), "PNG");
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [w, h], `${format} export size`);
+  }
+  await page.fill("#studio-headline", "E2E kampanya");
+  await page.fill("#studio-name", "E2E tasarım");
+  await page.getByRole("button", { name: /^(Kaydet|Save|حفظ)$/ }).click();
+  await page.locator("#studio-open option", { hasText: "E2E tasarım" }).waitFor({ state: "attached" });
+  await page.reload();
+  await canvasReady();
+  await page.selectOption("#studio-open", { label: "E2E tasarım" });
+  assert.equal(await page.inputValue("#studio-headline"), "E2E kampanya");
+  await page.getByRole("button", { name: /^(Sil|Delete|حذف)$/ }).click();
+  if (await page.locator("dialog[open]").count()) await page.locator("dialog[open]").getByRole("button", { name: /^(Sil|Delete|حذف)$/ }).click();
+  await page.waitForFunction(() => ![...document.querySelectorAll("#studio-open option")].some((o) => o.textContent.includes("E2E tasarım")));
+  log("Marketing Studio exports every format at its exact size; a design is saved, reopened and deleted");
+
+  // --------------------------------------------------------- contact form
+  await page.goto(`${BASE}/en/contact`);
+  const submit = page.locator("form:has(#cf-message) button[type=submit]");
+  await submit.click();
+  await page.locator("#cf-message-error").waitFor();
+  await page.evaluate(() => { window.open = (u) => { window.__opened = String(u); return null; }; });
+  await page.fill("#cf-name", "E2E Visitor");
+  await page.selectOption("#cf-vehicle", { label: "E2E Testcar" });
+  await page.fill("#cf-message", "Is it free?");
+  await submit.click();
+  const opened = decodeURIComponent(await page.evaluate(() => window.__opened ?? ""));
+  assert.ok(opened.startsWith("https://wa.me/905616119228?text="), opened);
+  assert.ok(["E2E Visitor", "E2E Testcar", "Is it free?"].every((x) => opened.includes(x)), opened);
+  log("Contact form validates and opens WhatsApp with the visitor's message");
 
   // --------------------------------------------------------- hide / show
   await page.goto(`${BASE}/admin/vehicles?q=e2e`);
@@ -195,6 +265,12 @@ try {
   r = await publicHtml(`/tr/vehicles/${SLUG}`);
   assert.equal(r.status, 404);
   log(`Vehicle ${vehicleId} deleted (with confirmation) and gone from the public site`);
+
+  await page.goto(`${BASE}/admin/categories`);
+  await category.getByRole("button", { name: /^(Sil|Delete|حذف):/ }).click();
+  await page.locator("dialog[open]").getByRole("button", { name: /^(Sil|Delete|حذف)$/ }).click();
+  await category.waitFor({ state: "detached" });
+  log("Unused category deleted");
 
   // --------------------------------------------------------- logout
   await page.goto(`${BASE}/admin`);

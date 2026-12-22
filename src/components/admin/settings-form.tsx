@@ -43,7 +43,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
   };
 
   const saveBar = (k: SettingKey) => (
-    <div className="mt-6 flex justify-end border-t border-ink/8 pt-5">
+    <div className="mt-6 flex justify-end border-t border-ivory/8 pt-5">
       <Button type="button" variant="dark" onClick={() => save(k)} disabled={saving !== null}>
         {saving === k ? t.common.saving : t.common.save}
       </Button>
@@ -124,7 +124,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
             <Input id="siteUrl" type="url" dir="ltr" placeholder="https://" value={s.seo.siteUrl} onChange={(e) => patch("seo", { siteUrl: e.target.value })} />
           </Field>
           {locales.map((l) => (
-            <div key={l} className="space-y-3 rounded-xs border border-ink/10 p-4" dir={l === "ar" ? "rtl" : "ltr"}>
+            <div key={l} className="space-y-3 rounded-xs border border-ivory/10 p-4" dir={l === "ar" ? "rtl" : "ltr"}>
               <p className="text-xs font-semibold text-steel">{t.locales[l]}</p>
               <Field label={`${t.settings.seoTitle} (${s.seo.title[l].length}/70)`} htmlFor={`seo-title-${l}`}>
                 <Input id={`seo-title-${l}`} maxLength={70} value={s.seo.title[l]} onChange={(e) => patch("seo", { title: { ...s.seo.title, [l]: e.target.value } })} />
@@ -183,14 +183,14 @@ function AssetField({ label, hint, path, prefix, maxSize, contain, onChange }: {
     }
   };
 
-  let preview: ReactNode = <ImagePlus className="size-6 stroke-[1.4] text-white/40" />;
+  let preview: ReactNode = <ImagePlus className="size-6 stroke-[1.4] text-ivory/40" />;
   if (url) preview = <Image src={url} alt="" fill sizes="200px" className={contain ? "object-contain p-3" : "object-cover"} />;
 
   return (
     <Field label={label} hint={hint}>
       <div className="flex items-center gap-4">
-        <div className="relative flex h-20 w-32 shrink-0 items-center justify-center overflow-hidden rounded-xs bg-charcoal">
-          {busy ? <LoaderCircle className="size-5 animate-spin text-white/60" /> : preview}
+        <div className="relative flex h-20 w-32 shrink-0 items-center justify-center overflow-hidden rounded-xs bg-graphite">
+          {busy ? <LoaderCircle className="size-5 animate-spin text-ivory/60" /> : preview}
         </div>
         <div className="flex flex-wrap gap-2">
           <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => input.current?.click()}>

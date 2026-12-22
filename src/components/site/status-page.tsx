@@ -23,11 +23,11 @@ export function StatusPage({ kind, onRetry }: { kind: "nf" | "err"; onRetry?: ()
   const locale: Locale = isLocale(seg) ? seg : "tr";
   const [title, description, action] = text[locale][kind];
   return (
-    <section className="flex min-h-[80vh] items-center bg-ink pt-24 text-white">
+    <section className="flex min-h-[80vh] items-center bg-ink pt-24 text-ivory">
       <div className="container-x py-24">
         <p className="eyebrow eyebrow-light" dir="ltr">{kind === "nf" ? "404" : "Error"}</p>
-        <h1 className="font-display mt-6 text-[length:var(--text-headline)] font-semibold tracking-[-0.03em]">{title}</h1>
-        <p className="mt-4 max-w-lg text-white/65">{description}</p>
+        <h1 className="font-display mt-6 text-[length:var(--text-headline)] font-semibold">{title}</h1>
+        <p className="mt-4 max-w-lg text-ivory/65">{description}</p>
         {kind === "err" && onRetry ? (
           <button type="button" onClick={onRetry} className="mt-10 inline-flex h-12 items-center rounded-xs bg-gold px-7 text-sm font-semibold text-ink">
             {action}

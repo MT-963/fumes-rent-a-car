@@ -1,29 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { IBM_Plex_Sans_Arabic, Manrope } from "next/font/google";
+import { fontVariables } from "@/lib/fonts";
 import "../globals.css";
 import { isLocale, locales, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n";
-import { getPageContent, getSiteSettings, assetUrl } from "@/lib/data/public";
+import { getPageContent, getSiteSettings, getVehicles, assetUrl } from "@/lib/data/public";
 import { buildMetadata, getSiteUrl, jsonLd } from "@/lib/seo";
-import { buildWhatsAppUrl, generalWhatsAppMessage } from "@/lib/whatsapp";
+import { ORIGINAL_LOGO } from "@/components/site/logo";
+import { PageWhatsAppProvider } from "@/components/site/page-whatsapp";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
 import { MotionProvider } from "@/components/site/motion-provider";
-
-const manrope = Manrope({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-plex-arabic",
-  display: "swap",
-});
 
 // Static HTML, refreshed hourly and immediately after any admin change.
 export const dynamic = "force-static";
@@ -34,7 +22,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0d0e11",
+  themeColor: "#0b0b0d",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -51,12 +39,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!isLocale(locale)) notFound();
 
   const dict = getDictionary(locale);
-  const [settings, footer, siteUrl] = await Promise.all([
+  const [settings, footer, siteUrl, vehicles] = await Promise.all([
     getSiteSettings(),
     getPageContent("footer", locale),
     getSiteUrl(),
+    getVehicles(locale),
   ]);
-  const whatsappUrl = buildWhatsAppUrl(settings.contact.whatsappNumber, generalWhatsAppMessage(dict));
   const logoUrl = assetUrl(settings.general.logoPath);
   const { social, contact, general } = settings;
 
@@ -65,7 +53,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     "@type": "AutoRental",
     name: general.companyName,
     url: `${siteUrl}/${locale}`,
-    ...(logoUrl ? { logo: logoUrl, image: logoUrl } : {}),
+    logo: logoUrl ?? `${siteUrl}${ORIGINAL_LOGO}`,
+    image: logoUrl ?? `${siteUrl}${ORIGINAL_LOGO}`,
     telephone: `+${contact.whatsappNumber}`,
     ...(contact.email ? { email: contact.email } : {}),
     ...(contact.address ? { address: contact.address } : {}),
@@ -82,7 +71,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html
       lang={localeMeta[locale].htmlLang}
       dir={localeMeta[locale].dir}
-      className={`${manrope.variable} ${plexArabic.variable}`}
+      className={fontVariables}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
@@ -94,10 +83,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {dict.nav.skipToContent}
         </a>
         <MotionProvider>
+          <PageWhatsAppProvider number={contact.whatsappNumber} messages={dict.whatsapp} vehicles={Object.fromEntries(vehicles.map((v) => [v.slug, v.name]))}>
           <Header
             locale={locale}
             labels={dict.nav}
-            whatsappUrl={whatsappUrl}
             logoUrl={logoUrl}
             companyName={general.companyName}
           />
@@ -109,10 +98,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             dict={dict}
             settings={settings}
             content={footer}
-            whatsappUrl={whatsappUrl}
             logoUrl={logoUrl}
           />
-          <FloatingWhatsApp href={whatsappUrl} label={dict.whatsapp.floating} />
+          <FloatingWhatsApp label={dict.whatsapp.floating} />
+          </PageWhatsAppProvider>
         </MotionProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(organization)} />
       </body>

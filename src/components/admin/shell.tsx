@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { Car, ExternalLink, FileText, LayoutDashboard, LogOut, Menu, Settings, X } from "lucide-react";
+import { Car, ExternalLink, FileText, LayoutDashboard, LogOut, Megaphone, Menu, Settings, Tags, X } from "lucide-react";
 import { logout } from "@/app/admin/_actions/auth";
 import { Logo } from "@/components/site/logo";
 import { cn } from "@/lib/utils";
@@ -22,20 +22,22 @@ export function AdminShell({ email, children }: { email: string; children: React
   const items = [
     { href: "/admin", label: t.nav.dashboard, Icon: LayoutDashboard, exact: true },
     { href: "/admin/vehicles", label: t.nav.vehicles, Icon: Car },
+    { href: "/admin/categories", label: t.nav.categories, Icon: Tags },
+    { href: "/admin/marketing", label: t.nav.marketing, Icon: Megaphone },
     { href: "/admin/content", label: t.nav.content, Icon: FileText },
     { href: "/admin/settings", label: t.nav.settings, Icon: Settings },
   ];
   const active = (href: string, exact?: boolean) => (exact ? pathname === href : pathname.startsWith(href));
 
   const sidebar = (
-    <div className="flex h-full flex-col bg-ink text-white">
-      <div className="flex h-16 items-center justify-between px-6">
-        <Link href="/admin"><Logo companyName="FUMES RENT A CAR" className="scale-90 origin-left rtl:origin-right" /></Link>
+    <div className="flex h-full flex-col border-e border-ivory/10 bg-ink text-ivory">
+      <div className="flex items-start justify-between px-6 pt-6 pb-2">
+        <Link href="/admin"><Logo companyName="FUMES RENT A CAR" /></Link>
         <button type="button" className="flex size-10 items-center justify-center lg:hidden" onClick={() => setOpen(false)} aria-label={t.common.close}>
           <X className="size-5" />
         </button>
       </div>
-      <p className="px-6 pt-4 pb-3 text-[0.68rem] font-semibold tracking-[0.2em] text-white/35 uppercase">{t.brand}</p>
+      <p className="px-6 pt-4 pb-3 text-[0.68rem] font-semibold text-ivory/35">{t.brand}</p>
       <nav className="flex-1 px-3">
         <ul className="space-y-1">
           {items.map(({ href, label, Icon, exact }) => (
@@ -45,7 +47,7 @@ export function AdminShell({ email, children }: { email: string; children: React
                 aria-current={active(href, exact) ? "page" : undefined}
                 className={cn(
                   "flex h-11 items-center gap-3 rounded-xs px-3 text-sm font-medium transition-colors",
-                  active(href, exact) ? "bg-white/10 text-white" : "text-white/60 hover:bg-white/5 hover:text-white",
+                  active(href, exact) ? "bg-ivory/10 text-ivory" : "text-ivory/60 hover:bg-ivory/5 hover:text-ivory",
                 )}
               >
                 <Icon className={cn("size-[18px]", active(href, exact) && "text-gold")} />
@@ -55,17 +57,17 @@ export function AdminShell({ email, children }: { email: string; children: React
           ))}
         </ul>
       </nav>
-      <div className="space-y-3 border-t border-white/10 p-4">
+      <div className="space-y-3 border-t border-ivory/10 p-4">
         <AdminLocaleSwitcher tone="light" />
-        <a href="/" target="_blank" rel="noopener" className="flex h-10 items-center gap-3 rounded-xs px-3 text-sm text-white/60 hover:bg-white/5 hover:text-white">
+        <a href="/" target="_blank" rel="noopener" className="flex h-10 items-center gap-3 rounded-xs px-3 text-sm text-ivory/60 hover:bg-ivory/5 hover:text-ivory">
           <ExternalLink className="size-4" /> {t.nav.viewSite}
         </a>
         <form action={logout}>
-          <button type="submit" className="flex h-10 w-full items-center gap-3 rounded-xs px-3 text-sm text-white/60 hover:bg-white/5 hover:text-white">
+          <button type="submit" className="flex h-10 w-full items-center gap-3 rounded-xs px-3 text-sm text-ivory/60 hover:bg-ivory/5 hover:text-ivory">
             <LogOut className="flip-rtl size-4" /> {t.nav.logout}
           </button>
         </form>
-        <p className="truncate px-3 text-xs text-white/35" dir="ltr" title={email}>{email}</p>
+        <p className="truncate px-3 text-xs text-ivory/35" dir="ltr" title={email}>{email}</p>
       </div>
     </div>
   );
@@ -79,7 +81,7 @@ export function AdminShell({ email, children }: { email: string; children: React
           <aside className="absolute inset-y-0 start-0 w-72 max-w-[85vw]">{sidebar}</aside>
         </div>
       )}
-      <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-ink/10 bg-white/90 px-4 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-ivory/10 bg-graphite/90 px-4 backdrop-blur lg:hidden">
         <button type="button" onClick={() => setOpen(true)} aria-label={t.nav.menu} className="flex size-10 items-center justify-center">
           <Menu className="size-5" />
         </button>

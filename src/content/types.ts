@@ -30,7 +30,19 @@ export const homeContentSchema = z.object({
     title: text(140),
     steps: z.array(z.object({ title: text(100), description: text(300) })).length(3),
   }),
+  services: z.object({
+    eyebrow: text(80),
+    title: text(140),
+    description: text(400),
+    items: z.array(z.object({ title: text(80), description: text(300) })).length(3),
+  }),
   about: z.object({ eyebrow: text(80), title: text(140), body: longText(2000) }),
+  trust: z.object({
+    eyebrow: text(80),
+    title: text(140),
+    items: z.array(z.object({ title: text(80), description: text(300) })).length(3),
+  }),
+  contact: z.object({ eyebrow: text(80), title: text(140), description: text(400) }),
   cta: z.object({ title: text(140), description: text(400), button: text(60) }),
 });
 

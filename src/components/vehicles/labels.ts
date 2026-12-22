@@ -1,9 +1,10 @@
 import type { Dictionary } from "@/lib/i18n/dictionaries/tr";
 
 /** The subset of translations vehicle UI needs (safe to pass to client components). */
-export function vehicleLabels(dict: Dictionary) {
+export function vehicleLabels(dict: Dictionary, categories: Record<string, string>) {
   return {
-    categories: dict.categories,
+    categories,
+    availability: dict.availability,
     transmissions: dict.transmissions,
     fuels: dict.fuels,
     vehicle: dict.vehicle,

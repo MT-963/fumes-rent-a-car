@@ -66,6 +66,7 @@ const ar: Dictionary = {
     convertible: "مكشوفة",
     pickup: "بيك أب",
   },
+  availability: { label: "الحالة", available: "متاحة", rented: "مؤجرة", unavailable: "غير متاحة حالياً" },
   transmissions: { manual: "يدوي", automatic: "أوتوماتيك", semi_automatic: "نصف أوتوماتيك" },
   fuels: {
     petrol: "بنزين",
@@ -122,14 +123,31 @@ const ar: Dictionary = {
     hours: "ساعات العمل",
     openMap: "فتح في الخريطة",
   },
+  contactForm: {
+    title: "جهّز رسالتك",
+    text: "املأ النموذج وستُفتح رسالتك جاهزة في واتساب. لا يتم حفظ بياناتك في هذا الموقع.",
+    name: "اسمك",
+    vehicle: "السيارة التي تهمك",
+    vehicleAny: "لم أقرر بعد",
+    message: "رسالتك",
+    placeholder: "مثال: أبحث عن سيارة لعطلة نهاية الأسبوع.",
+    submit: "افتح في واتساب",
+    nameError: "يرجى كتابة اسمك.",
+    messageError: "يرجى كتابة رسالتك.",
+    intro: "مرحباً، أنا {name}.",
+    vehicleLine: "السيارة التي تهمني: {vehicle}",
+  },
   legal: {
     draftNotice: "هذا النص مسودة ويجب التحقق منه بمعلومات خاصة بالشركة قبل النشر.",
     lastUpdated: "آخر تحديث",
   },
   whatsapp: {
     general: "مرحباً، أود الحصول على معلومات حول سيارات FUMES RENT A CAR وشروط الإيجار.",
-    vehicle:
-      "مرحباً، أنا مهتم بسيارة {vehicle} من FUMES RENT A CAR. هل يمكنكم تزويدي بمعلومات عن السيارة وشروط الإيجار؟",
+    home: "مرحباً، أريد الاستفسار عن خدمة تأجير السيارات لدى FUMES RENT A CAR.",
+    fleet: "مرحباً، أريد الاستفسار عن السيارات المتوفرة في أسطولكم.",
+    about: "مرحباً، أريد معرفة المزيد عن FUMES RENT A CAR.",
+    contact: "مرحباً، أريد التواصل معكم بخصوص استئجار سيارة.",
+    vehicle: "مرحباً، أريد الاستفسار عن سيارة {vehicle}.",
     floating: "راسلنا عبر واتساب",
   },
   notFound: {

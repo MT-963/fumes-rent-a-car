@@ -38,12 +38,12 @@ export default async function DashboardPage() {
       <ul className="grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
         {stats.map(({ label, value, Icon, href }) => (
           <li key={label}>
-            <Link href={href} className="block rounded-sm border border-ink/10 bg-white p-5 transition-colors hover:border-ink/30">
+            <Link href={href} className="block rounded-sm border border-ivory/10 bg-graphite p-5 transition-colors hover:border-ivory/30">
               <div className="flex items-center justify-between text-steel">
                 <span className="text-xs font-medium md:text-sm">{label}</span>
                 <Icon className="size-4" />
               </div>
-              <p className="mt-3 text-3xl font-semibold tracking-tight" dir="ltr">{value}</p>
+              <p className="mt-3 text-3xl font-semibold" dir="ltr">{value}</p>
             </Link>
           </li>
         ))}
@@ -52,11 +52,11 @@ export default async function DashboardPage() {
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <Card title={t.dashboard.recent} className="lg:col-span-2">
           {d.recent.length ? (
-            <ul className="-my-2 divide-y divide-ink/8">
+            <ul className="-my-2 divide-y divide-ivory/8">
               {d.recent.map((v) => (
                 <li key={v.id}>
                   <Link href={`/admin/vehicles/${v.id}`} className="flex items-center gap-4 py-3 hover:opacity-80">
-                    <span className="relative flex h-12 w-18 shrink-0 items-center justify-center overflow-hidden rounded-xs bg-charcoal text-white/30">
+                    <span className="relative flex h-12 w-18 shrink-0 items-center justify-center overflow-hidden rounded-xs bg-graphite text-ivory/30">
                       {v.thumb ? <Image src={v.thumb} alt="" fill sizes="72px" className="object-cover" /> : <CarFront className="size-5" />}
                     </span>
                     <span className="min-w-0 flex-1">
@@ -81,7 +81,7 @@ export default async function DashboardPage() {
               {checks.map((c) => (
                 <li key={c.text}>
                   <Link href={c.href} className="flex items-start gap-3 text-sm hover:underline">
-                    <TriangleAlert className="mt-0.5 size-4 shrink-0 text-gold-deep" />
+                    <TriangleAlert className="mt-0.5 size-4 shrink-0 text-gold" />
                     <span>{c.text}{c.n != null && <strong className="ms-1" dir="ltr">({c.n})</strong>}</span>
                   </Link>
                 </li>

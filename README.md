@@ -8,7 +8,11 @@ calendar or payment.
   vehicle details with gallery, about, contact, privacy, terms.
 - **Admin panel:** `/admin`. Vehicles (create, edit, hide, feature, order,
   photos), page content in 3 languages, and site settings (company name,
-  WhatsApp number, contact details, social links, logo, hero image, SEO).
+  WhatsApp number, contact details, social links, logo, hero image, SEO),
+  vehicle categories and availability.
+- **Marketing Studio:** `/admin/marketing`. Exports Instagram, Story and
+  WhatsApp Status images from the real vehicle records. See
+  [`docs/MARKETING-STUDIO.md`](docs/MARKETING-STUDIO.md).
 - **Data:** everything comes from Supabase (Postgres, Auth, Storage, RLS).
   Admin changes appear on the public site straight away.
 
@@ -68,6 +72,14 @@ Both create:
 | `20261221000300_storage.sql` | Public-read buckets `vehicle-images` and `site-assets` (JPEG/PNG/WebP/AVIF, max 5 MB). Only admins can upload, replace or delete |
 | `20261221000400_seed.sql` | The 4 initial vehicles (Renault Duster, Dacia Sandero, Hyundai Bayon, Citroën C5 Aircross) with names only, default page texts in 3 languages and default settings. Years, specs, prices and photos are left empty to be filled in from `/admin` |
 | `20261221000500_grants.sql` | Explicit table privileges for the API roles (newer Supabase projects don't grant them by default). RLS still decides which rows each role can read or change |
+| `20261222000600_categories_availability_campaigns.sql` | `vehicle_categories` (names in 3 languages; public read, admin write), `vehicles.availability`, and `marketing_campaigns` (admins only) |
+| `20261222000700_sandero_stepway_name.sql` | Names the Dacia "Sandero Stepway" in 3 languages |
+
+**Updating a database set up before 22 December 2026:** do not run `setup.sql`
+again. Run [`supabase/update-2026-12-22.sql`](supabase/update-2026-12-22.sql) in
+the SQL Editor. It holds the last two migrations, keeps all existing data and is
+safe to run twice. Until then the site works as before, but categories,
+availability and saved designs are not available in the admin.
 
 ## 4. Secure authentication and create the first admin
 
@@ -141,7 +153,10 @@ Any Node.js host that runs `next build && next start` works the same way.
 - **WhatsApp.** Every button builds
   `https://wa.me/<number>?text=<message>` with a message in the visitor's
   language. Vehicle buttons include the vehicle name. The number comes from
-  admin → Settings → Contact.
+  admin → Settings → Contact. General buttons change their message with the page.
+- **Contact form.** Checks the fields and opens WhatsApp with the message ready
+  to send. Nothing is stored and no email service is used.
+- **Availability.** Optional per vehicle and shown only when set.
 - **Freshness.** Public pages are served from Next.js' cache. Every admin save
   calls `revalidatePath`, so changes are live on the next request.
 - **Photos.** In the admin they are checked for type and size, resized to at
@@ -158,7 +173,8 @@ Any Node.js host that runs `next build && next start` works the same way.
 `tests/e2e.mjs` drives a real Chrome through the whole loop: login (wrong
 password, non-admin refused), creating a vehicle with photos, checking it on the
 public site in all 3 languages with the right WhatsApp links, editing, changing
-and deleting photos, hiding and republishing, editing page content and the
+and deleting photos, categories and availability, Marketing Studio exports and
+saved designs, the contact form, hiding and republishing, editing page content and the
 WhatsApp number, deleting the vehicle, and logging out. It restores everything
 it changes. Run it against a local or staging database, not production.
 
@@ -176,7 +192,8 @@ npm run test:e2e
 - [ ] Admin user created and added to `admin_users`
 - [ ] Vehicle years, specs, prices (optional) and photos filled in
 - [ ] Contact details: email, address, working hours, map link (admin → Settings)
-- [ ] Social media links, logo, hero image, Open Graph image
+- [ ] Social media links, hero image
+- [ ] Dacia Sandero Stepway interior photo replaced (the current one shows a manual gear lever; the car is automatic)
 - [ ] **Privacy policy and terms reviewed by a lawyer.** The texts provided are
       drafts and are marked as needing review
 - [ ] About page text checked (no company history was invented; add yours)

@@ -53,6 +53,48 @@ export const defaultPages: Record<Locale, PageContentMap> = {
         body:
           "FUMES RENT A CAR, konforlu ve güvenilir araç kiralama hizmeti sunmayı amaçlar. Size en uygun aracı bulmanız için kişisel ve hızlı iletişimi ön planda tutuyoruz.",
       },
+      services: {
+        eyebrow: "Hizmetimiz",
+        title: "Her yolculuğa uygun bir araç",
+        description: "Nereye gideceğinizi ve kaç kişi olduğunuzu yazın, size uygun aracı birlikte seçelim.",
+        items: [
+          {
+            title: "Şehir içi",
+            description: "Günlük kullanıma ve şehir trafiğine uygun araçlar."
+          },
+          {
+            title: "Uzun yol",
+            description: "Şehirler arası yolculuklarda konforu ön planda tutan seçenekler."
+          },
+          {
+            title: "Aile ve bagaj",
+            description: "Daha geniş iç mekâna ihtiyaç duyanlar için SUV modeller."
+          }
+        ]
+      },
+      trust: {
+        eyebrow: "Müşteri Deneyimi",
+        title: "Sürpriz yok, açık iletişim var",
+        items: [
+          {
+            title: "Koşullar baştan konuşulur",
+            description: "Araç, tarih ve kiralama koşulları, siz karar vermeden önce netleşir."
+          },
+          {
+            title: "Online ödeme istenmez",
+            description: "Bu web sitesi sizden kart bilgisi veya ödeme almaz."
+          },
+          {
+            title: "Yazışmanız sizde kalır",
+            description: "Konuştuğunuz her detaya WhatsApp sohbetinizden yeniden ulaşabilirsiniz."
+          }
+        ]
+      },
+      contact: {
+        eyebrow: "İletişim",
+        title: "Bize ulaşın",
+        description: "Sorularınız ve kiralama talepleriniz için WhatsApp üzerinden yazabilirsiniz."
+      },
       cta: {
         title: "Yolculuğunuz FUMES ile Başlıyor.",
         description: "Araçlarımız ve kiralama koşulları hakkında bilgi almak için bize hemen yazın.",
@@ -133,6 +175,48 @@ export const defaultPages: Record<Locale, PageContentMap> = {
         body:
           "تهدف FUMES RENT A CAR إلى تقديم خدمة تأجير سيارات مريحة وموثوقة. نحرص على التواصل الشخصي والسريع لمساعدتك في العثور على السيارة الأنسب لك.",
       },
+      services: {
+        eyebrow: "خدمتنا",
+        title: "سيارة تناسب كل رحلة",
+        description: "أخبرنا بوجهتك وعدد الركاب، ولنختر معًا السيارة المناسبة لك.",
+        items: [
+          {
+            title: "داخل المدينة",
+            description: "سيارات مناسبة للاستخدام اليومي وحركة المدينة."
+          },
+          {
+            title: "الطرق الطويلة",
+            description: "خيارات تضع الراحة أولًا في الرحلات بين المدن."
+          },
+          {
+            title: "العائلة والأمتعة",
+            description: "سيارات SUV لمن يحتاج إلى مساحة داخلية أكبر."
+          }
+        ]
+      },
+      trust: {
+        eyebrow: "تجربة العملاء",
+        title: "تواصل واضح دون مفاجآت",
+        items: [
+          {
+            title: "الشروط تُناقش أولًا",
+            description: "تتضح السيارة والتاريخ وشروط الإيجار قبل أن تتخذ قرارك."
+          },
+          {
+            title: "لا دفع عبر الإنترنت",
+            description: "لا يطلب هذا الموقع بيانات بطاقتك ولا أي دفعة."
+          },
+          {
+            title: "محادثتك تبقى معك",
+            description: "يمكنك الرجوع إلى كل التفاصيل في محادثة واتساب في أي وقت."
+          }
+        ]
+      },
+      contact: {
+        eyebrow: "اتصل بنا",
+        title: "تواصل معنا",
+        description: "راسلنا عبر واتساب لأي سؤال أو طلب استئجار."
+      },
       cta: {
         title: "رحلتك تبدأ مع FUMES.",
         description: "راسلنا الآن للحصول على معلومات حول سياراتنا وشروط الإيجار.",
@@ -212,6 +296,48 @@ export const defaultPages: Record<Locale, PageContentMap> = {
         body:
           "FUMES RENT A CAR aims to provide a comfortable and reliable car rental service. We put personal, fast communication first to help you find the right vehicle.",
       },
+      services: {
+        eyebrow: "Our Service",
+        title: "A car for every kind of trip",
+        description: "Tell us where you are going and how many of you there are, and we will choose the right car together.",
+        items: [
+          {
+            title: "In the city",
+            description: "Cars suited to daily use and city traffic."
+          },
+          {
+            title: "Long distance",
+            description: "Options that put comfort first on journeys between cities."
+          },
+          {
+            title: "Family and luggage",
+            description: "SUV models for those who need more room inside."
+          }
+        ]
+      },
+      trust: {
+        eyebrow: "Customer Experience",
+        title: "Clear communication, no surprises",
+        items: [
+          {
+            title: "Conditions come first",
+            description: "The car, dates and rental conditions are agreed before you decide."
+          },
+          {
+            title: "No online payment",
+            description: "This website never asks for card details or payment."
+          },
+          {
+            title: "You keep the conversation",
+            description: "Every detail you discussed stays in your WhatsApp chat."
+          }
+        ]
+      },
+      contact: {
+        eyebrow: "Contact",
+        title: "Get in touch",
+        description: "Message us on WhatsApp with your questions and rental requests."
+      },
       cta: {
         title: "Your Journey Starts With FUMES.",
         description: "Message us now for information about our vehicles and rental conditions.",
@@ -286,7 +412,20 @@ export const defaultSettings: SiteSettings = {
 /** The four initial vehicles. Only identity fields — no invented specs. */
 export const initialVehicles = [
   { brand: "Renault", model: "Duster", slug: "renault-duster", order: 1 },
-  { brand: "Dacia", model: "Sandero", slug: "dacia-sandero", order: 2 },
+  { brand: "Dacia", model: "Sandero Stepway", slug: "dacia-sandero", order: 2 },
   { brand: "Hyundai", model: "Bayon", slug: "hyundai-bayon", order: 3 },
   { brand: "Citroën", model: "C5 Aircross", slug: "citroen-c5-aircross", order: 4 },
 ] as const;
+
+/**
+ * Fills fields that a stored page does not have yet (for example a section
+ * added in a later release) from the defaults, keeping everything stored.
+ */
+export function withDefaults<T>(defaults: T, stored: unknown): T {
+  if (stored === undefined || stored === null) return defaults;
+  if (typeof defaults !== "object" || defaults === null || Array.isArray(defaults)) return stored as T;
+  if (typeof stored !== "object" || Array.isArray(stored)) return defaults;
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(defaults)) out[key] = withDefaults(value, (stored as Record<string, unknown>)[key]);
+  return out as T;
+}

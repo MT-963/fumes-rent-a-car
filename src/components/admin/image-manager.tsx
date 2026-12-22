@@ -40,14 +40,14 @@ export function DropZone({ onFiles, busy, label }: { onFiles: (files: File[]) =>
       onDrop={onDrop}
       className={cn(
         "flex flex-col items-center justify-center rounded-sm border-2 border-dashed px-6 py-8 text-center transition-colors",
-        over ? "border-gold bg-gold/5" : "border-ink/15",
+        over ? "border-gold bg-gold/5" : "border-ivory/15",
       )}
     >
       {busy ? <LoaderCircle className="size-7 animate-spin text-steel" /> : <ImagePlus className="size-7 stroke-[1.4] text-steel" />}
       <p className="mt-3 text-sm font-medium">{label ?? t.images.dropHint}</p>
       <p className="mt-1 text-xs text-steel">{t.images.formats}</p>
       <button type="button" disabled={busy} onClick={() => input.current?.click()}
-        className="mt-4 inline-flex h-10 items-center rounded-xs bg-ink px-4 text-sm font-semibold text-white disabled:opacity-50">
+        className="mt-4 inline-flex h-10 items-center rounded-xs bg-ivory px-4 text-sm font-semibold text-ink disabled:opacity-50">
         {t.images.upload}
       </button>
       <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden
@@ -110,7 +110,7 @@ export function ImageManager({ vehicleId, images }: { vehicleId: string; images:
       {images.length > 0 ? (
         <ul className={cn("grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4", pending && "opacity-60")}>
           {images.map((img, i) => (
-            <li key={img.id} className={cn("group relative overflow-hidden rounded-xs border bg-charcoal", img.isPrimary ? "border-gold ring-2 ring-gold/40" : "border-ink/10")}>
+            <li key={img.id} className={cn("group relative overflow-hidden rounded-xs border bg-graphite", img.isPrimary ? "border-gold ring-2 ring-gold/40" : "border-ivory/10")}>
               <div className="relative aspect-[4/3]">
                 <Image src={img.url} alt="" fill sizes="240px" className="object-cover" />
               </div>
@@ -119,17 +119,17 @@ export function ImageManager({ vehicleId, images }: { vehicleId: string; images:
                   <Star className="size-3 fill-ink" /> {t.images.primary}
                 </span>
               )}
-              <div className="flex items-center justify-between gap-1 bg-white p-1.5">
+              <div className="flex items-center justify-between gap-1 bg-graphite p-1.5">
                 <div className="flex">
                   <button type="button" disabled={i === 0} onClick={() => move(i, -1)} aria-label={t.images.moveBack} title={t.images.moveBack}
-                    className="flex size-8 items-center justify-center rounded-xs hover:bg-ink/5 disabled:opacity-30"><ChevronLeft className="flip-rtl size-4" /></button>
+                    className="flex size-8 items-center justify-center rounded-xs hover:bg-ivory/5 disabled:opacity-30"><ChevronLeft className="flip-rtl size-4" /></button>
                   <button type="button" disabled={i === images.length - 1} onClick={() => move(i, 1)} aria-label={t.images.moveForward} title={t.images.moveForward}
-                    className="flex size-8 items-center justify-center rounded-xs hover:bg-ink/5 disabled:opacity-30"><ChevronRight className="flip-rtl size-4" /></button>
+                    className="flex size-8 items-center justify-center rounded-xs hover:bg-ivory/5 disabled:opacity-30"><ChevronRight className="flip-rtl size-4" /></button>
                 </div>
                 <div className="flex">
                   {!img.isPrimary && (
                     <button type="button" onClick={() => run(() => setPrimaryImage(img.id), t.images.primarySet)} aria-label={t.images.makePrimary} title={t.images.makePrimary}
-                      className="flex size-8 items-center justify-center rounded-xs hover:bg-ink/5"><Star className="size-4" /></button>
+                      className="flex size-8 items-center justify-center rounded-xs hover:bg-ivory/5"><Star className="size-4" /></button>
                   )}
                   <button type="button" onClick={() => setToDelete(img.id)} aria-label={t.images.delete} title={t.images.delete}
                     className="flex size-8 items-center justify-center rounded-xs text-danger hover:bg-danger/10"><Trash2 className="size-4" /></button>

@@ -66,6 +66,7 @@ const en: Dictionary = {
     convertible: "Convertible",
     pickup: "Pickup",
   },
+  availability: { label: "Status", available: "Available", rented: "Rented", unavailable: "Not available right now" },
   transmissions: { manual: "Manual", automatic: "Automatic", semi_automatic: "Semi-automatic" },
   fuels: {
     petrol: "Petrol",
@@ -122,14 +123,31 @@ const en: Dictionary = {
     hours: "Working hours",
     openMap: "Open in maps",
   },
+  contactForm: {
+    title: "Prepare your message",
+    text: "Fill in the form and your message opens ready to send in WhatsApp. Nothing you type is stored on this website.",
+    name: "Your name",
+    vehicle: "Vehicle of interest",
+    vehicleAny: "Not decided yet",
+    message: "Your message",
+    placeholder: "For example: I am looking for a car for the weekend.",
+    submit: "Open in WhatsApp",
+    nameError: "Please enter your name.",
+    messageError: "Please write your message.",
+    intro: "Hello, this is {name}.",
+    vehicleLine: "Vehicle of interest: {vehicle}",
+  },
   legal: {
     draftNotice: "This text is a draft and must be verified with company-specific details before publication.",
     lastUpdated: "Last updated",
   },
   whatsapp: {
     general: "Hello, I would like information about FUMES RENT A CAR vehicles and rental conditions.",
-    vehicle:
-      "Hello, I am interested in renting the {vehicle} from FUMES RENT A CAR. Could you please provide more information about the vehicle and rental conditions?",
+    home: "Hello, I would like information about renting a car from FUMES RENT A CAR.",
+    fleet: "Hello, I would like information about the vehicles in your fleet.",
+    about: "Hello, I would like to know more about FUMES RENT A CAR.",
+    contact: "Hello, I would like to get in touch about renting a car.",
+    vehicle: "Hello, I would like to inquire about the {vehicle}.",
     floating: "Chat on WhatsApp",
   },
   notFound: {

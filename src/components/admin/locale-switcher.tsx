@@ -21,8 +21,8 @@ export function AdminLocaleSwitcher({ tone = "dark" }: { tone?: "dark" | "light"
           className={cn(
             "min-h-9 rounded-xs px-2.5 text-xs font-semibold transition-colors",
             l === locale
-              ? tone === "dark" ? "bg-ink text-white" : "bg-white/15 text-white"
-              : tone === "dark" ? "text-steel hover:text-ink" : "text-white/60 hover:text-white",
+              ? tone === "dark" ? "bg-ink text-ivory" : "bg-ivory/15 text-ivory"
+              : tone === "dark" ? "text-steel hover:text-ivory" : "text-ivory/60 hover:text-ivory",
           )}
         >
           {localeMeta[l].short}

@@ -10,13 +10,13 @@ const base =
 
 const variants: Record<Variant, string> = {
   gold: "bg-gold text-ink hover:bg-gold-soft",
-  dark: "bg-ink text-white hover:bg-graphite",
-  light: "bg-white text-ink hover:bg-gold-soft",
-  outline: "border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-white",
-  "outline-light": "border border-white/30 text-white hover:border-white hover:bg-white hover:text-ink",
-  ghost: "text-ink hover:bg-ink/5",
-  whatsapp: "bg-whatsapp text-white hover:brightness-95",
-  danger: "bg-danger text-white hover:brightness-95",
+  dark: "bg-ivory text-ink hover:bg-gold-soft",
+  light: "bg-graphite text-ivory hover:bg-gold-soft",
+  outline: "border border-ivory/20 text-ivory hover:border-ivory hover:bg-ivory hover:text-ink",
+  "outline-light": "border border-ivory/30 text-ivory hover:border-ivory hover:bg-ivory hover:text-ivory",
+  ghost: "text-ivory hover:bg-ivory/5",
+  whatsapp: "bg-gold text-ink hover:bg-gold-soft",
+  danger: "bg-danger text-ivory hover:brightness-95",
 };
 
 const sizes: Record<Size, string> = {

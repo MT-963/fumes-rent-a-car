@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getAdminDictionary } from "@/lib/i18n/admin";
-import { defaultPages } from "@/content/defaults";
+import { defaultPages, withDefaults } from "@/content/defaults";
 import { PAGE_KEYS, pageSchemas, type PageKey } from "@/content/types";
 import { locales, type Locale } from "@/lib/i18n/config";
 import { PageHeader } from "@/components/admin/ui";
@@ -23,7 +23,7 @@ export default async function ContentPage() {
     defaults[key] = {} as Record<Locale, Json>;
     for (const l of locales) {
       const row = data?.find((r) => r.page_key === key && r.locale === l);
-      const parsed = row ? pageSchemas[key].safeParse(row.content) : null;
+      const parsed = row ? pageSchemas[key].safeParse(withDefaults(defaultPages[l][key], row.content)) : null;
       // Merge over defaults so newly added fields always exist in the editor.
       content[key][l] = (parsed?.success ? parsed.data : defaultPages[l][key]) as unknown as Json;
       defaults[key][l] = defaultPages[l][key] as unknown as Json;

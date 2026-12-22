@@ -2,8 +2,9 @@ import "server-only";
 import { cache } from "react";
 import { createPublicClient } from "@/lib/supabase/public";
 import { STORAGE_BUCKETS, storagePublicUrl } from "@/lib/supabase/env";
+import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
-import { defaultPages, defaultSettings } from "@/content/defaults";
+import { defaultPages, defaultSettings, withDefaults } from "@/content/defaults";
 import {
   pageSchemas,
   settingSchemas,
@@ -11,12 +12,11 @@ import {
   type PageKey,
   type SiteSettings,
 } from "@/content/types";
-import type { VehicleView, VehicleCategory, Transmission, FuelType } from "./types";
+import type { VehicleView, Availability, Transmission, FuelType } from "./types";
 
+// `*` keeps the site working while a newer migration (e.g. availability) is not applied yet.
 const VEHICLE_SELECT = `
-  id, slug, brand, model, model_year, category, transmission, fuel_type,
-  passenger_capacity, doors, luggage_capacity, air_conditioning,
-  daily_price, currency, show_price, is_featured, display_order, created_at,
+  *,
   vehicle_translations ( locale, name, description, features ),
   vehicle_images ( id, storage_path, width, height, is_primary, display_order )
 `;
@@ -28,6 +28,7 @@ type VehicleRow = {
   model: string;
   model_year: number | null;
   category: string | null;
+  availability?: string | null;
   transmission: string | null;
   fuel_type: string | null;
   passenger_capacity: number | null;
@@ -68,7 +69,8 @@ export function toVehicleView(row: VehicleRow, locale: Locale): VehicleView {
     description: t?.description || null,
     features: (t?.features ?? []).filter(Boolean),
     modelYear: row.model_year,
-    category: row.category as VehicleCategory | null,
+    category: row.category,
+    availability: (row.availability ?? null) as Availability | null,
     transmission: row.transmission as Transmission | null,
     fuelType: row.fuel_type as FuelType | null,
     passengerCapacity: row.passenger_capacity,
@@ -122,6 +124,19 @@ export async function getActiveVehicleSlugs(): Promise<{ slug: string; updatedAt
   return (data ?? []).map((r) => ({ slug: r.slug, updatedAt: r.updated_at }));
 }
 
+/* ---------------------------- categories ---------------------------- */
+
+/** Category names for a locale. Built-in names are used until the categories migration is applied. */
+export const getCategoryNames = cache(async (locale: Locale): Promise<Record<string, string>> => {
+  const builtIn: Record<string, string> = getDictionary(locale).categories;
+  const { data, error } = await createPublicClient()
+    .from("vehicle_categories")
+    .select("slug, name_tr, name_ar, name_en")
+    .order("display_order");
+  if (error || !data?.length) return builtIn;
+  return Object.fromEntries(data.map((c) => [c.slug, c[`name_${locale}`]]));
+});
+
 /* ----------------------------- settings ----------------------------- */
 
 export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
@@ -155,7 +170,7 @@ export async function getPageContent<K extends PageKey>(key: K, locale: Locale):
   const rows = await fetchPageRows(locale);
   const row = rows.find((r) => r.page_key === key);
   if (row) {
-    const parsed = pageSchemas[key].safeParse(row.content);
+    const parsed = pageSchemas[key].safeParse(withDefaults(defaultPages[locale][key], row.content));
     if (parsed.success) return parsed.data as PageContentMap[K];
   }
   return defaultPages[locale][key];

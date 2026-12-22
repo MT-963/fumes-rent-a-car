@@ -1,10 +1,10 @@
 export function FleetGridSkeleton({ count = 6 }: { count?: number }) {
   return (
     <div aria-hidden>
-      <div className="mb-10 h-[68px] border-b border-ink/10" />
+      <div className="mb-10 h-[68px] border-b border-ivory/10" />
       <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: count }).map((_, i) => (
-          <li key={i} className="border border-ink/8 bg-white">
+          <li key={i} className="border border-ivory/8 bg-graphite">
             <div className="skeleton aspect-[16/10]" />
             <div className="space-y-3 p-6">
               <div className="skeleton h-3 w-20" />

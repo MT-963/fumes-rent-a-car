@@ -83,7 +83,7 @@ export function VehicleGallery({ images, vehicleName, labels, rtl }: Props) {
           onClick={() => go(-1)}
           aria-label={labels.previous}
           className={cn(
-            "absolute start-3 top-1/2 z-10 flex -translate-y-1/2 items-center justify-center rounded-full bg-ink/55 text-white backdrop-blur transition hover:bg-ink",
+            "absolute start-3 top-1/2 z-10 flex -translate-y-1/2 items-center justify-center rounded-full bg-ink/55 text-ivory backdrop-blur transition hover:bg-ink",
             big ? "size-12 md:start-6" : "size-11",
           )}
         >
@@ -94,7 +94,7 @@ export function VehicleGallery({ images, vehicleName, labels, rtl }: Props) {
           onClick={() => go(1)}
           aria-label={labels.next}
           className={cn(
-            "absolute end-3 top-1/2 z-10 flex -translate-y-1/2 items-center justify-center rounded-full bg-ink/55 text-white backdrop-blur transition hover:bg-ink",
+            "absolute end-3 top-1/2 z-10 flex -translate-y-1/2 items-center justify-center rounded-full bg-ink/55 text-ivory backdrop-blur transition hover:bg-ink",
             big ? "size-12 md:end-6" : "size-11",
           )}
         >
@@ -105,7 +105,7 @@ export function VehicleGallery({ images, vehicleName, labels, rtl }: Props) {
 
   return (
     <div>
-      <div className="group relative aspect-[16/10] overflow-hidden bg-charcoal">
+      <div className="group relative aspect-[16/10] overflow-hidden bg-graphite">
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
             key={current.id}
@@ -138,12 +138,12 @@ export function VehicleGallery({ images, vehicleName, labels, rtl }: Props) {
           type="button"
           onClick={() => setFullscreen(true)}
           aria-label={labels.openFullscreen}
-          className="absolute end-3 bottom-3 z-10 flex size-11 items-center justify-center rounded-full bg-ink/55 text-white backdrop-blur transition hover:bg-ink"
+          className="absolute end-3 bottom-3 z-10 flex size-11 items-center justify-center rounded-full bg-ink/55 text-ivory backdrop-blur transition hover:bg-ink"
         >
           <Expand className="size-4" />
         </button>
         {count > 1 && (
-          <span className="absolute start-3 bottom-3 z-10 rounded-full bg-ink/55 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur" dir="ltr">
+          <span className="absolute start-3 bottom-3 z-10 rounded-full bg-ink/55 px-3 py-1.5 text-xs font-semibold text-ivory backdrop-blur" dir="ltr">
             {fmt(labels.imageCounter, { n: index + 1, total: count })}
           </span>
         )}
@@ -162,8 +162,8 @@ export function VehicleGallery({ images, vehicleName, labels, rtl }: Props) {
                 aria-label={alt(i + 1)}
                 aria-current={i === index ? "true" : undefined}
                 className={cn(
-                  "relative block h-16 w-24 overflow-hidden bg-charcoal transition md:h-20 md:w-32",
-                  i === index ? "ring-2 ring-gold ring-offset-2 ring-offset-paper" : "opacity-60 hover:opacity-100",
+                  "relative block h-16 w-24 overflow-hidden bg-graphite transition md:h-20 md:w-32",
+                  i === index ? "ring-2 ring-gold ring-offset-2 ring-offset-ink" : "opacity-60 hover:opacity-100",
                 )}
               >
                 <Image src={img.url} alt="" fill sizes="128px" quality={70} className="object-cover" />
@@ -184,8 +184,8 @@ export function VehicleGallery({ images, vehicleName, labels, rtl }: Props) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <div className="flex items-center justify-between p-4 text-white md:p-6">
-              <span className="text-sm text-white/70" dir="ltr">
+            <div className="flex items-center justify-between p-4 text-ivory md:p-6">
+              <span className="text-sm text-ivory/70" dir="ltr">
                 {fmt(labels.imageCounter, { n: index + 1, total: count })}
               </span>
               <button
@@ -193,7 +193,7 @@ export function VehicleGallery({ images, vehicleName, labels, rtl }: Props) {
                 onClick={() => setFullscreen(false)}
                 aria-label={labels.closeViewer}
                 autoFocus
-                className="flex size-12 items-center justify-center rounded-full border border-white/20 hover:border-white"
+                className="flex size-12 items-center justify-center rounded-full border border-ivory/20 hover:border-gold"
               >
                 <X className="size-5" />
               </button>

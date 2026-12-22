@@ -37,6 +37,26 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"marketing_campaigns": {
+                  Row: {
+                    "created_at": string,"design": NonNullable<Json>,"id": string,"name": string,"updated_at": string,"vehicle_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"design": NonNullable<Json>,"id"?: string,"name": string,"updated_at"?: string,"vehicle_id"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"design"?: NonNullable<Json>,"id"?: string,"name"?: string,"updated_at"?: string,"vehicle_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "marketing_campaigns_vehicle_id_fkey"
+      columns: ["vehicle_id"]
+isOneToOne: false
+      referencedRelation: "vehicles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"page_translations": {
                   Row: {
                     "content": NonNullable<Json>,"id": string,"locale": string,"page_key": string,"updated_at": string
@@ -61,6 +81,20 @@ export type Database = {
                   }
                   Update: {
                     "id"?: string,"is_public"?: boolean,"setting_key"?: string,"setting_value"?: NonNullable<Json>,"updated_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"vehicle_categories": {
+                  Row: {
+                    "created_at": string,"display_order": number,"name_ar": string,"name_en": string,"name_tr": string,"slug": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"display_order"?: number,"name_ar": string,"name_en": string,"name_tr": string,"slug": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"display_order"?: number,"name_ar"?: string,"name_en"?: string,"name_tr"?: string,"slug"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -107,17 +141,23 @@ isOneToOne: false
                   ]
                 },"vehicles": {
                   Row: {
-                    "air_conditioning": boolean | null,"brand": string,"category": string | null,"created_at": string,"currency": string,"daily_price": number | null,"display_order": number,"doors": number | null,"fuel_type": string | null,"id": string,"is_active": boolean,"is_featured": boolean,"luggage_capacity": number | null,"model": string,"model_year": number | null,"passenger_capacity": number | null,"show_price": boolean,"slug": string,"transmission": string | null,"updated_at": string
+                    "air_conditioning": boolean | null,"availability": string | null,"brand": string,"category": string | null,"created_at": string,"currency": string,"daily_price": number | null,"display_order": number,"doors": number | null,"fuel_type": string | null,"id": string,"is_active": boolean,"is_featured": boolean,"luggage_capacity": number | null,"model": string,"model_year": number | null,"passenger_capacity": number | null,"show_price": boolean,"slug": string,"transmission": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "air_conditioning"?: boolean | null,"brand": string,"category"?: string | null,"created_at"?: string,"currency"?: string,"daily_price"?: number | null,"display_order"?: number,"doors"?: number | null,"fuel_type"?: string | null,"id"?: string,"is_active"?: boolean,"is_featured"?: boolean,"luggage_capacity"?: number | null,"model": string,"model_year"?: number | null,"passenger_capacity"?: number | null,"show_price"?: boolean,"slug": string,"transmission"?: string | null,"updated_at"?: string
+                    "air_conditioning"?: boolean | null,"availability"?: string | null,"brand": string,"category"?: string | null,"created_at"?: string,"currency"?: string,"daily_price"?: number | null,"display_order"?: number,"doors"?: number | null,"fuel_type"?: string | null,"id"?: string,"is_active"?: boolean,"is_featured"?: boolean,"luggage_capacity"?: number | null,"model": string,"model_year"?: number | null,"passenger_capacity"?: number | null,"show_price"?: boolean,"slug": string,"transmission"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "air_conditioning"?: boolean | null,"brand"?: string,"category"?: string | null,"created_at"?: string,"currency"?: string,"daily_price"?: number | null,"display_order"?: number,"doors"?: number | null,"fuel_type"?: string | null,"id"?: string,"is_active"?: boolean,"is_featured"?: boolean,"luggage_capacity"?: number | null,"model"?: string,"model_year"?: number | null,"passenger_capacity"?: number | null,"show_price"?: boolean,"slug"?: string,"transmission"?: string | null,"updated_at"?: string
+                    "air_conditioning"?: boolean | null,"availability"?: string | null,"brand"?: string,"category"?: string | null,"created_at"?: string,"currency"?: string,"daily_price"?: number | null,"display_order"?: number,"doors"?: number | null,"fuel_type"?: string | null,"id"?: string,"is_active"?: boolean,"is_featured"?: boolean,"luggage_capacity"?: number | null,"model"?: string,"model_year"?: number | null,"passenger_capacity"?: number | null,"show_price"?: boolean,"slug"?: string,"transmission"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
-                    
+                    {
+      foreignKeyName: "vehicles_category_fkey"
+      columns: ["category"]
+isOneToOne: false
+      referencedRelation: "vehicle_categories"
+      referencedColumns: ["slug"]
+    }
                   ]
                 }
           }

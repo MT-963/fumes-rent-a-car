@@ -32,7 +32,7 @@ export function ConfirmDialog({ open, title, text, confirmLabel, cancelLabel, bu
         e.preventDefault();
         if (!busy) onCancel();
       }}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-sm bg-white p-0 shadow-2xl backdrop:bg-ink/60 backdrop:backdrop-blur-sm"
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-sm bg-graphite p-0 text-ivory shadow-2xl backdrop:bg-ink/60 backdrop:backdrop-blur-sm"
       aria-labelledby="confirm-title"
     >
       <div className="p-6">

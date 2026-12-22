@@ -26,6 +26,10 @@ export function actionErrorMessage(t: AdminDictionary, code: string) {
       return t.common.validation;
     case "slugTaken":
       return t.form.slugTaken;
+    case "categoryInUse":
+      return t.categories.inUse;
+    case "categoryExists":
+      return t.categories.exists;
     default:
       return t.common.error;
   }

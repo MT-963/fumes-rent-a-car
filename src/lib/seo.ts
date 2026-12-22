@@ -28,7 +28,7 @@ export async function buildMetadata({ locale, path, title, description, image, n
   const siteUrl = await getSiteUrl();
   const siteTitle = settings.seo.title[locale] || settings.general.companyName;
   const desc = description || settings.seo.description[locale] || undefined;
-  const ogImage = image || assetUrl(settings.seo.ogImagePath) || assetUrl(settings.general.heroImagePath);
+  const ogImage = image || assetUrl(settings.seo.ogImagePath) || `${siteUrl}/brand/og-default.png`;
 
   const languages: Record<string, string> = {};
   for (const l of locales) languages[l] = `${siteUrl}/${l}${path}`;
@@ -49,13 +49,13 @@ export async function buildMetadata({ locale, path, title, description, image, n
       url: `${siteUrl}/${locale}${path}`,
       locale: localeMeta[locale].ogLocale,
       alternateLocale: locales.filter((l) => l !== locale).map((l) => localeMeta[l].ogLocale),
-      images: ogImage ? [{ url: ogImage, width: 1200, height: 630, alt: fullTitle }] : undefined,
+      images: [{ url: ogImage, alt: fullTitle }],
     },
     twitter: {
-      card: ogImage ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title: fullTitle,
       description: desc,
-      images: ogImage ? [ogImage] : undefined,
+      images: [ogImage],
     },
     robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };

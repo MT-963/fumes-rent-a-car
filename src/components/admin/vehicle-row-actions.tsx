@@ -11,7 +11,7 @@ import { actionErrorMessage, fmt, useAdmin } from "./admin-context";
 
 type Props = { id: string; name: string; isActive: boolean; isFeatured: boolean; canMoveUp: boolean; canMoveDown: boolean };
 
-const iconBtn = "flex size-9 items-center justify-center rounded-xs text-steel transition-colors hover:bg-ink/5 hover:text-ink disabled:opacity-30";
+const iconBtn = "flex size-9 items-center justify-center rounded-xs text-steel transition-colors hover:bg-ivory/5 hover:text-ivory disabled:opacity-30";
 
 export function VehicleRowActions({ id, name, isActive, isFeatured, canMoveUp, canMoveDown }: Props) {
   const { t } = useAdmin();

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CATEGORY_VALUES, CURRENCY_VALUES, FUEL_VALUES, TRANSMISSION_VALUES } from "./enums";
+import { AVAILABILITY_VALUES, CURRENCY_VALUES, FUEL_VALUES, TRANSMISSION_VALUES } from "./enums";
 
 const optionalInt = (min: number, max: number) =>
   z.union([z.number().int().min(min).max(max), z.null()]);
@@ -21,7 +21,8 @@ export const vehicleInputSchema = z.object({
     .max(120)
     .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "slug"),
   model_year: optionalInt(1980, 2100),
-  category: z.union([z.enum(CATEGORY_VALUES), z.null()]),
+  category: z.union([z.string().regex(/^[a-z0-9]+(_[a-z0-9]+)*$/).max(60), z.null()]),
+  availability: z.union([z.enum(AVAILABILITY_VALUES), z.null()]),
   transmission: z.union([z.enum(TRANSMISSION_VALUES), z.null()]),
   fuel_type: z.union([z.enum(FUEL_VALUES), z.null()]),
   passenger_capacity: optionalInt(1, 60),

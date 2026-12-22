@@ -15,8 +15,11 @@ export function buildWhatsAppUrl(number: string, message?: string): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-export function generalWhatsAppMessage(dict: Dictionary): string {
-  return dict.whatsapp.general;
+export type WhatsAppPage = "home" | "fleet" | "about" | "contact" | "general";
+
+/** Message for the page the customer is writing from. */
+export function pageWhatsAppMessage(dict: Dictionary, page: WhatsAppPage): string {
+  return dict.whatsapp[page];
 }
 
 export function vehicleWhatsAppMessage(dict: Dictionary, vehicleName: string): string {

@@ -48,7 +48,7 @@ export function VehicleFilters({ q, status, featured }: { q: string; status: str
         <option value="active">{t.common.active}</option>
         <option value="hidden">{t.common.hidden}</option>
       </Select>
-      <label className="flex h-11 items-center gap-2 rounded-xs border border-ink/15 bg-white px-3 text-sm">
+      <label className="flex h-11 items-center gap-2 rounded-xs border border-ivory/15 bg-graphite px-3 text-sm">
         <input type="checkbox" checked={featured} onChange={(e) => push({ featured: e.target.checked })} className="size-4 accent-ink" />
         {t.vehicles.featuredOnly}
       </label>

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n";
-import { getSiteSettings, getVehicles } from "@/lib/data/public";
+import { getCategoryNames, getSiteSettings, getVehicles } from "@/lib/data/public";
 import { buildMetadata, getSiteUrl, jsonLd } from "@/lib/seo";
 import { PageHero } from "@/components/site/page-hero";
 import { FleetExplorer } from "@/components/vehicles/fleet-explorer";
@@ -21,7 +21,12 @@ export default async function FleetPage({ params }: PageProps<"/[locale]/vehicle
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
-  const [vehicles, settings, siteUrl] = await Promise.all([getVehicles(locale), getSiteSettings(), getSiteUrl()]);
+  const [vehicles, settings, siteUrl, categories] = await Promise.all([
+    getVehicles(locale),
+    getSiteSettings(),
+    getSiteUrl(),
+    getCategoryNames(locale),
+  ]);
 
   const itemList = {
     "@context": "https://schema.org",
@@ -38,16 +43,16 @@ export default async function FleetPage({ params }: PageProps<"/[locale]/vehicle
   return (
     <>
       <PageHero eyebrow={dict.fleet.eyebrow} title={dict.fleet.title} description={dict.fleet.description} />
-      <section className="bg-paper py-12 md:py-16">
+      <section className="bg-ink py-12 md:py-16">
         <div className="container-x">
           <Suspense fallback={<FleetGridSkeleton />}>
             <FleetExplorer
               vehicles={vehicles}
               locale={locale}
-              labels={vehicleLabels(dict)}
+              labels={vehicleLabels(dict, categories)}
               t={dict.fleet}
               whatsappNumber={settings.contact.whatsappNumber}
-              whatsappMessage={dict.whatsapp.general}
+              whatsappMessage={dict.whatsapp.fleet}
             />
           </Suspense>
         </div>

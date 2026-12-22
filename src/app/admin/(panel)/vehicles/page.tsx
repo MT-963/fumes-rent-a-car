@@ -3,14 +3,13 @@ import Link from "next/link";
 import { CarFront, ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getAdminDictionary } from "@/lib/i18n/admin";
-import { getDictionary } from "@/lib/i18n";
+import { categoryOptions } from "@/lib/admin/categories";
 import { fmt, formatPrice } from "@/lib/i18n/format";
 import { STORAGE_BUCKETS, storagePublicUrl } from "@/lib/supabase/env";
 import { Badge, PageHeader } from "@/components/admin/ui";
 import { VehicleRowActions } from "@/components/admin/vehicle-row-actions";
 import { VehicleFilters } from "@/components/admin/vehicle-filters";
 import { buttonClasses } from "@/components/ui/button";
-import type { VehicleCategory } from "@/lib/data/types";
 
 export const metadata = { title: "Vehicles" };
 const PAGE_SIZE = 10;
@@ -18,7 +17,7 @@ const PAGE_SIZE = 10;
 export default async function AdminVehiclesPage({ searchParams }: PageProps<"/admin/vehicles">) {
   const { supabase } = await requireAdmin();
   const { t, locale } = await getAdminDictionary();
-  const site = getDictionary(locale);
+  const categories = new Map((await categoryOptions(supabase, locale)).map((c) => [c.value, c.label]));
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.trim().slice(0, 80) : "";
   const status = sp.status === "active" || sp.status === "hidden" ? sp.status : "";
@@ -69,7 +68,7 @@ export default async function AdminVehiclesPage({ searchParams }: PageProps<"/ad
       />
       <VehicleFilters q={q} status={status} featured={featured} />
 
-      <div className="mt-4 overflow-hidden rounded-sm border border-ink/10 bg-white">
+      <div className="mt-4 overflow-hidden rounded-sm border border-ivory/10 bg-graphite">
         {rows.length === 0 ? (
           <div className="px-6 py-16 text-center">
             <CarFront className="mx-auto size-10 stroke-1 text-steel" />
@@ -83,7 +82,7 @@ export default async function AdminVehiclesPage({ searchParams }: PageProps<"/ad
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-sm">
-              <thead className="border-b border-ink/10 bg-mist/60 text-start text-xs font-semibold text-steel">
+              <thead className="border-b border-ivory/10 bg-ink/60 text-start text-xs font-semibold text-steel">
                 <tr>
                   <th className="px-4 py-3 text-start">{t.vehicles.colVehicle}</th>
                   <th className="px-4 py-3 text-start">{t.vehicles.colYear}</th>
@@ -93,16 +92,16 @@ export default async function AdminVehiclesPage({ searchParams }: PageProps<"/ad
                   <th className="px-4 py-3 text-end">{t.common.actions}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-ink/8">
+              <tbody className="divide-y divide-ivory/8">
                 {rows.map((v, i) => {
                   const img = v.vehicle_images.find((x) => x.is_primary) ?? v.vehicle_images[0];
                   const thumb = img ? storagePublicUrl(STORAGE_BUCKETS.vehicles, img.storage_path) : null;
                   const name = `${v.brand} ${v.model}`;
                   return (
-                    <tr key={v.id} className="hover:bg-mist/40">
+                    <tr key={v.id} className="hover:bg-ink/40">
                       <td className="px-4 py-3">
                         <Link href={`/admin/vehicles/${v.id}`} className="flex items-center gap-3">
-                          <span className="relative flex h-11 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xs bg-charcoal text-white/30">
+                          <span className="relative flex h-11 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xs bg-graphite text-ivory/30">
                             {thumb ? <Image src={thumb} alt="" fill sizes="64px" className="object-cover" /> : <CarFront className="size-4" />}
                           </span>
                           <span className="min-w-0">
@@ -112,7 +111,7 @@ export default async function AdminVehiclesPage({ searchParams }: PageProps<"/ad
                         </Link>
                       </td>
                       <td className="px-4 py-3" dir="ltr">{v.model_year ?? "—"}</td>
-                      <td className="px-4 py-3">{v.category ? site.categories[v.category as VehicleCategory] : "—"}</td>
+                      <td className="px-4 py-3">{(v.category && categories.get(v.category)) || "—"}</td>
                       <td className="px-4 py-3" dir="ltr">
                         {v.daily_price != null ? (
                           <span className={v.show_price ? "" : "text-steel line-through decoration-steel/40"}>

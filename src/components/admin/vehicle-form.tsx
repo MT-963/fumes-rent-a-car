@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Wand2, X } from "lucide-react";
 import { saveVehicle } from "@/app/admin/_actions/vehicles";
-import { CATEGORY_VALUES, CURRENCY_VALUES, FUEL_VALUES, TRANSMISSION_VALUES } from "@/lib/admin/enums";
+import { AVAILABILITY_VALUES, CURRENCY_VALUES, FUEL_VALUES, TRANSMISSION_VALUES } from "@/lib/admin/enums";
 import type { VehicleInput } from "@/lib/admin/schemas";
 import type { Dictionary } from "@/lib/i18n/dictionaries/tr";
 import { locales, type Locale } from "@/lib/i18n/config";
@@ -24,7 +24,8 @@ function toInput(s: FormState): VehicleInput {
     model: s.model.trim(),
     slug: s.slug.trim(),
     model_year: int(s.model_year),
-    category: (s.category || null) as VehicleInput["category"],
+    category: s.category || null,
+    availability: (s.availability || null) as VehicleInput["availability"],
     transmission: (s.transmission || null) as VehicleInput["transmission"],
     fuel_type: (s.fuel_type || null) as VehicleInput["fuel_type"],
     passenger_capacity: int(s.passenger_capacity),
@@ -71,10 +72,13 @@ function validate(s: FormState, t: ReturnType<typeof useAdmin>["t"]) {
 type Props = {
   id: string | null;
   initial: FormState;
-  site: Pick<Dictionary, "categories" | "transmissions" | "fuels">;
+  site: Pick<Dictionary, "transmissions" | "fuels" | "availability">;
+  categories: { value: string; label: string }[];
+  /** false until the availability migration is applied */
+  hasAvailability: boolean;
 };
 
-export function VehicleForm({ id, initial, site }: Props) {
+export function VehicleForm({ id, initial, site, categories, hasAvailability }: Props) {
   const { t } = useAdmin();
   const router = useRouter();
   const [state, setState] = useState<FormState>(initial);
@@ -171,7 +175,7 @@ export function VehicleForm({ id, initial, site }: Props) {
             <Field label={t.form.category} htmlFor="category" optional={optional}>
               <Select id="category" value={state.category} onChange={(e) => set("category", e.target.value)}>
                 <option value="">{ns}</option>
-                {CATEGORY_VALUES.map((c) => <option key={c} value={c}>{site.categories[c]}</option>)}
+                {categories.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
               </Select>
             </Field>
             <Field label={t.form.slug} htmlFor="slug" hint={t.form.slugHint.replace("{slug}", state.slug || "…")} error={errors.slug} className="sm:col-span-2">
@@ -188,11 +192,11 @@ export function VehicleForm({ id, initial, site }: Props) {
         </Card>
 
         <Card title={t.form.translations} description={t.form.translationsHint}>
-          <div role="tablist" className="mb-5 flex gap-1 border-b border-ink/10">
+          <div role="tablist" className="mb-5 flex gap-1 border-b border-ivory/10">
             {locales.map((l) => (
               <button key={l} type="button" role="tab" aria-selected={tab === l} onClick={() => setTab(l)}
                 className={cn("-mb-px flex h-10 items-center gap-2 border-b-2 px-4 text-sm font-semibold",
-                  tab === l ? "border-ink text-ink" : "border-transparent text-steel hover:text-ink")}>
+                  tab === l ? "border-gold text-ivory" : "border-transparent text-steel hover:text-ivory")}>
                 {t.locales[l]}
                 {errors[`name_${l}`] && <span className="size-1.5 rounded-full bg-danger" />}
               </button>
@@ -251,12 +255,12 @@ export function VehicleForm({ id, initial, site }: Props) {
             {staged.length > 0 && (
               <ul className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {staged.map((f, i) => (
-                  <li key={`${f.name}-${i}`} className="relative overflow-hidden rounded-xs border border-ink/10">
+                  <li key={`${f.name}-${i}`} className="relative overflow-hidden rounded-xs border border-ivory/10">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={URL.createObjectURL(f)} alt="" className="aspect-[4/3] w-full object-cover" />
                     {i === 0 && <span className="absolute start-2 top-2 rounded-full bg-gold px-2 py-0.5 text-[0.65rem] font-semibold">{t.images.primary}</span>}
                     <button type="button" onClick={() => setStaged((s) => s.filter((_, j) => j !== i))} aria-label={t.images.remove}
-                      className="absolute end-2 top-2 flex size-7 items-center justify-center rounded-full bg-ink/70 text-white"><X className="size-3.5" /></button>
+                      className="absolute end-2 top-2 flex size-7 items-center justify-center rounded-full bg-ink/70 text-ivory"><X className="size-3.5" /></button>
                   </li>
                 ))}
               </ul>
@@ -271,6 +275,12 @@ export function VehicleForm({ id, initial, site }: Props) {
           <div className="space-y-5">
             <Toggle id="is_active" checked={state.is_active} onChange={(v) => set("is_active", v)} label={t.form.isActive} hint={t.form.isActiveHint} />
             <Toggle id="is_featured" checked={state.is_featured} onChange={(v) => set("is_featured", v)} label={t.form.isFeatured} hint={t.form.isFeaturedHint} />
+            <Field label={t.form.availability} htmlFor="availability" hint={hasAvailability ? t.form.availabilityHint : t.form.availabilityMigration}>
+              <Select id="availability" value={state.availability} disabled={!hasAvailability} onChange={(e) => set("availability", e.target.value)}>
+                <option value="">{ns}</option>
+                {AVAILABILITY_VALUES.map((a) => <option key={a} value={a}>{site.availability[a]}</option>)}
+              </Select>
+            </Field>
             <Field label={t.form.displayOrder} htmlFor="order" hint={t.form.displayOrderHint} error={errors.display_order}>
               <Input id="order" type="number" inputMode="numeric" value={state.display_order} onChange={(e) => set("display_order", e.target.value)} dir="ltr" />
             </Field>
@@ -293,7 +303,7 @@ export function VehicleForm({ id, initial, site }: Props) {
         </Card>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/10 bg-white/95 backdrop-blur lg:start-64">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ivory/10 bg-graphite/95 backdrop-blur lg:start-64">
         <div className="mx-auto flex max-w-7xl items-center justify-end gap-2 px-4 py-3 md:px-8">
           <Button type="button" variant="outline" onClick={() => router.push("/admin/vehicles")} disabled={pending}>{t.common.cancel}</Button>
           <Button type="submit" variant="dark" disabled={pending}>{pending ? t.common.saving : t.common.save}</Button>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/admin/auth";
+import { categoryOptions } from "@/lib/admin/categories";
 import { getAdminDictionary } from "@/lib/i18n/admin";
 import { getDictionary } from "@/lib/i18n";
 import { locales, type Locale } from "@/lib/i18n/config";
@@ -21,6 +22,7 @@ export default async function EditVehiclePage({ params }: PageProps<"/admin/vehi
   const { supabase } = await requireAdmin();
   const { t, locale } = await getAdminDictionary();
   const site = getDictionary(locale);
+  const categories = await categoryOptions(supabase, locale);
 
   const { data: v } = await supabase
     .from("vehicles")
@@ -43,6 +45,7 @@ export default async function EditVehiclePage({ params }: PageProps<"/admin/vehi
     slug: v.slug,
     model_year: s(v.model_year),
     category: v.category ?? "",
+    availability: v.availability ?? "",
     transmission: v.transmission ?? "",
     fuel_type: v.fuel_type ?? "",
     passenger_capacity: s(v.passenger_capacity),
@@ -63,7 +66,7 @@ export default async function EditVehiclePage({ params }: PageProps<"/admin/vehi
 
   return (
     <>
-      <Link href="/admin/vehicles" className="mb-4 inline-flex items-center gap-2 text-sm text-steel hover:text-ink">
+      <Link href="/admin/vehicles" className="mb-4 inline-flex items-center gap-2 text-sm text-steel hover:text-ivory">
         <ArrowLeft className="flip-rtl size-4" /> {t.vehicles.title}
       </Link>
       <PageHeader
@@ -83,7 +86,7 @@ export default async function EditVehiclePage({ params }: PageProps<"/admin/vehi
       <Card title={t.images.title} description={t.images.hint} className="mb-6" id="images">
         <ImageManager vehicleId={v.id} images={images} />
       </Card>
-      <VehicleForm key={v.updated_at} id={v.id} initial={initial} site={site} />
+      <VehicleForm key={v.updated_at} id={v.id} initial={initial} site={site} categories={categories} hasAvailability={"availability" in v} />
     </>
   );
 }

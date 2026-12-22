@@ -6,7 +6,8 @@ type Props = {
   eyebrow?: string;
   title: string;
   description?: string;
-  tone?: "dark" | "light";
+  /** "ivory" when the section background is Ivory. */
+  tone?: "dark" | "ivory";
   align?: "start" | "center";
   action?: ReactNode;
   className?: string;
@@ -24,17 +25,17 @@ export function SectionHeading({ eyebrow, title, description, tone = "dark", ali
       )}
     >
       <Reveal className={cn("max-w-2xl", align === "center" && "mx-auto")}>
-        {eyebrow && <p className={cn("eyebrow", tone === "light" && "eyebrow-light")}>{eyebrow}</p>}
+        {eyebrow && <p className={cn("eyebrow", tone === "ivory" && "text-ink/70")}>{eyebrow}</p>}
         <H
           className={cn(
-            "font-display mt-5 text-[length:var(--text-headline)] leading-[var(--text-headline--line-height)] font-semibold tracking-[-0.03em] text-balance",
-            tone === "light" ? "text-white" : "text-ink",
+            "font-display mt-4 text-[length:var(--text-headline)] leading-[var(--text-headline--line-height)] text-balance",
+            tone === "ivory" ? "text-ink" : "text-ivory",
           )}
         >
           {title}
         </H>
         {description && (
-          <p className={cn("mt-5 text-base leading-relaxed md:text-lg", tone === "light" ? "text-white/65" : "text-slate")}>
+          <p className={cn("mt-5 text-base leading-relaxed md:text-lg", tone === "ivory" ? "text-ink/75" : "text-slate")}>
             {description}
           </p>
         )}

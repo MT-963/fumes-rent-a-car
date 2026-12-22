@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
+import { usePageWhatsAppUrl } from "./page-whatsapp";
 import { LanguageSwitcher } from "./language-switcher";
 import { WhatsAppIcon } from "@/components/icons/brand";
 
@@ -24,13 +25,13 @@ type NavLabels = {
 type Props = {
   locale: Locale;
   labels: NavLabels;
-  whatsappUrl: string;
   logoUrl: string | null;
   companyName: string;
 };
 
-export function Header({ locale, labels, whatsappUrl, logoUrl, companyName }: Props) {
+export function Header({ locale, labels, logoUrl, companyName }: Props) {
   const pathname = usePathname();
+  const whatsappUrl = usePageWhatsAppUrl();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -72,11 +73,11 @@ export function Header({ locale, labels, whatsappUrl, logoUrl, companyName }: Pr
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500",
         scrolled || open
-          ? "border-b border-white/10 bg-ink/85 backdrop-blur-xl"
+          ? "border-b border-ivory/10 bg-ink/85 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent",
       )}
     >
-      <div className="container-x flex h-[72px] items-center justify-between gap-6 md:h-20">
+      <div className="container-x flex h-[84px] items-center justify-between gap-6 md:h-24">
         <Link href={`/${locale}`} className="shrink-0" aria-label={companyName}>
           <Logo logoUrl={logoUrl} companyName={companyName} />
         </Link>
@@ -91,8 +92,8 @@ export function Header({ locale, labels, whatsappUrl, logoUrl, companyName }: Pr
                   className={cn(
                     "relative py-2 text-[0.9rem] font-medium transition-colors",
                     "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 rtl:after:origin-right",
-                    "hover:text-white hover:after:scale-x-100",
-                    isActive(l.href, l.exact) ? "text-white after:scale-x-100" : "text-white/70",
+                    "hover:text-ivory hover:after:scale-x-100",
+                    isActive(l.href, l.exact) ? "text-ivory after:scale-x-100" : "text-ivory/70",
                   )}
                 >
                   {l.label}
@@ -110,7 +111,7 @@ export function Header({ locale, labels, whatsappUrl, logoUrl, companyName }: Pr
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center gap-2.5 rounded-xs border border-gold/60 px-5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-gold hover:text-ink"
+            className="inline-flex h-11 items-center gap-2.5 rounded-xs border border-ivory/30 px-5 text-sm font-semibold text-ivory transition-colors duration-300 hover:border-ivory hover:bg-ivory hover:text-ink"
           >
             <WhatsAppIcon className="size-4" />
             {labels.whatsapp}
@@ -123,7 +124,7 @@ export function Header({ locale, labels, whatsappUrl, logoUrl, companyName }: Pr
             target="_blank"
             rel="noopener noreferrer"
             aria-label={labels.whatsapp}
-            className="inline-flex size-11 items-center justify-center rounded-xs text-white"
+            className="inline-flex size-11 items-center justify-center rounded-xs text-ivory"
           >
             <WhatsAppIcon className="size-5" />
           </a>
@@ -133,7 +134,7 @@ export function Header({ locale, labels, whatsappUrl, logoUrl, companyName }: Pr
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? labels.close : labels.menu}
-            className="inline-flex size-11 items-center justify-center rounded-xs text-white"
+            className="inline-flex size-11 items-center justify-center rounded-xs text-ivory"
           >
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
@@ -148,7 +149,7 @@ export function Header({ locale, labels, whatsappUrl, logoUrl, companyName }: Pr
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto bg-ink lg:hidden"
+            className="fixed inset-x-0 top-[84px] bottom-0 z-40 overflow-y-auto bg-ink lg:hidden"
           >
             <div className="container-x flex min-h-full flex-col pt-8 pb-10">
               <nav aria-label="Mobile">
@@ -159,7 +160,7 @@ export function Header({ locale, labels, whatsappUrl, logoUrl, companyName }: Pr
                       initial={{ opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.06 * i + 0.05, duration: 0.5 }}
-                      className="border-b border-white/10"
+                      className="border-b border-ivory/10"
                     >
                       <Link
                         href={l.href}
@@ -167,11 +168,10 @@ export function Header({ locale, labels, whatsappUrl, logoUrl, companyName }: Pr
                         aria-current={isActive(l.href, l.exact) ? "page" : undefined}
                         className={cn(
                           "flex items-center justify-between py-5 text-[1.65rem] font-medium",
-                          isActive(l.href, l.exact) ? "text-gold" : "text-white",
+                          isActive(l.href, l.exact) ? "text-gold" : "text-ivory",
                         )}
                       >
                         {l.label}
-                        <span className="text-sm text-white/30" dir="ltr">0{i + 1}</span>
                       </Link>
                     </motion.li>
                   ))}
@@ -190,7 +190,7 @@ export function Header({ locale, labels, whatsappUrl, logoUrl, companyName }: Pr
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-14 items-center justify-center gap-3 rounded-xs bg-whatsapp text-base font-semibold text-white"
+                  className="inline-flex h-14 items-center justify-center gap-3 rounded-xs bg-gold text-base font-semibold text-ink"
                 >
                   <WhatsAppIcon className="size-5" />
                   {labels.whatsapp}

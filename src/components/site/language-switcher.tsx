@@ -27,7 +27,7 @@ export function LanguageSwitcher({ current, label, tone = "light", className, on
           return (
             <li key={loc} className="flex items-center">
               {i > 0 && (
-                <span aria-hidden className={cn("mx-1 h-3 w-px", tone === "light" ? "bg-white/20" : "bg-ink/15")} />
+                <span aria-hidden className={cn("mx-1 h-3 w-px", tone === "light" ? "bg-white/20" : "bg-ivory/15")} />
               )}
               <Link
                 href={switchLocalePath(pathname, search, loc)}
@@ -39,13 +39,13 @@ export function LanguageSwitcher({ current, label, tone = "light", className, on
                   onNavigate?.();
                 }}
                 className={cn(
-                  "inline-flex min-h-9 items-center px-1.5 text-[0.78rem] font-semibold tracking-[0.12em] transition-colors",
+                  "inline-flex min-h-9 items-center px-1.5 text-[0.78rem] font-semibold transition-colors",
                   loc === "ar" && "font-[family-name:var(--font-plex-arabic)] text-[0.85rem] tracking-normal",
                   active
                     ? "text-gold"
                     : tone === "light"
-                      ? "text-white/70 hover:text-white"
-                      : "text-ink/60 hover:text-ink",
+                      ? "text-ivory/70 hover:text-ivory"
+                      : "text-ivory/60 hover:text-ivory",
                 )}
               >
                 {localeMeta[loc].short}
