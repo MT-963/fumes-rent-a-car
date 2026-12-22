@@ -1637,4 +1637,15 @@ set description = t.new_text
 from t join public.services s on s.slug = t.slug
 where st.item_id = s.id and st.locale::text = t.locale and st.description = t.old_text;
 
+-- The home page shows the title alone, so the region belongs in the title.
+with t(locale, old_title, new_title) as (values
+  ('tr','Sınırsız kilometre','Kuzey Türkiye''de sınırsız kilometre'),
+  ('ar','كيلومترات غير محدودة','كيلومترات غير محدودة في الشمال التركي'),
+  ('en','Unlimited mileage','Unlimited mileage in northern Türkiye')
+)
+update public.service_translations st
+set title = t.new_title
+from t join public.services s on s.slug = 'unlimited-mileage'
+where st.item_id = s.id and st.locale::text = t.locale and st.title = t.old_title;
+
 commit;
