@@ -87,15 +87,15 @@
   "translations": {
    "tr": {
     "question": "Yabancı ehliyetle Türkiye'de araç kullanılabilir mi?",
-    "answer": "Evet. Yabancı uyruklular ülkeye girişten itibaren altı ay, Türk vatandaşları bir yıl boyunca yabancı ülke ehliyetiyle araç kullanabilir. Bu süreden sonra Türk ehliyeti gerekir."
+    "answer": "Evet. Yabancı uyruklular ülkeye girişten itibaren altı ay, Türk vatandaşları iki yıl boyunca yabancı ülke ehliyetiyle araç kullanabilir. Bu süreden sonra Türk ehliyeti gerekir."
    },
    "ar": {
     "question": "هل أستطيع القيادة في تركيا برخصة بلدي؟",
-    "answer": "نعم، لمدة تصل إلى ستة أشهر من تاريخ دخولك إن لم تكن مواطنًا تركيًا. ومن يحمل الجنسية التركية ورخصة أجنبية فمدته سنة واحدة. بعد ذلك تلزم رخصة تركية."
+    "answer": "نعم، لمدة تصل إلى ستة أشهر من تاريخ دخولك إن لم تكن مواطنًا تركيًا. ومن يحمل الجنسية التركية ورخصة أجنبية فمدته سنتان. بعد ذلك تلزم رخصة تركية."
    },
    "en": {
     "question": "Can I drive in Türkiye on a foreign licence?",
-    "answer": "Yes, for up to six months from the date you enter the country. Turkish citizens with a foreign licence have one year. After that a Turkish licence is required."
+    "answer": "Yes, for up to six months from the date you enter the country. Turkish citizens with a foreign licence have two years. After that a Turkish licence is required."
    }
   }
  },
