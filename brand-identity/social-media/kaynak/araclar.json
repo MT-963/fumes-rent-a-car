@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "renault-duster",
+    "brand": "Renault",
+    "model": "Duster",
+    "model_year": 2026,
+    "category": "suv",
+    "transmission": "automatic",
+    "fuel_type": "petrol",
+    "passenger_capacity": 5,
+    "name": "Renault Duster"
+  },
+  {
+    "slug": "dacia-sandero",
+    "brand": "Dacia",
+    "model": "Sandero Stepway",
+    "model_year": 2026,
+    "category": "crossover",
+    "transmission": "automatic",
+    "fuel_type": "petrol",
+    "passenger_capacity": 5,
+    "name": "Dacia Sandero Stepway"
+  },
+  {
+    "slug": "hyundai-bayon",
+    "brand": "Hyundai",
+    "model": "Bayon",
+    "model_year": 2026,
+    "category": "crossover",
+    "transmission": "automatic",
+    "fuel_type": "petrol",
+    "passenger_capacity": null,
+    "name": "Hyundai Bayon"
+  },
+  {
+    "slug": "citroen-c5-aircross",
+    "brand": "Citroën",
+    "model": "C5 Aircross",
+    "model_year": 2026,
+    "category": "suv",
+    "transmission": "automatic",
+    "fuel_type": "hybrid",
+    "passenger_capacity": null,
+    "name": "Citroën C5 Aircross"
+  }
+]
