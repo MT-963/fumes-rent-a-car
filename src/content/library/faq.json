@@ -307,35 +307,15 @@
   "translations": {
    "tr": {
     "question": "Kilometre sınırı var mı?",
-    "answer": "FUMES araçlarında kilometre sınırı yok. Başka tekliflerle karşılaştırırken bu satıra dikkat edin, çünkü piyasadaki ilanların bir bölümünde günlük sınır bulunuyor."
+    "answer": "Kilometre yalnızca Kuzey Türkiye içinde sınırsız. Araçlarımız bu bölgenin dışında kullanılamıyor. Başka tekliflerle karşılaştırırken bu satıra dikkat edin, çünkü piyasadaki ilanların bir bölümünde günlük sınır bulunuyor."
    },
    "ar": {
     "question": "هل يوجد حد للكيلومترات؟",
-    "answer": "لا، سيارات FUMES تؤجَّر بكيلومترات غير محدودة. وعند مقارنة عروض أخرى انتبه إلى هذا البند، فبعض العروض في السوق تضع حدًا يوميًا."
+    "answer": "الكيلومترات غير محدودة داخل الشمال التركي فقط، والقيادة خارج هذه المنطقة غير مسموحة. وعند مقارنة عروض أخرى انتبه إلى هذا البند، فبعض العروض في السوق تضع حدًا يوميًا."
    },
    "en": {
     "question": "Is there a kilometre limit?",
-    "answer": "No, FUMES cars come with unlimited kilometres. Check this line when you compare offers, because some listings on the market set a daily limit."
-   }
-  }
- },
- {
-  "key": "kilometres-in-a-week",
-  "category": "mileage",
-  "reviewStatus": "fact_check",
-  "featured": false,
-  "translations": {
-   "tr": {
-    "question": "Bir haftalık Karadeniz gezisinde kaç kilometre yapılır?",
-    "answer": "Trabzon, Sümela, Uzungöl, Rize, Zilkale ve Ayder'i içeren yedi günlük rotamız havalimanına dönüşle birlikte yaklaşık 720 kilometre. Ek geziler ve yemek molaları bunun üstüne gelir."
-   },
-   "ar": {
-    "question": "كم كيلومترًا سأقطع في أسبوع؟",
-    "answer": "برنامجنا لسبعة أيام بين طرابزون وسوميلا وأوزنجول وريزا وزيل كالي وآيدر يبلغ نحو 720 كيلومترًا مع العودة إلى المطار، من دون الجولات الإضافية."
-   },
-   "en": {
-    "question": "How far will I drive in a week?",
-    "answer": "Our seven-day route through Trabzon, Sümela, Uzungöl, Rize, Zilkale and Ayder is about 720 km including the return to the airport. Side trips come on top of that."
+    "answer": "Kilometres are unlimited within northern Türkiye only. Our cars may not be driven outside that area. Check this line when you compare offers, because some listings on the market set a daily limit."
    }
   }
  },
@@ -587,15 +567,15 @@
   "translations": {
    "tr": {
     "question": "FUMES filosunda hangi araçlar var?",
-    "answer": "Renault Duster, Dacia Sandero Stepway, Hyundai Bayon ve Citroën C5 Aircross. C5 Aircross hibrit, diğerleri benzinli. Uygunluk tarihe göre değişir, araç sayfalarından bakıp bize yazabilirsiniz."
+    "answer": "Renault Duster, Dacia Sandero Stepway, Hyundai Bayon, Citroën C5 Aircross ve daha birçok araç. Kalabalık aileler için yedi koltuklu ya da van tipi araç da var. Adı geçen dört modelden C5 Aircross hibrit, diğer üçü benzinli. Uygunluk tarihe göre değişir. Araç sayfalarına bakın, aradığınız modeli göremezseniz bize yazın."
    },
    "ar": {
     "question": "ما السيارات المتوفرة لدى FUMES؟",
-    "answer": "رينو داستر، وداسيا سانديرو ستيبواي، وهيونداي بايون، وسيتروين C5 إيركروس. سيتروين C5 إيركروس هجينة والبقية بنزين. يختلف التوفر حسب التاريخ، فاطلع على صفحات السيارات وراسلنا."
+    "answer": "رينو داستر، وداسيا سانديرو ستيبواي، وهيونداي بايون، وسيتروين C5 إيركروس، والكثير من السيارات الأخرى، ومنها سيارات بسبعة مقاعد أو فان للعائلات الكبيرة. ومن السيارات الأربع المذكورة سيتروين C5 إيركروس هجينة والثلاث الباقية بنزين. يختلف التوفر حسب التاريخ، فاطلع على صفحات السيارات، وإن لم تجد السيارة التي تريدها فراسلنا."
    },
    "en": {
     "question": "Which cars does FUMES have?",
-    "answer": "The Renault Duster, Dacia Sandero Stepway, Hyundai Bayon and Citroën C5 Aircross. The C5 Aircross is a hybrid and the others run on petrol. Availability depends on the date, so look at the car pages and write to us."
+    "answer": "The Renault Duster, Dacia Sandero Stepway, Hyundai Bayon, Citroën C5 Aircross and many other cars, including a seven-seater or van for larger families. Of the four named here, the C5 Aircross is a hybrid and the other three run on petrol. Availability depends on the date. Look at the car pages, and write to us if you do not see the car you want."
    }
   }
  },
@@ -631,7 +611,7 @@
    },
    "ar": {
     "question": "هل أحتاج إلى سيارة SUV لأوزنجول وآيدر؟",
-    "answer": "لا، الطريق إليهما معبد. تفيدك سيارة SUV إذا كانت حقائبك كثيرة أو كنت تفضل الجلسة العالية، لكنها لا تجعل الطريق المغطى بالثلج آمنًا. أما طرق المرتفعات الترابية فممنوعة على جميع سياراتنا."
+    "answer": "لا، الطريق إليهما أسفلت حتى القرية، فتكفيك سيارة عادية. تفيدك سيارة SUV إذا كانت حقائبك كثيرة أو كنت تفضل الجلسة العالية، لكنها لا تجعل الطريق المغطى بالثلج آمنًا. أما طرق المرتفعات الترابية فممنوعة على جميع سياراتنا."
    },
    "en": {
     "question": "Do I need an SUV for Uzungöl and Ayder?",
@@ -647,15 +627,15 @@
   "translations": {
    "tr": {
     "question": "Beş kişi ve valizler tek araca sığar mı?",
-    "answer": "Araçlarımız beş koltuklu. Beş yetişkin ve büyük valizler sıkışık olur, kısa mesafede idare etse de uzun yolda yorar. Kişi ve valiz sayısını, mümkünse valizlerin boyutunu yazın, size açıkça yön verelim."
+    "answer": "Sitemizdeki dört model beş koltuklu. Bunlarda beş yetişkin ve büyük valizler sıkışık olur, kısa mesafede idare etse de uzun yolda yorar. Daha geniş yer isterseniz yedi koltuklu ya da van tipi aracımız da var, uygunluğunu sorun. Kişi ve valiz sayısını, mümkünse valizlerin boyutunu yazın, size açıkça yön verelim."
    },
    "ar": {
     "question": "هل تتسع سيارة واحدة لخمسة أشخاص مع الحقائب؟",
-    "answer": "سياراتنا بخمسة مقاعد. خمسة بالغين مع حقائب كبيرة سيشعرون بالضيق، وخصوصًا في الطرق الطويلة. اكتب لنا عدد الأشخاص والحقائب وأحجامها لنخبرك بصراحة."
+    "answer": "السيارات الأربع المعروضة في موقعنا بخمسة مقاعد. وفيها خمسة بالغين مع حقائب كبيرة سيشعرون بالضيق، وخصوصًا في الطرق الطويلة. ولدينا أيضًا سيارات بسبعة مقاعد أو فان لمن يريد مساحة أكبر، حسب التوفر. اكتب لنا عدد الأشخاص والحقائب وأحجامها لنخبرك بصراحة."
    },
    "en": {
     "question": "Will five people and their luggage fit in one car?",
-    "answer": "Our cars have five seats. Five adults with large suitcases will be cramped, especially on long drives. Send us the number of people and the number and size of the bags and we will tell you frankly."
+    "answer": "The four models on our site have five seats. Five adults with large suitcases will be cramped in them, especially on long drives. We also have a seven-seater or van if you want more room, depending on availability. Send us the number of people and the number and size of the bags and we will tell you frankly."
    }
   }
  },
@@ -691,7 +671,7 @@
    },
    "ar": {
     "question": "هل طريق أوزنجول صعب؟",
-    "answer": "الطريق معبد حتى القرية. الجزء الساحلي حتى أوف مريح، ثم يضيق الطريق وتكثر المنعطفات بعد تشايكارا. إن كانت زيارتك الأولى فاختر وقت النهار."
+    "answer": "الطريق أسفلت حتى القرية. الجزء الساحلي حتى أوف مريح، ثم يضيق الطريق وتكثر المنعطفات بعد تشايكارا. إن كانت زيارتك الأولى فاختر وقت النهار."
    },
    "en": {
     "question": "Is the road to Uzungöl difficult?",
@@ -711,7 +691,7 @@
    },
    "ar": {
     "question": "هل أستطيع الصعود بالسيارة المستأجرة إلى المرتفعات؟",
-    "answer": "على الطرق المعبدة نعم، وعلى الطرق الترابية لا. اصعد إلى مرتفعات مثل كارستر في جولة بحافلة محلية صغيرة من القرية. وهذا الشرط يحميك أيضًا، لأن التأمين لا يشمل أسفل السيارة والإطارات."
+    "answer": "على طرق الأسفلت نعم، وعلى الطرق الترابية لا. اصعد إلى مرتفعات مثل كارستر في جولة بحافلة محلية صغيرة من القرية. وهذا الشرط يحميك أيضًا، لأن التأمين لا يشمل أسفل السيارة والإطارات."
    },
    "en": {
     "question": "Can I take the rental car up to the plateaus?",
@@ -727,15 +707,15 @@
   "translations": {
    "tr": {
     "question": "Aracı hangi bölgelerde kullanabilirim?",
-    "answer": "Türkiye'nin kuzeyinde. Trabzon, Rize ve çevresini rahatça gezebilirsiniz. Araçlar bölge dışına ve yurt dışına çıkarılamıyor. Rotanızda uzak bir il varsa kiralamadan önce bize yazın."
+    "answer": "Türkiye'nin kuzeyinde. Trabzon, Rize ve çevresini rahatça gezebilirsiniz. Araçlar bölge dışına ve yurt dışına çıkarılamıyor. Batum'a geçecekseniz bize önceden haber verip aracı sınırda bırakabilirsiniz, dönüşte araç Trabzon'a geri gelmeli. Rotanızda uzak bir il varsa kiralamadan önce bize yazın."
    },
    "ar": {
     "question": "أين يُسمح لي بقيادة السيارة؟",
-    "answer": "في مناطق الشمال التركي، ومنها طرابزون وريزا وما حولهما. ولا يُسمح بالخروج بالسيارة من المنطقة ولا من تركيا. إن كان في برنامجك مدينة بعيدة فاسألنا قبل الحجز."
+    "answer": "في مناطق الشمال التركي، ومنها طرابزون وريزا وما حولهما. ولا يُسمح بالخروج بالسيارة من المنطقة ولا من تركيا. وإن أردت زيارة باتومي فأخبرنا مسبقًا، ثم اترك السيارة عند الحدود واعبر من دونها، وأعدها بعد ذلك إلى طرابزون. إن كان في برنامجك مدينة بعيدة فاسألنا قبل الحجز."
    },
    "en": {
     "question": "Where am I allowed to drive the car?",
-    "answer": "In northern Türkiye, which includes Trabzon, Rize and the area around them. The car may not leave the region or the country. If your plan includes a distant province, ask us before you book."
+    "answer": "In northern Türkiye, which includes Trabzon, Rize and the area around them. The car may not leave the region or the country. To visit Batumi, tell us beforehand, leave the car at the border, cross without it and bring it back to Trabzon afterwards. If your plan includes a distant province, ask us before you book."
    }
   }
  },
