@@ -1,0 +1,17 @@
+/* FUMES RENT A CAR brand tokens, v1.0. Same values as brand-tokens.json. */
+:root {
+  --fumes-midnight: #0b0b0d;
+  --fumes-graphite: #191a1e;
+  --fumes-gold: #c6a46a;
+  --fumes-ivory: #f4f1ea;
+  --fumes-text-2-on-dark: rgba(244, 241, 234, 0.72);
+  --fumes-text-2-on-ivory: rgba(11, 11, 13, 0.72);
+  --fumes-line-on-dark: rgba(244, 241, 234, 0.16);
+  --fumes-line-on-ivory: rgba(11, 11, 13, 0.16);
+  /* One stack for all languages: Latin letters use the first font, Arabic the second.
+     With next/font, set adjustFontFallback: false on Archivo and Manrope. The generated
+     Arial fallback contains Arabic letters and would replace the brand's Arabic fonts. */
+  --fumes-font-display: "Archivo", "Alexandria", Arial, sans-serif; /* font-stretch: 125%; weight 500, Arabic 400 */
+  --fumes-font-text: "Manrope", "IBM Plex Sans Arabic", Arial, sans-serif;
+  --fumes-radius-control: 2px;
+}
