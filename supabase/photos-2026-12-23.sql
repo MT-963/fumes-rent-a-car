@@ -39,4 +39,9 @@ with photo as (
 )
 insert into public.gallery_item_translations (item_id, locale, alt)
 select photo.id, v.locale, v.alt from photo, (values ('tr', 'Gün batımında Sultan Murat Yaylası, iki minareli cami ve çevresindeki evler'), ('ar', 'مسجد بمئذنتين وبيوت حوله في مرتفعات السلطان مراد عند الغروب'), ('en', 'A mosque with two minarets and nearby houses on Sultan Murat plateau at sunset')) as v(locale, alt);
+
+update public.destinations set cover_path = '/content/cal-cave-entrance.webp' where slug = 'cal-cave' and cover_path is null;
+update public.destination_translations t set cover_alt = v.alt
+from public.destinations d, (values ('tr', 'Çal Mağarası girişinde kaya duvarının dibindeki gölet ve küçük şelaleler'), ('ar', 'مدخل كهف تشال، وبركة ماء تحت الجدار الصخري وشلالات صغيرة'), ('en', 'The entrance of Çal Cave, with a pool under the rock face and small waterfalls')) as v(locale, alt)
+where t.item_id = d.id and d.slug = 'cal-cave' and d.cover_path = '/content/cal-cave-entrance.webp' and t.locale::text = v.locale and t.cover_alt = '';
 commit;
