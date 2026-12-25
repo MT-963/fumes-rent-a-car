@@ -1,4 +1,4 @@
-# Hosting on Cloudflare Workers (trial)
+# Hosting on Cloudflare Workers
 
 This lives on the `cloudflare` branch. The live site stays on Vercel and deploys from `main`.
 
@@ -6,8 +6,7 @@ This lives on the `cloudflare` branch. The live site stays on Vercel and deploys
 
 1. `npm ci`
 2. Put the three public values from `.env.example` in `.env.local`. They are built into the site.
-   Until the final domain is chosen, `NEXT_PUBLIC_SITE_URL` stays the address of the live site, so
-   that search engines do not see the trial as a second website.
+   `NEXT_PUBLIC_SITE_URL` is `https://fumescarrental.com`.
 3. `npx wrangler login`
 4. Only for a new Cloudflare account (the ids of the current one are in `wrangler.jsonc`): `npx wrangler kv namespace create fumes-rent-a-car-cache` and
    `npx wrangler d1 create fumes-rent-a-car-tags`, then add the printed `id` and `database_id` to
@@ -29,3 +28,9 @@ This lives on the `cloudflare` branch. The live site stays on Vercel and deploys
 
 The build stops with `EPERM: operation not permitted, symlink` unless Windows allows symlinks
 (Developer Mode). Build on Linux, or let Cloudflare build from GitHub.
+
+## Domain
+
+`fumescarrental.com` is registered at GoDaddy and uses Cloudflare's name servers. `wrangler.jsonc` ties it
+and `www` to the worker; `next.config.ts` sends `www` to the bare address. A deployment fails while the
+domain is not active in Cloudflare.
