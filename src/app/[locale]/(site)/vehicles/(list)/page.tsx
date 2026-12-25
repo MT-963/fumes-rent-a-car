@@ -6,6 +6,8 @@ import { getDictionary } from "@/lib/i18n";
 import { getCategoryNames, getSiteSettings, getVehicles } from "@/lib/data/public";
 import { buildMetadata, getSiteUrl, jsonLd } from "@/lib/seo";
 import { PageHero } from "@/components/site/page-hero";
+import { RequestBar } from "@/components/inquiry/request-bar";
+import { FLEET_ANCHOR } from "@/lib/inquiry/state";
 import { FleetExplorer } from "@/components/vehicles/fleet-explorer";
 import { vehicleLabels } from "@/components/vehicles/labels";
 import { FleetGridSkeleton } from "@/components/vehicles/fleet-skeleton";
@@ -43,8 +45,9 @@ export default async function FleetPage({ params }: PageProps<"/[locale]/vehicle
   return (
     <>
       <PageHero eyebrow={dict.fleet.eyebrow} title={dict.fleet.title} description={dict.fleet.description} />
-      <section className="bg-soft py-12 md:py-16">
-        <div className="container-x">
+      <section id={FLEET_ANCHOR} className="scroll-mt-16 bg-soft pb-12 md:pb-16 lg:scroll-mt-20">
+        <RequestBar />
+        <div className="container-x pt-8 md:pt-10">
           <Suspense fallback={<FleetGridSkeleton />}>
             <FleetExplorer
               vehicles={vehicles}

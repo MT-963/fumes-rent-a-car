@@ -44,7 +44,7 @@ type VehicleRow = {
   vehicle_images: { id: string; storage_path: string; width: number | null; height: number | null; is_primary: boolean; display_order: number }[];
 };
 
-export function toVehicleView(row: VehicleRow, locale: Locale): VehicleView {
+export function toVehicleView(row: VehicleRow, locale: Locale, luggage: SiteSettings["inquiry"]["luggage"] = {}): VehicleView {
   const t =
     row.vehicle_translations.find((x) => x.locale === locale) ??
     row.vehicle_translations.find((x) => x.locale === "tr") ??
@@ -76,6 +76,7 @@ export function toVehicleView(row: VehicleRow, locale: Locale): VehicleView {
     passengerCapacity: row.passenger_capacity,
     doors: row.doors,
     luggageCapacity: row.luggage_capacity,
+    bags: luggage[row.slug] ?? null,
     airConditioning: row.air_conditioning,
     dailyPrice: row.show_price && row.daily_price != null ? Number(row.daily_price) : null,
     currency: row.currency,
@@ -99,8 +100,8 @@ const fetchActiveVehicleRows = cache(async (): Promise<VehicleRow[]> => {
 });
 
 export async function getVehicles(locale: Locale): Promise<VehicleView[]> {
-  const rows = await fetchActiveVehicleRows();
-  return rows.map((r) => toVehicleView(r, locale));
+  const [rows, settings] = await Promise.all([fetchActiveVehicleRows(), getSiteSettings()]);
+  return rows.map((r) => toVehicleView(r, locale, settings.inquiry.luggage));
 }
 
 export async function getFeaturedVehicles(locale: Locale, limit = 6): Promise<VehicleView[]> {

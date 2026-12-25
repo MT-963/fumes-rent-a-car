@@ -5,12 +5,14 @@ import { ArrowLeft, Check } from "lucide-react";
 import { isLocale, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n";
 import { fmt, formatPrice } from "@/lib/i18n/format";
+import { luggageText } from "@/lib/vehicles/luggage";
 import { getActiveVehicleSlugs, getCategoryNames, getSiteSettings, getVehicleBySlug, getVehicles } from "@/lib/data/public";
 import { buildMetadata, getSiteUrl, jsonLd } from "@/lib/seo";
 import { buildWhatsAppUrl, vehicleWhatsAppMessage } from "@/lib/whatsapp";
 import { VehicleGallery } from "@/components/vehicles/vehicle-gallery";
 import { VehicleCard } from "@/components/vehicles/vehicle-card";
 import { vehicleLabels } from "@/components/vehicles/labels";
+import { SelectVehicleButton } from "@/components/inquiry/select-vehicle-button";
 import { CompareButton } from "@/components/compare/compare-button";
 import { Reveal } from "@/components/site/reveal";
 import { WhatsAppIcon } from "@/components/icons/brand";
@@ -86,7 +88,7 @@ export default async function VehicleDetailPage({ params }: PageProps<"/[locale]
     vehicle.fuelType && { label: t.fuel, value: dict.fuels[vehicle.fuelType] },
     vehicle.passengerCapacity != null && { label: t.passengers, value: fmt(t.passengersValue, { n: vehicle.passengerCapacity }) },
     vehicle.doors != null && { label: t.doors, value: String(vehicle.doors) },
-    vehicle.luggageCapacity != null && { label: t.luggage, value: fmt(t.luggageValue, { n: vehicle.luggageCapacity }) },
+    luggageText(vehicle, t) && { label: t.luggage, value: luggageText(vehicle, t)! },
     vehicle.airConditioning != null && { label: t.airConditioning, value: vehicle.airConditioning ? t.yes : t.no },
   ].filter(Boolean) as { label: string; value: string; ltr?: boolean }[];
 
@@ -190,9 +192,10 @@ export default async function VehicleDetailPage({ params }: PageProps<"/[locale]
                 <div className="mt-8 border border-coal/12 bg-soft p-6 text-coal md:p-8">
                   <p className="text-lg font-semibold">{t.inquireTitle}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{t.inquireText}</p>
-                  <a href={waUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("whatsapp", "lg", "mt-6 w-full")}>
+                  <SelectVehicleButton slug={vehicle.slug} name={vehicle.name} className="mt-6 h-14 w-full bg-gold text-[0.95rem] text-ink hover:bg-gold-soft" />
+                  <a href={waUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("line", "lg", "mt-3 h-12 w-full px-4 text-sm")}>
                     <WhatsAppIcon className="size-5" />
-                    {dict.common.inquire}
+                    {dict.inquiry.select.quickAsk}
                   </a>
                   <CompareButton slug={vehicle.slug} name={vehicle.name} labels={labels.compare} className="mt-3" />
                 </div>
@@ -264,10 +267,12 @@ export default async function VehicleDetailPage({ params }: PageProps<"/[locale]
       {/* Sticky mobile inquiry bar */}
       <div className="h-20 lg:hidden" aria-hidden />
       <div data-inquiry-bar className="fixed inset-x-0 bottom-0 z-30 border-t border-coal/12 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
-        <a href={waUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("whatsapp", "lg", "w-full")}>
-          <WhatsAppIcon className="size-5" />
-          {dict.common.inquire}
-        </a>
+        <div className="flex gap-2">
+          <SelectVehicleButton slug={vehicle.slug} name={vehicle.name} className="h-14 flex-1 bg-gold text-[0.95rem] text-ink hover:bg-gold-soft" />
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" aria-label={dict.inquiry.select.quickAsk} title={dict.inquiry.select.quickAsk} className={buttonClasses("line", "lg", "w-14 px-0")}>
+            <WhatsAppIcon className="size-6" />
+          </a>
+        </div>
       </div>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(productLd)} />

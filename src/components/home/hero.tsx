@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import type { HomeContent } from "@/content/types";
 import { WhatsAppIcon } from "@/components/icons/brand";
 import { buttonClasses } from "@/components/ui/button";
+import { SearchWidget } from "@/components/inquiry/search-widget";
 import { HeroBackdrop } from "./hero-backdrop";
 
 type Props = {
@@ -17,14 +18,15 @@ type Props = {
 
 /**
  * Phones and tablets: the photo fills the top of the screen and the text sits on
- * white below it, so nothing covers the car. Large screens: the photo fills the
- * whole section and the text sits over the sky and sea beside the car.
+ * white below it, followed by the search panel, so nothing covers the car. Large
+ * screens: the photo fills the whole section, the text sits over the sky and sea
+ * beside the car, and the search panel stands along the lower edge.
  */
 export function Hero({ content, imageUrl, fleetHref, whatsappUrl }: Props) {
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-white lg:justify-start lg:bg-night">
       <motion.div
-        className="relative min-h-[20rem] flex-1 overflow-hidden bg-mist lg:absolute lg:inset-0 lg:-z-10"
+        className="relative min-h-[15rem] flex-1 sm:min-h-[20rem] overflow-hidden bg-mist lg:absolute lg:inset-0 lg:-z-10"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
@@ -38,8 +40,9 @@ export function Hero({ content, imageUrl, fleetHref, whatsappUrl }: Props) {
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,20,32,0.5)_0%,rgba(12,20,32,0)_8rem)] lg:bg-[radial-gradient(70%_78%_at_0%_22%,rgba(12,20,32,0.56)_0%,rgba(12,20,32,0.42)_50%,rgba(12,20,32,0)_100%),linear-gradient(180deg,rgba(12,20,32,0.5)_0%,rgba(12,20,32,0.38)_4rem,rgba(12,20,32,0)_10rem)] lg:rtl:bg-[radial-gradient(70%_78%_at_100%_22%,rgba(12,20,32,0.56)_0%,rgba(12,20,32,0.42)_50%,rgba(12,20,32,0)_100%),linear-gradient(180deg,rgba(12,20,32,0.5)_0%,rgba(12,20,32,0.38)_4rem,rgba(12,20,32,0)_10rem)]" />
       </motion.div>
 
-      <div className="container-x relative pt-7 pb-8 text-coal lg:pt-28 lg:pb-24 lg:text-white">
-        <div className="lg:max-w-[36rem]">
+      <div className="container-x relative flex flex-col gap-6 pt-6 pb-8 text-coal lg:flex-1 lg:justify-between lg:gap-10 lg:pt-28 lg:pb-10 lg:text-white">
+        <div className="contents lg:block lg:max-w-[36rem]">
+          <div>
           <div aria-hidden className="mb-5 h-0.5 w-16 origin-left bg-gold motion-safe:animate-[line-in_1s_var(--ease-premium)_0.1s_both] lg:mb-6 lg:w-20 rtl:origin-right" />
           <p style={{ animationDelay: "0.10s" }} className="text-[0.95rem] font-semibold text-muted motion-safe:animate-float-in lg:text-white/90">
             {content.eyebrow}
@@ -50,7 +53,8 @@ export function Hero({ content, imageUrl, fleetHref, whatsappUrl }: Props) {
           <p style={{ animationDelay: "0.26s" }} className="motion-safe:animate-float-in mt-3 max-w-md text-base leading-relaxed text-muted lg:mt-5 lg:text-lg lg:text-white">
             {content.description}
           </p>
-          <div style={{ animationDelay: "0.34s" }} className="motion-safe:animate-float-in mt-6 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-8">
+          </div>
+          <div style={{ animationDelay: "0.34s" }} className="motion-safe:animate-float-in order-last flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-8">
             <a
               href={whatsappUrl}
               target="_blank"
@@ -66,6 +70,7 @@ export function Hero({ content, imageUrl, fleetHref, whatsappUrl }: Props) {
             </Link>
           </div>
         </div>
+        <SearchWidget />
       </div>
     </section>
   );

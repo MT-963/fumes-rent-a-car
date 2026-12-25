@@ -7,6 +7,7 @@ import type { VehicleView } from "@/lib/data/types";
 import type { ContentDictionary } from "@/lib/i18n/dictionaries/content-tr";
 import type { Locale } from "@/lib/i18n/config";
 import { fmt, formatPrice } from "@/lib/i18n/format";
+import { luggageText } from "@/lib/vehicles/luggage";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/icons/brand";
@@ -45,7 +46,7 @@ export function CompareView({ vehicles, locale, labels, t, compareMessage, whats
     [v.fuel, (c) => (c.fuelType ? labels.fuels[c.fuelType] : null)],
     [v.passengers, (c) => (c.passengerCapacity !== null ? fmt(v.passengersValue, { n: c.passengerCapacity }) : null)],
     [v.doors, (c) => c.doors?.toString() ?? null],
-    [v.luggage, (c) => (c.luggageCapacity !== null ? fmt(v.luggageValue, { n: c.luggageCapacity }) : null)],
+    [v.luggage, (c) => luggageText(c, v)],
     [v.airConditioning, (c) => yesNo(c.airConditioning)],
     [v.dailyPrice, (c) => (c.dailyPrice !== null ? formatPrice(c.dailyPrice, c.currency, locale) : null)],
     [t.equipment, (c) => c.features.join(", ") || null],

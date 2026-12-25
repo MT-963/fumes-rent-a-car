@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { matchVehicles } from "../src/lib/vehicles/match.ts";
 
-const car = (slug, o = {}) => ({ slug, category: null, transmission: "automatic", fuelType: "petrol", passengerCapacity: null, luggageCapacity: null, airConditioning: true, displayOrder: 0, ...o });
+const car = (slug, o = {}) => ({ slug, category: null, transmission: "automatic", fuelType: "petrol", passengerCapacity: null, luggageCapacity: null, bags: null, airConditioning: true, displayOrder: 0, ...o });
 const fleet = [
   car("duster", { category: "suv", passengerCapacity: 5, displayOrder: 1 }),
   car("sandero", { category: "crossover", passengerCapacity: 5, displayOrder: 2 }),
@@ -36,3 +36,11 @@ test("a chosen category wins and the others say they differ", () => {
 test("mountain family trip prefers the SUV with recorded seats", () => assert.equal(ask({ journey: "mountain", priority: "family" })[0].slug, "duster"));
 test("fuel economy explains the hybrid", () => assert.ok(find(ask({ priority: "economy" }), "c5").reasons.includes("hybrid")));
 test("same answers always give the same order", () => assert.deepEqual(ask({}), ask({})));
+
+test("recorded suitcases count for a car, or against it when there are more pieces", () => {
+  const cars = [car("big", { bags: { large: 4, small: 2 } }), car("little", { bags: { large: 1, small: 2 } })];
+  const [first, second] = matchVehicles(cars, { passengers: 2, luggage: 5, journey: "mixed", category: "", transmission: "", priority: "luggage" });
+  assert.equal(first.slug, "big");
+  assert.ok(first.reasons.includes("bags") && !first.warnings.includes("bags"));
+  assert.ok(second.warnings.includes("bags") && !second.reasons.includes("bags"));
+});
