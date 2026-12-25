@@ -13,7 +13,9 @@ from docx.shared import Mm, Pt, RGBColor
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-LOGO = ROOT.parent / "logo" / "fumes-logo-original.png"
+LOGOS = ROOT.parent / "logo"
+LOGO_ON_LIGHT = LOGOS / "FUMES-black.png"
+LOGO_ON_DARK = LOGOS / "FUMES-white.png"
 CONFIG = json.loads((ROOT / "config.json").read_text("utf8"))
 MIDNIGHT = (11, 11, 13)
 
@@ -24,7 +26,7 @@ def letterhead():
     s.page_width, s.page_height = Mm(210), Mm(297)
     s.left_margin = s.right_margin = Mm(20)
     s.top_margin, s.bottom_margin = Mm(48), Mm(30)
-    s.header_distance, s.footer_distance = Mm(14), Mm(12)
+    s.header_distance, s.footer_distance = Mm(17), Mm(12)
 
     normal = doc.styles["Normal"]
     normal.font.name = "Manrope"
@@ -40,12 +42,13 @@ def letterhead():
         lang.set(qn(key), value)
     normal.element.rPr.append(lang)
 
-    pic = s.header.paragraphs[0].add_run().add_picture(str(LOGO), width=Mm(38))
+    pic = s.header.paragraphs[0].add_run().add_picture(str(LOGO_ON_LIGHT), width=Mm(42))
     pic._inline.docPr.set("descr", "FUMES")
 
     p = s.footer.paragraphs[0]
     p.paragraph_format.space_after = Pt(0)
     p.style = doc.styles["Normal"]
+    p.paragraph_format.tab_stops.add_tab_stop(Mm(85), WD_TAB_ALIGNMENT.CENTER)
     p.paragraph_format.tab_stops.add_tab_stop(Mm(170), WD_TAB_ALIGNMENT.RIGHT)
     border = OxmlElement("w:pBdr")
     top = OxmlElement("w:top")
@@ -53,7 +56,11 @@ def letterhead():
         top.set(qn(f"w:{key}"), value)
     border.append(top)
     p._p.get_or_add_pPr().insert_element_before(border, "w:shd", "w:tabs", "w:spacing", "w:ind", "w:jc", "w:rPr")
-    for text, bold in (("FUMES RENT A CAR", True), (f"\tWhatsApp {CONFIG['whatsappDisplay']}", False)):
+    for text, bold in (
+        ("FUMES RENT A CAR", True),
+        (f"\tWhatsApp {CONFIG['whatsappDisplay']}", False),
+        (f"\t{CONFIG['siteDisplay']}", False),
+    ):
         run = p.add_run(text)
         run.font.size = Pt(8)
         run.bold = bold
@@ -65,7 +72,7 @@ def letterhead():
 
 def on_midnight(size, logo_width, name, centre=(0.5, 0.5)):
     canvas = Image.new("RGB", size, MIDNIGHT)
-    logo = Image.open(LOGO)
+    logo = Image.open(LOGO_ON_DARK).convert("RGBA")
     logo = logo.resize((logo_width, round(logo_width * logo.height / logo.width)), Image.LANCZOS)
     canvas.paste(logo, (round(size[0] * centre[0] - logo.width / 2), round(size[1] * centre[1] - logo.height / 2)), logo)
     canvas.save(ROOT / "whatsapp-business" / name)
@@ -82,12 +89,13 @@ def cover():
 
 
 def signature():
-    logo = Image.open(LOGO).resize((480, round(480 * 1536 / 2650)), Image.LANCZOS)
+    logo = Image.open(LOGO_ON_LIGHT).resize((480, round(480 * 325 / 1539)), Image.LANCZOS)
     logo.save(ROOT / "email-signature" / "fumes-logo.png")
     number, shown = CONFIG["whatsappNumber"], CONFIG["whatsappDisplay"]
     site = CONFIG["siteUrl"]
+    display = CONFIG.get("siteDisplay") or (site or "").removeprefix("https://")
     site_row = (
-        f'<br><a href="{site}" style="color:#0b0b0d;text-decoration:none">{site.split("//")[1]}</a>' if site else ""
+        f'<br><a href="{site}" style="color:#0b0b0d;text-decoration:none">{display}</a>' if site else ""
     )
     font = "font-family:Manrope,'Segoe UI',Arial,sans-serif;color:#0b0b0d"
     html = f"""<!doctype html>
@@ -97,7 +105,7 @@ def signature():
 <body style="margin:24px;background:#fff">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">
   <tr>
-    <td style="padding:0 24px 0 0;vertical-align:middle"><img src="fumes-logo.png" width="160" height="93" alt="FUMES RENT A CAR" style="display:block;border:0"></td>
+    <td style="padding:0 24px 0 0;vertical-align:middle"><img src="fumes-logo.png" width="160" height="34" alt="FUMES RENT A CAR" style="display:block;border:0"></td>
     <td style="padding:0 0 0 24px;border-left:2px solid #c6a46a;vertical-align:middle;{font};font-size:13px;line-height:20px">
       <strong style="font-size:15px;line-height:22px">Ad Soyad</strong><br>
       Görev<br>

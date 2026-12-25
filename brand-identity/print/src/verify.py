@@ -3,7 +3,7 @@
 - every QR code on every page of out/cmyk (or out/rgb) opens the right address,
   read by two different decoders, also when small, blurred and photographed at an angle
 - finished size and bleed boxes, embedded fonts, CMYK-only colour
-- the logo inside the RGB PDFs matches the original pixel for pixel (see-through edges: within one level)
+- the logo inside the RGB PDFs is one of the two original files, pixel for pixel
 
 Needs: pip install opencv-python-headless zxing-cpp pypdf pillow, and poppler (pdftoppm)
 """
@@ -96,9 +96,19 @@ def phone_photo(img, box):
     return np.clip(shot * 0.75 + 25 + noise, 0, 255).astype(np.uint8)
 
 
+def check_logo(seen):
+    """The PDF must hold one of the two logo files unchanged: same shape, pure white or pure black."""
+    for name, level in (("FUMES-white", 255), ("FUMES-black", 0)):
+        original = np.asarray(Image.open(ROOT.parent / "logo" / f"{name}.png").convert("RGBA"))
+        solid = original[..., 3] == 255
+        if np.array_equal(seen[..., 3], original[..., 3]) and (seen[solid][:, :3] == level).all():
+            return []
+    return ["logo differs from the original files"]
+
+
 def check(pdf):
     pdf = Path(pdf)
-    problems, codes = [], 0
+    problems, codes, logos = [], 0, 0
     reader = PdfReader(pdf)
     for i, page in enumerate(reader.pages):
         trim, media = page.trimbox, page.mediabox
@@ -141,21 +151,13 @@ def check(pdf):
             if want not in read_zxing(phone_photo(img, (min(xs), min(ys), max(xs), max(ys)))):
                 problems.append(f"page {i + 1}: not readable in a simulated phone photo")
     if "rgb" in pdf.parts:
-        original = np.asarray(Image.open(ROOT.parent / "logo" / "fumes-logo-original.png"))
-        seen = np.zeros(1)
-        for page in reader.pages:
+        for i, page in enumerate(reader.pages):
             for image in page.images:
-                if image.image.size == (2650, 1536):
-                    seen = np.asarray(image.image.convert("RGBA"))
-        visible = original[..., 3] > 0
-        if seen.shape != original.shape:
-            problems.append("original logo not found")
-        else:
-            # PDF stores see-through edge pixels with their colour rounded, which shifts them by at most one level.
-            shift = np.abs(seen[..., :3].astype(int) - original[..., :3]).max(axis=2) * (original[..., 3] / 255)
-            solid = original[..., 3] == 255
-            if not np.array_equal(seen[..., 3], original[..., 3]) or shift[solid].max() > 0 or shift[visible].max() > 1:
-                problems.append("logo pixels differ from the original")
+                if image.image.size == (1539, 325):
+                    logos += 1
+                    problems += [f"page {i + 1}: {p}" for p in check_logo(np.asarray(image.image.convert("RGBA")))]
+        if not logos:
+            problems.append("logo not found")
     return pdf.parent.name + "/" + pdf.name, codes, problems
 
 

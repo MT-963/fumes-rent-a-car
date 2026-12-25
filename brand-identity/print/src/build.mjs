@@ -59,9 +59,55 @@ async function setBoxes(file, p, plainBlack = false) {
   writeFileSync(file, await pdf.save());
 }
 
+/** Image bytes with the PNG row filters undone (pdf-lib only unzips). */
+function imageBytes(obj) {
+  const raw = decodePDFRawStream(obj).decode();
+  const row = obj.dict.lookup(PDFName.of("Width")).asNumber() * 4;
+  if (raw.length % (row + 1) !== 0) return raw;
+  const out = new Uint8Array((raw.length / (row + 1)) * row);
+  for (let y = 0; y * (row + 1) < raw.length; y++) {
+    const filter = raw[y * (row + 1)];
+    for (let x = 0; x < row; x++) {
+      const i = y * row + x;
+      const left = x >= 4 ? out[i - 4] : 0;
+      const up = y ? out[i - row] : 0;
+      const corner = x >= 4 && y ? out[i - row - 4] : 0;
+      let add = 0;
+      if (filter === 1) add = left;
+      else if (filter === 2) add = up;
+      else if (filter === 3) add = (left + up) >> 1;
+      else if (filter === 4) {
+        const [l, u, c] = [left, up, corner].map((v) => Math.abs(left + up - corner - v));
+        add = l <= u && l <= c ? left : u <= c ? up : corner;
+      }
+      out[i] = raw[y * (row + 1) + 1 + x] + add;
+    }
+  }
+  return out;
+}
+
+function isSolidBlackImage(obj) {
+  if (!(obj instanceof PDFRawStream) || !obj.dict.has(PDFName.of("SMask"))) return false;
+  if (obj.dict.get(PDFName.of("Filter")) !== PDFName.of("FlateDecode")) return false;
+  const data = imageBytes(obj);
+  const black = RICH_BLACK.split(" ").map((v) => Math.round(v * 255));
+  return data.length % 4 === 0 && data.every((v, i) => Math.abs(v - black[i % 4]) <= 2);
+}
+
 /** Turns the four-colour mix that stands for #000 into 100% K, in every page and form stream. */
 function inkToPlainBlack(pdf) {
   for (const [ref, obj] of pdf.context.enumerateIndirectObjects()) {
+    if (isSolidBlackImage(obj)) {
+      // The black logo: its shape is in the transparency mask, so one black pixel of K carries the colour.
+      const mask = obj.dict.get(PDFName.of("SMask"));
+      pdf.context.assign(
+        ref,
+        pdf.context.flateStream(new Uint8Array([0]), {
+          Type: "XObject", Subtype: "Image", Width: 1, Height: 1, ColorSpace: "DeviceGray", BitsPerComponent: 8, SMask: mask,
+        }),
+      );
+      continue;
+    }
     if (!(obj instanceof PDFRawStream) || obj.dict.has(PDFName.of("Width")) || obj.dict.has(PDFName.of("Length1"))) continue;
     let text;
     try {
@@ -92,11 +138,11 @@ const findOverflow = () => {
       r.selectNodeContents(walker.currentNode);
       boxes.push([walker.currentNode.data.trim(), r.getBoundingClientRect()]);
     }
-    // Logo clear space is 26% of its height; the car and the codes stay out of it, and codes off the car.
+    // Logo clear space is the height of its lettering; the car and the codes stay out of it, and codes off the car.
     const cars = [...trim.querySelectorAll(".carbox")].map((e) => e.getBoundingClientRect());
     for (const e of trim.querySelectorAll(".logo, .qr")) {
       const b = e.getBoundingClientRect();
-      const clear = e.classList.contains("logo") ? b.height * 0.26 : 0;
+      const clear = e.classList.contains("logo") ? b.height : 0;
       for (const c of cars) {
         if (b.left - clear < c.right && c.left < b.right + clear && b.top - clear < c.bottom && c.top < b.bottom + clear) {
           bad.push(`${e.className} too close to the car`);

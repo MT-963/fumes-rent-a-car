@@ -17,9 +17,9 @@ Everything FUMES prints, built from one set of sources. It is separate from the 
 
 ## Website address
 
-The codes use `siteUrl` in `config.json`, now `https://fumes-rent-a-car.vercel.app`. Printed codes stop working if that address is dropped, so keep it active even after moving to an own domain. To change it:
+The codes open `siteUrl` from `config.json`, `https://fumescarrental.com`. The printed text is `siteDisplay`, `www.fumescarrental.com`, which redirects to the same site. Printed codes stop working if the domain lapses, so keep it renewed. To change it:
 
-1. Edit `siteUrl` in `config.json`.
+1. Edit `siteUrl` and `siteDisplay` in `config.json`.
 2. Run:
 
    ```bash
@@ -49,5 +49,7 @@ Add people to `config.json` and rebuild. Each gets a `kartvizit-<name>.pdf`.
 ## Checks
 
 `python3 src/verify.py` reads every QR code from the finished PDFs with two decoders and in a simulated phone photo, and checks bleed, fonts, ink and that the logo is unchanged.
+
+The logo is `../logo/FUMES-white.png` on dark and photo backgrounds and `../logo/FUMES-black.png` on light ones, used exactly as supplied.
 
 `python3 src/mockups.py` renders the mockups with Blender (`pip install bpy`).
