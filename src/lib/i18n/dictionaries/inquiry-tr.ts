@@ -81,7 +81,7 @@ const inquiry: InquiryDictionary = {
   },
   capacity: "{vehicle} {seats} kişiliktir, siz {people} kişisiniz. Başka bir araç seçebilir veya bize WhatsApp'tan danışabilirsiniz.",
   capacityBags: "{vehicle} aracının bagajı {large} büyük ve {small} küçük valiz alır. Daha fazla valiz için başka bir araç seçebilir veya bize danışabilirsiniz.",
-  included: ["Tüm araçlarımız otomatik vitestir", "Kuzey Türkiye hizmet bölgemizde sınırsız kilometre", "Kış aylarında kış lastiği"],
+  included: ["Tüm araçlarımız otomatik vitestir", "Karadeniz Bölgesi'nde sınırsız kilometre", "Kış aylarında kış lastiği"],
   conditions: ["Araçlar toprak ve stabilize yollarda kullanılamaz", "Kar zinciri verilmez", "Farklı havalimanında iade, uygunluğa göre ek ücretle yapılır"],
   message: {
     greeting: "Merhaba FUMES Rent a Car,", intro: "Aşağıdaki araç için müsaitlik ve fiyat bilgisi almak istiyorum.", vehicle: "Araç", pickup: "Teslim Alma", dropoff: "İade",
