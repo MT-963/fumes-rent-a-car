@@ -408,7 +408,7 @@ export const defaultSettings: SiteSettings = {
     ogImagePath: null,
   },
   analytics: { enabled: false },
-  inquiry: { disabledServices: [] },
+  inquiry: { disabledServices: [], luggage: {} },
 };
 
 /** The four initial vehicles. Only identity fields — no invented specs. */

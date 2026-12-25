@@ -43,7 +43,6 @@ const inquiry: InquiryDictionary = {
   services: {
     additional_driver: { title: "Additional driver", text: "If a second person will drive the car. Extra charge." },
     child_seat: { title: "Child seat", text: "Tell us the age, height and weight and we will prepare the right seat. Extra charge." },
-    baby_seat: { title: "Baby seat", text: "A request for an infant carrier. To be confirmed." },
     hotel_delivery: { title: "Hotel delivery", text: "We bring the car to your hotel. The charge depends on the distance." },
     hotel_collection: { title: "Hotel collection", text: "We collect the car from your hotel at the end. The charge depends on the distance." },
     different_return: { title: "Different return location", text: "Leave the car somewhere other than where you collected it. Extra charge, to be confirmed." },
@@ -55,13 +54,14 @@ const inquiry: InquiryDictionary = {
     notes: "Your notes", notesPlaceholder: "Any additional information or special requests?",
   },
   capacity: "The {vehicle} seats {seats} and there are {people} of you. Choose another car, or ask us on WhatsApp.",
+  capacityBags: "Luggage space in the {vehicle}: {large} large and {small} small suitcases. For more, choose another car or ask us on WhatsApp.",
   included: ["All our cars are automatic", "Unlimited mileage within our Northern Türkiye service area", "Winter tyres in the winter months"],
   conditions: ["The cars may not be driven on unpaved or gravel roads", "Snow chains are not provided", "Return to a different airport costs extra and depends on availability"],
   message: {
     greeting: "Hello FUMES Rent a Car,", intro: "I would like to ask about the availability and price of the following car.", vehicle: "Vehicle", pickup: "Pickup", dropoff: "Return",
     trip: "Travel Details", extras: "Additional Requests", notes: "Notes", adults: "Adults", kids: "Children", bags: "Suitcases",
     hotel: "Hotel", hotelUndecided: "Hotel (not chosen yet)", city: "City / district", address: "Address", differentAirport: "Return to a different airport", differentPlace: "Return to a different location",
-    child_seat: { one: "{n} child seat", other: "{n} child seats" }, baby_seat: { one: "{n} baby seat", other: "{n} baby seats" },
+    child_seat: { one: "{n} child seat", other: "{n} child seats" },
     closing: "Could you please confirm whether the car is available and send me the total price, including all charges and requested extras?", thanks: "Thank you.", comma: ", ",
   },
 };

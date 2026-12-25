@@ -32,14 +32,14 @@ export function serviceLines(s: InquiryState, services: ServiceDefinition[], t: 
   return services.flatMap((def) => {
     const n = serviceQuantity(s, def);
     if (!n) return [];
-    if (def.id === "child_seat" || def.id === "baby_seat") {
+    if (def.id === "child_seat") {
       const label = countLabel(n, t.message[def.id], locale);
-      const details = def.id === "child_seat" ? s.children.slice(0, n).map((c, i) => {
+      const details = s.children.slice(0, n).map((c, i) => {
         const parts = [
           c.age && `${t.child.age}: ${c.age}`, c.height && `${t.child.height}: ${c.height} ${t.child.cm}`, c.weight && `${t.child.weight}: ${c.weight} ${t.child.kg}`,
         ].filter(Boolean);
         return parts.length ? `   ${t.child.title.replace("{n}", String(i + 1))}: ${parts.join(t.message.comma)}` : "";
-      }).filter(Boolean) : [];
+      }).filter(Boolean);
       return [[label, ...details].join("\n")];
     }
     if (def.id === "different_return") return [isAirport(s.pickup.type) && isAirport(s.dropoff.type) ? t.message.differentAirport : t.message.differentPlace];

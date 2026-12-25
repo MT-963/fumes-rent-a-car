@@ -38,7 +38,10 @@ export type VehicleView = {
   fuelType: FuelType | null;
   passengerCapacity: number | null;
   doors: number | null;
+  /** Litres. */
   luggageCapacity: number | null;
+  /** Suitcases that fit, from the rental request settings. */
+  bags: { large: number; small: number } | null;
   airConditioning: boolean | null;
   /** Only set when the admin enabled "show price" and a price exists. */
   dailyPrice: number | null;

@@ -239,6 +239,11 @@ const cases = [
     for (let i = 0; i < 6; i++) await plus.click();
     await v.page.locator("[data-capacity]").waitFor();
     has(await v.message(), "Yetişkin sayısı: 6");
+    const bag = v.page.getByRole("button", { name: `Artır: ${tr.travel.bags}` });
+    for (let i = 0; i < 6; i++) await bag.click();
+    assert.equal(await v.page.locator("[data-capacity-bags]").count(), 0, "the Duster takes 6 suitcases");
+    await bag.click();
+    has(await v.page.locator("[data-capacity-bags]").innerText(), "4 büyük ve 2 küçük");
   }],
   ["place typed by the customer", async () => {
     const v = await visitor("tr");
@@ -388,13 +393,21 @@ if (process.env.ADMIN_EMAIL) cases.push(["15 16 a new car joins the request, an 
     has(await v.message(), "Renault Duster", "7 days");
     // Switch a service off, look, and switch it on again.
     await admin.goto(`${BASE}/admin/settings`);
-    const toggle = async () => { await admin.click("#service-baby_seat"); await admin.locator("#inquiry button").last().click(); await saved(); await admin.waitForTimeout(1500); };
+    const toggle = async () => { await admin.click("#service-airport_meeting"); await admin.locator("#inquiry button").last().click(); await saved(); await admin.waitForTimeout(1500); };
     await toggle();
-    const seen = async (n) => { for (let i = 0; i < 20; i++) { await v.page.reload(); await v.page.waitForTimeout(400); await v.select("renault-duster"); if ((await v.service("baby_seat").count()) === n) return; await v.page.waitForTimeout(300); } assert.fail(`baby seat: expected ${n}`); };
+    const seen = async (n) => { for (let i = 0; i < 20; i++) { await v.page.reload(); await v.page.waitForTimeout(400); await v.select("renault-duster"); if ((await v.service("airport_meeting").count()) === n) return; await v.page.waitForTimeout(300); } assert.fail(`airport meeting: expected ${n}`); };
     await seen(0);
     if (SHOTS) await admin.locator("#inquiry").screenshot({ path: `${SHOTS}/admin-services.png` });
     await toggle();
     await seen(1);
+    // Suitcases per car, changed and put back.
+    const bags = async (n) => { await admin.reload(); await admin.fill("#bags-hyundai-bayon-large", n); await admin.locator("#inquiry button").last().click(); await saved(); };
+    try {
+      await bags("3");
+      const text = "{large} large + {small} small suitcases".replace("{large}", "3").replace("{small}", "2");
+      for (let i = 0; i < 20 && !(await v.page.goto(`${BASE}/en/vehicles/hyundai-bayon`), await v.page.getByText(text).count()); i++) await v.page.waitForTimeout(500);
+      assert.ok(await v.page.getByText(text).count(), text);
+    } finally { await bags("1"); }
   } finally {
     await admin.goto(`${BASE}/admin/vehicles?q=E2E`);
     await admin.getByRole("button", { name: /^(Sil|Delete|حذف)/ }).first().click();

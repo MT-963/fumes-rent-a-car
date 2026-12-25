@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useId, useRef, useState, type ReactNode } from "react";
-import { Armchair, Baby, Check, CircleAlert, Copy, Hotel, Luggage, PlaneLanding, RotateCcw, Route, UserPlus, type LucideIcon } from "lucide-react";
+import { Armchair, Check, CircleAlert, Copy, Hotel, Luggage, PlaneLanding, RotateCcw, Route, UserPlus, type LucideIcon } from "lucide-react";
 import { formatDay, formatDuration, istanbulNow } from "@/lib/inquiry/dates";
 import { buildInquiryMessage, placeName, serviceLines } from "@/lib/inquiry/message";
 import { isAirport, LIMITS, rentalMinutes, returnPlace, serviceQuantity, serviceVisible, setServiceQuantity, validateRental } from "@/lib/inquiry/state";
@@ -17,7 +17,7 @@ import { Dialog } from "./dialog";
 import { focusFirstError, RentalFields } from "./rental-fields";
 import { useChosenVehicle, useInquiryConfig } from "./provider";
 
-const ICONS: Record<ServiceDefinition["icon"], LucideIcon> = { "user-plus": UserPlus, child: Armchair, baby: Baby, hotel: Hotel, luggage: Luggage, route: Route, plane: PlaneLanding };
+const ICONS: Record<ServiceDefinition["icon"], LucideIcon> = { "user-plus": UserPlus, child: Armchair, hotel: Hotel, luggage: Luggage, route: Route, plane: PlaneLanding };
 
 /** The whole request on one page: car, rental details, services, travel details and the WhatsApp message. */
 export function InquiryPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -67,6 +67,8 @@ function PanelContent({ onClose }: { onClose: () => void }) {
   const back = returnPlace(s);
   const people = s.adults + s.kids;
   const tooMany = !!vehicle?.seats && people > vehicle.seats;
+  const bagsKnown = vehicle?.bags ?? null;
+  const tooManyBags = !!bagsKnown && s.bags > bagsKnown.large + bagsKnown.small;
   const message = vehicle ? buildInquiryMessage({ state: s, vehicleName: vehicle.name, services, t, locale }) : "";
   const extras = serviceLines(s, services, t, locale).map((x) => x.split("\n")[0]);
   const airport = isAirport(s.pickup.type) || isAirport(back.type);
@@ -241,11 +243,12 @@ function PanelContent({ onClose }: { onClose: () => void }) {
                 </div>
               ))}
             </div>
-            {tooMany && (
+            {vehicle && (tooMany || tooManyBags) && (
               <div role="status" data-capacity className="mt-4 flex gap-3 rounded-xs border border-gold bg-gold/10 p-4 text-sm leading-relaxed">
                 <CircleAlert aria-hidden className="mt-0.5 size-5 shrink-0 stroke-[1.5]" />
                 <div>
-                  <p>{t.capacity.replace("{vehicle}", vehicle.name).replace("{seats}", String(vehicle.seats)).replace("{people}", String(people))}</p>
+                  {tooMany && <p>{t.capacity.replace("{vehicle}", vehicle.name).replace("{seats}", String(vehicle.seats)).replace("{people}", String(people))}</p>}
+                  {tooManyBags && <p data-capacity-bags>{t.capacityBags.replace("{vehicle}", vehicle.name).replace("{large}", String(bagsKnown.large)).replace("{small}", String(bagsKnown.small))}</p>}
                   {vehicles.length > 1 && <button type="button" className={cn(linkButton, "mt-0 -mb-2.5")} onClick={() => { setChoosing(true); root.current?.querySelector("[data-section=vehicle]")?.scrollIntoView(); }}>{t.panel.changeVehicle}</button>}
                 </div>
               </div>

@@ -20,9 +20,10 @@ export type InquiryDictionary = {
   child: Record<"title" | "note" | "age" | "height" | "weight" | "cm" | "kg", string>;
   travel: Record<"name" | "adults" | "kids" | "bags" | "flight" | "flightPlaceholder" | "notes" | "notesPlaceholder", string>;
   capacity: string;
+  capacityBags: string;
   included: string[];
   conditions: string[];
-  message: Record<"greeting" | "intro" | "vehicle" | "pickup" | "dropoff" | "trip" | "extras" | "notes" | "adults" | "kids" | "bags" | "hotel" | "hotelUndecided" | "city" | "address" | "differentAirport" | "differentPlace" | "closing" | "thanks" | "comma", string> & { child_seat: CountForms; baby_seat: CountForms };
+  message: Record<"greeting" | "intro" | "vehicle" | "pickup" | "dropoff" | "trip" | "extras" | "notes" | "adults" | "kids" | "bags" | "hotel" | "hotelUndecided" | "city" | "address" | "differentAirport" | "differentPlace" | "closing" | "thanks" | "comma", string> & { child_seat: CountForms };
 };
 
 const inquiry: InquiryDictionary = {
@@ -68,7 +69,6 @@ const inquiry: InquiryDictionary = {
   services: {
     additional_driver: { title: "Ek sürücü", text: "Aracı ikinci bir kişi de kullanacaksa. Ek ücrete tabidir." },
     child_seat: { title: "Çocuk koltuğu", text: "Yaş, boy ve kiloyu yazarsanız doğru koltuğu hazırlarız. Ek ücrete tabidir." },
-    baby_seat: { title: "Bebek koltuğu", text: "Bebekler için ana kucağı talebi. Teyit gerektirir." },
     hotel_delivery: { title: "Otele araç teslimi", text: "Aracı konakladığınız otele getiririz. Ücret uzaklığa göre belirlenir." },
     hotel_collection: { title: "Aracın otelden alınması", text: "Kiralama bitince aracı otelinizden alırız. Ücret uzaklığa göre belirlenir." },
     different_return: { title: "Farklı yerde iade", text: "Aracı aldığınız yerden başka bir yerde bırakın. Ek ücrete ve teyide tabidir." },
@@ -80,13 +80,14 @@ const inquiry: InquiryDictionary = {
     notes: "Notlarınız", notesPlaceholder: "Eklemek istediğiniz bir not veya özel bir talebiniz var mı?",
   },
   capacity: "{vehicle} {seats} kişiliktir, siz {people} kişisiniz. Başka bir araç seçebilir veya bize WhatsApp'tan danışabilirsiniz.",
+  capacityBags: "{vehicle} aracının bagajı {large} büyük ve {small} küçük valiz alır. Daha fazla valiz için başka bir araç seçebilir veya bize danışabilirsiniz.",
   included: ["Tüm araçlarımız otomatik vitestir", "Kuzey Türkiye hizmet bölgemizde sınırsız kilometre", "Kış aylarında kış lastiği"],
   conditions: ["Araçlar toprak ve stabilize yollarda kullanılamaz", "Kar zinciri verilmez", "Farklı havalimanında iade, uygunluğa göre ek ücretle yapılır"],
   message: {
     greeting: "Merhaba FUMES Rent a Car,", intro: "Aşağıdaki araç için müsaitlik ve fiyat bilgisi almak istiyorum.", vehicle: "Araç", pickup: "Teslim Alma", dropoff: "İade",
     trip: "Yolculuk Bilgileri", extras: "Ek Talepler", notes: "Notlar", adults: "Yetişkin sayısı", kids: "Çocuk sayısı", bags: "Valiz sayısı",
     hotel: "Otel", hotelUndecided: "Otel (henüz belli değil)", city: "Şehir / ilçe", address: "Adres", differentAirport: "Farklı havalimanında iade", differentPlace: "Farklı yerde iade",
-    child_seat: { other: "{n} çocuk koltuğu" }, baby_seat: { other: "{n} bebek koltuğu" },
+    child_seat: { other: "{n} çocuk koltuğu" },
     closing: "Tüm ek hizmetler ve ücretler dahil toplam fiyatı ve aracın müsaitlik durumunu paylaşabilir misiniz?", thanks: "Teşekkürler.", comma: ", ",
   },
 };

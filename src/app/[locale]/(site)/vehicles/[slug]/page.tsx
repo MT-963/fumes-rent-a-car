@@ -5,6 +5,7 @@ import { ArrowLeft, Check } from "lucide-react";
 import { isLocale, localeMeta } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n";
 import { fmt, formatPrice } from "@/lib/i18n/format";
+import { luggageText } from "@/lib/vehicles/luggage";
 import { getActiveVehicleSlugs, getCategoryNames, getSiteSettings, getVehicleBySlug, getVehicles } from "@/lib/data/public";
 import { buildMetadata, getSiteUrl, jsonLd } from "@/lib/seo";
 import { buildWhatsAppUrl, vehicleWhatsAppMessage } from "@/lib/whatsapp";
@@ -87,7 +88,7 @@ export default async function VehicleDetailPage({ params }: PageProps<"/[locale]
     vehicle.fuelType && { label: t.fuel, value: dict.fuels[vehicle.fuelType] },
     vehicle.passengerCapacity != null && { label: t.passengers, value: fmt(t.passengersValue, { n: vehicle.passengerCapacity }) },
     vehicle.doors != null && { label: t.doors, value: String(vehicle.doors) },
-    vehicle.luggageCapacity != null && { label: t.luggage, value: fmt(t.luggageValue, { n: vehicle.luggageCapacity }) },
+    luggageText(vehicle, t) && { label: t.luggage, value: luggageText(vehicle, t)! },
     vehicle.airConditioning != null && { label: t.airConditioning, value: vehicle.airConditioning ? t.yes : t.no },
   ].filter(Boolean) as { label: string; value: string; ltr?: boolean }[];
 

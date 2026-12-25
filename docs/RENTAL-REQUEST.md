@@ -27,6 +27,14 @@ for any dates.
 - **Price:** only through `verifiedPrice`, and only an amount the company has
   confirmed. Without it no price is shown.
 
+## Suitcases per car
+
+Admin panel, Settings, "Rental request services", below the switches: large and
+small suitcases for each car. The number appears on the cards, the car page, the
+comparison and the request, and the request says so when the customer has more.
+A car left empty shows nothing. The first confirmed numbers are in
+`supabase/update-2026-12-25-luggage-seats.sql`.
+
 ## Privacy
 
 The request lives in `sessionStorage` of the customer's tab for at most twelve

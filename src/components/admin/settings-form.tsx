@@ -14,7 +14,7 @@ import { Card, Field, Input, Select, Textarea, Toggle } from "./ui";
 import { activeServices } from "@/lib/inquiry/services";
 import { actionErrorMessage, fmt, useAdmin } from "./admin-context";
 
-export function SettingsForm({ settings, serviceNames }: { settings: SiteSettings; serviceNames: Record<string, string> }) {
+export function SettingsForm({ settings, serviceNames, cars }: { settings: SiteSettings; serviceNames: Record<string, string>; cars: { slug: string; name: string }[] }) {
   const { t } = useAdmin();
   const router = useRouter();
   const [s, setS] = useState<SiteSettings>(settings);
@@ -24,6 +24,14 @@ export function SettingsForm({ settings, serviceNames }: { settings: SiteSetting
 
   const patch = <K extends SettingKey>(key: K, value: Partial<SiteSettings[K]>) =>
     setS((prev) => ({ ...prev, [key]: { ...prev[key], ...value } }));
+
+  /** Both fields empty removes the car, so the website says nothing about its luggage space. */
+  const setBags = (slug: string, size: "large" | "small", value: string) => {
+    const digits = value.replace(/\D/g, "").slice(0, 2);
+    const { [slug]: old, ...others } = s.inquiry.luggage;
+    const next = { large: old?.large ?? 0, small: old?.small ?? 0, [size]: Math.min(20, Number(digits)) };
+    patch("inquiry", { luggage: next.large || next.small ? { ...others, [slug]: next } : others });
+  };
 
   const save = (key: SettingKey, value = s[key]) => {
     setSaving(key);
@@ -125,6 +133,26 @@ export function SettingsForm({ settings, serviceNames }: { settings: SiteSetting
             <Toggle key={x.id} id={`service-${x.id}`} label={serviceNames[x.id]} checked={!s.inquiry.disabledServices.includes(x.id)}
               onChange={(on) => patch("inquiry", { disabledServices: on ? s.inquiry.disabledServices.filter((y) => y !== x.id) : [...s.inquiry.disabledServices, x.id] })} />
           ))}
+          {cars.length > 0 && (
+            <fieldset className="border-t border-ivory/8 pt-5">
+              <legend className="sr-only">{t.settings.bags}</legend>
+              <p className="text-sm font-medium" aria-hidden>{t.settings.bags}</p>
+              <p className="mt-1 text-xs text-steel">{t.settings.bagsHint}</p>
+              <ul className="mt-4 space-y-3">
+                {cars.map((c) => (
+                  <li key={c.slug} className="flex flex-wrap items-end justify-between gap-3">
+                    <span className="min-w-40 flex-1 pb-2.5 text-sm"><bdi>{c.name}</bdi></span>
+                    {(["large", "small"] as const).map((size) => (
+                      <label key={size} className="w-20 text-xs text-steel">{size === "large" ? t.settings.bagsLarge : t.settings.bagsSmall}
+                        <Input id={`bags-${c.slug}-${size}`} inputMode="numeric" className="mt-1" aria-label={`${c.name}: ${size === "large" ? t.settings.bagsLarge : t.settings.bagsSmall}`}
+                          value={s.inquiry.luggage[c.slug] ? String(s.inquiry.luggage[c.slug][size]) : ""} onChange={(e) => setBags(c.slug, size, e.target.value)} />
+                      </label>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            </fieldset>
+          )}
         </div>
         {saveBar("inquiry")}
       </Card>

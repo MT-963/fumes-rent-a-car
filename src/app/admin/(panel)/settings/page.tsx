@@ -13,6 +13,7 @@ export default async function SettingsPage() {
   const { t, locale } = await getAdminDictionary();
   const { data, error } = await supabase.from("site_settings").select("setting_key, setting_value");
   if (error) throw new Error(error.message);
+  const { data: cars } = await supabase.from("vehicles").select("slug, brand, model").order("display_order");
   const settings: SiteSettings = structuredClone(defaultSettings);
   for (const row of data ?? []) {
     const key = row.setting_key as keyof SiteSettings;
@@ -24,7 +25,7 @@ export default async function SettingsPage() {
   return (
     <>
       <PageHeader title={t.settings.title} subtitle={t.settings.subtitle} />
-      <SettingsForm settings={settings} serviceNames={serviceNames} />
+      <SettingsForm settings={settings} serviceNames={serviceNames} cars={(cars ?? []).map((c) => ({ slug: c.slug, name: `${c.brand} ${c.model}` }))} />
     </>
   );
 }

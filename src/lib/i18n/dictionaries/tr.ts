@@ -32,6 +32,7 @@ const tr = {
     doors: "Kapı",
     luggage: "Bagaj hacmi",
     luggageValue: "{n} L",
+    bagsValue: "{large} büyük + {small} küçük valiz",
     airConditioning: "Klima",
     yes: "Var",
     no: "Yok",

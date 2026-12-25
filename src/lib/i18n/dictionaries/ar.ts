@@ -35,6 +35,7 @@ const ar: Dictionary = {
     doors: "الأبواب",
     luggage: "سعة الأمتعة",
     luggageValue: "{n} لتر",
+    bagsValue: "حقائب ({large} كبيرة + {small} صغيرة)",
     airConditioning: "مكيف الهواء",
     yes: "متوفر",
     no: "غير متوفر",

@@ -8,13 +8,13 @@
  * - Every service is a request that the company confirms on WhatsApp.
  */
 export const SERVICE_IDS = [
-  "additional_driver", "child_seat", "baby_seat", "hotel_delivery", "hotel_collection", "different_return", "airport_meeting",
+  "additional_driver", "child_seat", "hotel_delivery", "hotel_collection", "different_return", "airport_meeting",
 ] as const;
 export type ServiceId = (typeof SERVICE_IDS)[number];
 
 export type ServiceDefinition = {
   id: ServiceId;
-  icon: "user-plus" | "child" | "baby" | "hotel" | "luggage" | "route" | "plane";
+  icon: "user-plus" | "child" | "hotel" | "luggage" | "route" | "plane";
   enabled: boolean;
   order: number;
   /** More than one can be asked for, up to this number. */
@@ -32,11 +32,10 @@ export type ServiceDefinition = {
 export const SERVICES: ServiceDefinition[] = [
   { id: "additional_driver", icon: "user-plus", enabled: true, order: 1, requestOnly: true },
   { id: "child_seat", icon: "child", enabled: true, order: 2, maxQuantity: 4, requestOnly: true },
-  { id: "baby_seat", icon: "baby", enabled: true, order: 3, maxQuantity: 2, requestOnly: true },
-  { id: "hotel_delivery", icon: "hotel", enabled: true, order: 4, follows: "pickup_hotel", requestOnly: true },
-  { id: "hotel_collection", icon: "luggage", enabled: true, order: 5, follows: "return_hotel", requestOnly: true },
-  { id: "different_return", icon: "route", enabled: true, order: 6, follows: "different_return", requestOnly: true },
-  { id: "airport_meeting", icon: "plane", enabled: true, order: 7, visibleWhen: "airport_pickup", requestOnly: true },
+  { id: "hotel_delivery", icon: "hotel", enabled: true, order: 3, follows: "pickup_hotel", requestOnly: true },
+  { id: "hotel_collection", icon: "luggage", enabled: true, order: 4, follows: "return_hotel", requestOnly: true },
+  { id: "different_return", icon: "route", enabled: true, order: 5, follows: "different_return", requestOnly: true },
+  { id: "airport_meeting", icon: "plane", enabled: true, order: 6, visibleWhen: "airport_pickup", requestOnly: true },
 ];
 
 /** Services on offer, in order. `disabled` comes from the admin settings. */

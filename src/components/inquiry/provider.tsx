@@ -14,6 +14,7 @@ export type InquiryVehicle = {
   /** Recorded specifications, already translated. */
   specs: string[];
   seats: number | null;
+  bags: { large: number; small: number } | null;
 };
 
 type Config = { locale: Locale; t: InquiryDictionary; vehicles: InquiryVehicle[]; services: ServiceDefinition[]; whatsappNumber: string };

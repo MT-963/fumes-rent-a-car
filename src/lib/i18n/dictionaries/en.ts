@@ -35,6 +35,7 @@ const en: Dictionary = {
     doors: "Doors",
     luggage: "Luggage capacity",
     luggageValue: "{n} L",
+    bagsValue: "{large} large + {small} small suitcases",
     airConditioning: "Air conditioning",
     yes: "Yes",
     no: "No",
