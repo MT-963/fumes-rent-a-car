@@ -195,6 +195,8 @@ npm run test:e2e
 `npm run test:content` does the same for the content features and the database
 rules. It also needs `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, and refuses
 to run against a remote database. `npm run test:match` checks Find my car.
+`npm run test:inquiry` and `npm run test:inquiry:e2e` check the rental request
+(see [docs/RENTAL-REQUEST.md](docs/RENTAL-REQUEST.md)).
 
 ## 9. Before going live
 

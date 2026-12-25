@@ -16,7 +16,9 @@
     "content:build": "node scripts/build-content.mjs",
     "test:e2e": "node tests/e2e.mjs",
     "test:content": "node tests/cms.mjs",
-    "test:match": "node --experimental-strip-types tests/match.test.mjs"
+    "test:match": "node --experimental-strip-types tests/match.test.mjs",
+    "test:inquiry": "node --experimental-strip-types tests/inquiry.test.mjs",
+    "test:inquiry:e2e": "node --experimental-strip-types tests/inquiry-e2e.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

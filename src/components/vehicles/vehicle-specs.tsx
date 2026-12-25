@@ -1,4 +1,4 @@
-import { Calendar, Cog, Fuel, Users } from "lucide-react";
+import { Calendar, Cog, Fuel, Luggage, Snowflake, Users } from "lucide-react";
 import type { VehicleView } from "@/lib/data/types";
 import { fmt } from "@/lib/i18n/format";
 import type { VehicleLabels } from "./labels";
@@ -15,6 +15,8 @@ export function VehicleSpecRow({ vehicle, labels }: { vehicle: VehicleView; labe
       label: labels.vehicle.passengers,
       value: fmt(labels.vehicle.passengersValue, { n: vehicle.passengerCapacity }),
     },
+    vehicle.luggageCapacity != null && { key: "bags", Icon: Luggage, label: labels.vehicle.luggage, value: fmt(labels.vehicle.luggageValue, { n: vehicle.luggageCapacity }) },
+    vehicle.airConditioning && { key: "ac", Icon: Snowflake, label: labels.vehicle.airConditioning, value: labels.vehicle.airConditioning },
   ].filter(Boolean) as { key: string; Icon: typeof Calendar; label: string; value: string }[];
 
   if (!items.length) return null;

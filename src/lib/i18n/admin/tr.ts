@@ -311,6 +311,8 @@ const adminTr = {
     mapUrl: "Harita bağlantısı (https)",
     social: "Sosyal medya",
     socialHint: "Sadece doldurulan hesaplar web sitesinde gösterilir.",
+    inquiry: "Kiralama talebi hizmetleri",
+    inquiryHint: "Kapatılan hizmet, müşterinin talep ekranında gösterilmez.",
     seo: "SEO",
     siteUrl: "Web sitesi adresi",
     siteUrlHint: "Örn: https://www.fumesrentacar.com — canonical adresler ve site haritası için kullanılır.",

@@ -313,6 +313,8 @@ const adminEn: AdminDictionary = {
     mapUrl: "Map link (https)",
     social: "Social media",
     socialHint: "Only accounts you fill in are shown on the website.",
+    inquiry: "Rental request services",
+    inquiryHint: "A service that is switched off is not shown to customers in their request.",
     seo: "SEO",
     siteUrl: "Website address",
     siteUrlHint: "e.g. https://www.fumesrentacar.com — used for canonical URLs and the sitemap.",

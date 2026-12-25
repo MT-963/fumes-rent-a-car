@@ -9,6 +9,9 @@ import { getSections } from "@/lib/data/content";
 import { buildMetadata, getSiteUrl, jsonLd } from "@/lib/seo";
 import { ORIGINAL_LOGO } from "@/components/site/logo";
 import { PageWhatsAppProvider } from "@/components/site/page-whatsapp";
+import { InquiryProvider } from "@/components/inquiry/provider";
+import { inquiryVehicle } from "@/components/inquiry/vehicle";
+import { activeServices } from "@/lib/inquiry/services";
 import { CompareTray } from "@/components/compare/compare-tray";
 import { Tracker } from "@/components/site/tracker";
 import { siteMenus } from "@/components/site/menus";
@@ -93,6 +96,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <MotionProvider>
           <PageWhatsAppProvider number={contact.whatsappNumber} messages={dict.whatsapp} vehicles={vehicleNames}
             sections={{ faq: wa.faq, services: wa.services, blog: wa.blog, destinations: wa.destinations, offers: wa.offers, compare: wa.compare, "find-my-car": wa.find, gallery: wa.gallery }}>
+          <InquiryProvider locale={locale} t={dict.inquiry} vehicles={vehicles.map((v) => inquiryVehicle(v, dict))}
+            services={activeServices(settings.inquiry.disabledServices)} whatsappNumber={contact.whatsappNumber}>
           <Header
             locale={locale}
             labels={dict.nav}
@@ -115,6 +120,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {settings.analytics.enabled && <Tracker locale={locale} />}
           <CompareTray locale={locale} vehicles={vehicleNames} t={dict.content.compare} />
           <FloatingWhatsApp label={dict.whatsapp.floating} />
+          </InquiryProvider>
           </PageWhatsAppProvider>
         </MotionProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(organization)} />

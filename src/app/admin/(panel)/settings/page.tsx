@@ -1,4 +1,5 @@
 import { requireAdmin } from "@/lib/admin/auth";
+import { getDictionary } from "@/lib/i18n";
 import { getAdminDictionary } from "@/lib/i18n/admin";
 import { defaultSettings } from "@/content/defaults";
 import { settingSchemas, type SiteSettings } from "@/content/types";
@@ -9,7 +10,7 @@ export const metadata = { title: "Settings" };
 
 export default async function SettingsPage() {
   const { supabase } = await requireAdmin();
-  const { t } = await getAdminDictionary();
+  const { t, locale } = await getAdminDictionary();
   const { data, error } = await supabase.from("site_settings").select("setting_key, setting_value");
   if (error) throw new Error(error.message);
   const settings: SiteSettings = structuredClone(defaultSettings);
@@ -19,10 +20,11 @@ export default async function SettingsPage() {
     const parsed = settingSchemas[key].safeParse(row.setting_value);
     if (parsed.success) (settings as Record<string, unknown>)[key] = parsed.data;
   }
+  const serviceNames = Object.fromEntries(Object.entries(getDictionary(locale).inquiry.services).map(([id, x]) => [id, x.title]));
   return (
     <>
       <PageHeader title={t.settings.title} subtitle={t.settings.subtitle} />
-      <SettingsForm settings={settings} />
+      <SettingsForm settings={settings} serviceNames={serviceNames} />
     </>
   );
 }

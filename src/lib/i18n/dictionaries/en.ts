@@ -1,8 +1,10 @@
 import content from "./content-en";
+import inquiry from "./inquiry-en";
 import type { Dictionary } from "./tr";
 
 const en: Dictionary = {
   content,
+  inquiry,
   nav: {
     home: "Home",
     fleet: "Our Fleet",

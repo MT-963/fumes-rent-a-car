@@ -313,6 +313,8 @@ const adminAr: AdminDictionary = {
     mapUrl: "رابط الخريطة (https)",
     social: "وسائل التواصل الاجتماعي",
     socialHint: "تظهر على الموقع الحسابات التي تملؤها فقط.",
+    inquiry: "خدمات طلب الإيجار",
+    inquiryHint: "الخدمة التي توقفها لا تظهر للعميل في شاشة الطلب.",
     seo: "تحسين محركات البحث",
     siteUrl: "عنوان الموقع",
     siteUrlHint: "مثال: https://www.fumesrentacar.com — يُستخدم للروابط الأساسية وخريطة الموقع.",

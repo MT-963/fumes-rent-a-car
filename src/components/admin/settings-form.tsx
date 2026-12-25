@@ -10,10 +10,11 @@ import { uploadToStorage, validateImageFile } from "@/lib/admin/image-upload";
 import { STORAGE_BUCKETS, storagePublicUrl } from "@/lib/supabase/env";
 import { locales } from "@/lib/i18n/config";
 import { Button } from "@/components/ui/button";
-import { Card, Field, Input, Select, Textarea } from "./ui";
+import { Card, Field, Input, Select, Textarea, Toggle } from "./ui";
+import { activeServices } from "@/lib/inquiry/services";
 import { actionErrorMessage, fmt, useAdmin } from "./admin-context";
 
-export function SettingsForm({ settings }: { settings: SiteSettings }) {
+export function SettingsForm({ settings, serviceNames }: { settings: SiteSettings; serviceNames: Record<string, string> }) {
   const { t } = useAdmin();
   const router = useRouter();
   const [s, setS] = useState<SiteSettings>(settings);
@@ -116,6 +117,16 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
           ))}
         </div>
         {saveBar("social")}
+      </Card>
+
+      <Card id="inquiry" title={t.settings.inquiry} description={t.settings.inquiryHint}>
+        <div className="space-y-5">
+          {activeServices().filter((x) => !x.follows).map((x) => (
+            <Toggle key={x.id} id={`service-${x.id}`} label={serviceNames[x.id]} checked={!s.inquiry.disabledServices.includes(x.id)}
+              onChange={(on) => patch("inquiry", { disabledServices: on ? s.inquiry.disabledServices.filter((y) => y !== x.id) : [...s.inquiry.disabledServices, x.id] })} />
+          ))}
+        </div>
+        {saveBar("inquiry")}
       </Card>
 
       <Card id="seo" title={t.settings.seo}>

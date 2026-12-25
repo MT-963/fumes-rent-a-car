@@ -1,4 +1,5 @@
 import content from "./content-tr";
+import inquiry, { type InquiryDictionary } from "./inquiry-tr";
 const tr = {
   content,
   nav: {
@@ -170,5 +171,5 @@ const tr = {
 } as const;
 
 type DeepString<T> = { [K in keyof T]: T[K] extends string ? string : DeepString<T[K]> };
-export type Dictionary = DeepString<typeof tr>;
-export default tr as Dictionary;
+export type Dictionary = DeepString<typeof tr> & { inquiry: InquiryDictionary };
+export default { ...tr, inquiry } as Dictionary;
