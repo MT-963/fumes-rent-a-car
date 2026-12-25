@@ -6,7 +6,8 @@ This lives on the `cloudflare` branch. The live site stays on Vercel and deploys
 
 1. `npm ci`
 2. Put the three public values from `.env.example` in `.env.local`. They are built into the site.
-   `NEXT_PUBLIC_SITE_URL` is `https://fumescarrental.com`.
+   `NEXT_PUBLIC_SITE_URL` is `https://www.fumescarrental.com`. The site address in Admin > Settings > SEO wins
+   over it, so keep both the same.
 3. `npx wrangler login`
 4. Only for a new Cloudflare account (the ids of the current one are in `wrangler.jsonc`): `npx wrangler kv namespace create fumes-rent-a-car-cache` and
    `npx wrangler d1 create fumes-rent-a-car-tags`, then add the printed `id` and `database_id` to
@@ -32,5 +33,6 @@ The build stops with `EPERM: operation not permitted, symlink` unless Windows al
 ## Domain
 
 `fumescarrental.com` is registered at GoDaddy and uses Cloudflare's name servers. `wrangler.jsonc` ties it
-and `www` to the worker; `next.config.ts` sends `www` to the bare address. A deployment fails while the
+and `www` to the worker; `next.config.ts` sends the bare address to `www`. Don't add a
+Cloudflare redirect rule in the other direction: the two would loop. A deployment fails while the
 domain is not active in Cloudflare.

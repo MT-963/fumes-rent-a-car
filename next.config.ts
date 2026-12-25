@@ -46,13 +46,13 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "2mb" },
   },
-  // One address for visitors and search engines.
+  // One address for visitors and search engines: the bare domain leads to www.
   async redirects() {
     return [
       {
         source: "/:path*",
-        has: [{ type: "host", value: "www.fumescarrental.com" }],
-        destination: "https://fumescarrental.com/:path*",
+        has: [{ type: "host", value: "fumescarrental.com" }],
+        destination: "https://www.fumescarrental.com/:path*",
         permanent: true,
       },
     ];
