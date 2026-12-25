@@ -7,8 +7,8 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "images": { "binding": "IMAGES" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "fumes-rent-a-car" }],
-  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV" }],
-  "d1_databases": [{ "binding": "NEXT_TAG_CACHE_D1", "database_name": "fumes-rent-a-car-tags" }],
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "d38c43fcf1934dcab4483296cac4cde0" }],
+  "d1_databases": [{ "binding": "NEXT_TAG_CACHE_D1", "database_name": "fumes-rent-a-car-tags", "database_id": "415f3ca1-5c5c-45f2-82df-98fa04265871" }],
   "durable_objects": { "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }],
   "observability": { "enabled": true }
