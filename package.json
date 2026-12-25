@@ -16,7 +16,10 @@
     "content:build": "node scripts/build-content.mjs",
     "test:e2e": "node tests/e2e.mjs",
     "test:content": "node tests/cms.mjs",
-    "test:match": "node --experimental-strip-types tests/match.test.mjs"
+    "test:match": "node --experimental-strip-types tests/match.test.mjs",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -39,6 +42,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -51,6 +55,7 @@
     "supabase": "^3.7.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
+    "wrangler": "^4.177.0",
     "yaml": "^2.9.1"
   }
 }
