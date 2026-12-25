@@ -7,6 +7,7 @@ import type { VehicleView } from "@/lib/data/types";
 import type { ContentDictionary } from "@/lib/i18n/dictionaries/content-tr";
 import type { Locale } from "@/lib/i18n/config";
 import { fmt } from "@/lib/i18n/format";
+import { luggageText } from "@/lib/vehicles/luggage";
 import { JOURNEYS, matchVehicles, PRIORITIES, type Answers, type Match, type Reason, type Warning } from "@/lib/vehicles/match";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
@@ -100,9 +101,10 @@ export function FindMyCar({ vehicles, locale, labels, t, messages, whatsappNumbe
   }
 
   const reasonText = (r: Reason, v: VehicleView) => fmt(t.reasons[r], {
-    n: (r === "luggage" ? v.luggageCapacity : v.passengerCapacity) ?? "", category: labels.categories[v.category ?? ""] ?? "", transmission: v.transmission ? labels.transmissions[v.transmission] : "",
+    bags: luggageText(v, labels.vehicle) ?? "", n: (r === "luggage" ? v.luggageCapacity : v.passengerCapacity) ?? "", category: labels.categories[v.category ?? ""] ?? "", transmission: v.transmission ? labels.transmissions[v.transmission] : "",
   });
-  const warningText = (w: Warning) => fmt(t.warnings[w], { n: w === "luggage" ? summary.luggage : summary.passengers });
+  const warningText = (w: Warning, v: VehicleView) => fmt(t.warnings[w], {
+    bags: luggageText(v, labels.vehicle) ?? "", n: w === "luggage" ? summary.luggage : summary.passengers });
   const card = (m: Match, best: boolean) => {
     const v = vehicles.find((x) => x.slug === m.slug)!;
     return (
@@ -121,7 +123,7 @@ export function FindMyCar({ vehicles, locale, labels, t, messages, whatsappNumbe
             <>
               <p className="mt-6 text-sm font-semibold">{t.check}</p>
               <ul className="mt-3 space-y-2 text-muted">
-                {m.warnings.map((w) => <li key={w} className="flex gap-3 leading-relaxed"><CircleHelp className="mt-1 size-4 shrink-0" aria-hidden />{warningText(w)}</li>)}
+                {m.warnings.map((w) => <li key={w} className="flex gap-3 leading-relaxed"><CircleHelp className="mt-1 size-4 shrink-0" aria-hidden />{warningText(w, v)}</li>)}
               </ul>
             </>
           )}

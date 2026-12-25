@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "gold" | "dark" | "light" | "outline" | "outline-light" | "ghost" | "line" | "whatsapp" | "danger";
+type Variant = "gold" | "dark" | "light" | "outline" | "outline-light" | "ghost" | "line" | "night" | "whatsapp" | "danger";
 type Size = "sm" | "md" | "lg";
 
 const base =
@@ -16,6 +16,8 @@ const variants: Record<Variant, string> = {
   "outline-light": "border border-ivory/30 text-ivory hover:border-ivory hover:bg-ivory hover:text-ivory",
   /** Public website: outline on light backgrounds. */
   line: "border border-coal/20 bg-white text-coal hover:border-coal hover:bg-coal hover:text-white",
+  /** Public website: the main action beside a gold WhatsApp button. */
+  night: "bg-night text-white hover:bg-coal/85",
   ghost: "text-ivory hover:bg-ivory/5",
   whatsapp: "bg-gold text-ink hover:bg-gold-soft",
   danger: "bg-danger text-ivory hover:brightness-95",

@@ -12,10 +12,10 @@ export type Priority = (typeof PRIORITIES)[number];
 /** An empty category or transmission means "no preference". */
 export type Answers = { passengers: number; luggage: number; journey: Journey; category: string; transmission: string; priority: Priority };
 
-export type Reason = "capacity" | "category" | "transmission" | "hybrid" | "suvMountain" | "compactCity" | "suvFamily" | "suvComfort" | "ac" | "luggage";
-export type Warning = "capacity" | "luggage" | "category" | "transmission";
+export type Reason = "capacity" | "category" | "transmission" | "hybrid" | "suvMountain" | "compactCity" | "suvFamily" | "suvComfort" | "ac" | "luggage" | "bags";
+export type Warning = "capacity" | "luggage" | "bags" | "category" | "transmission";
 export type Match = { slug: string; score: number; reasons: Reason[]; warnings: Warning[] };
-type Specs = Pick<VehicleView, "slug" | "category" | "transmission" | "fuelType" | "passengerCapacity" | "luggageCapacity" | "airConditioning" | "displayOrder">;
+type Specs = Pick<VehicleView, "slug" | "category" | "transmission" | "fuelType" | "passengerCapacity" | "luggageCapacity" | "bags" | "airConditioning" | "displayOrder">;
 
 const COMPACT = ["economy", "compact", "hatchback"];
 const ROOMY = ["suv", "minivan", "van", "station_wagon"];
@@ -61,7 +61,12 @@ export function matchVehicles(vehicles: Specs[], a: Answers): Match[] {
     if (a.priority === "city" && compact) add(7, "compactCity");
     if (a.priority === "city" && v.category === "crossover") add(3);
 
-    if (v.luggageCapacity !== null) add(a.priority === "luggage" ? v.luggageCapacity / 60 : a.luggage > 0 ? v.luggageCapacity / 200 : 0, a.luggage > 0 || a.priority === "luggage" ? "luggage" : undefined);
+    if (v.bags) {
+      const pieces = v.bags.large + v.bags.small;
+      const asked = a.luggage > 0 || a.priority === "luggage";
+      if (a.luggage > pieces) warnings.push("bags");
+      else add(a.priority === "luggage" ? pieces * 1.5 : a.luggage > 0 ? 2 : 0, asked ? "bags" : undefined);
+    } else if (v.luggageCapacity !== null) add(a.priority === "luggage" ? v.luggageCapacity / 60 : a.luggage > 0 ? v.luggageCapacity / 200 : 0, a.luggage > 0 || a.priority === "luggage" ? "luggage" : undefined);
     else {
       if (a.luggage > 0) warnings.push("luggage");
       if (a.priority === "luggage" && roomy) add(4);

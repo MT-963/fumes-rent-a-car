@@ -1,8 +1,10 @@
 import content from "./content-ar";
+import inquiry from "./inquiry-ar";
 import type { Dictionary } from "./tr";
 
 const ar: Dictionary = {
   content,
+  inquiry,
   nav: {
     home: "الرئيسية",
     fleet: "سياراتنا",
@@ -33,6 +35,7 @@ const ar: Dictionary = {
     doors: "الأبواب",
     luggage: "سعة الأمتعة",
     luggageValue: "{n} لتر",
+    bagsValue: "حقائب ({large} كبيرة + {small} صغيرة)",
     airConditioning: "مكيف الهواء",
     yes: "متوفر",
     no: "غير متوفر",

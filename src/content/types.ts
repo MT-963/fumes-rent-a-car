@@ -152,6 +152,14 @@ export const seoSettingsSchema = z.object({
 /** Visitor statistics stay off until the administrator switches them on. */
 export const analyticsSettingsSchema = z.object({ enabled: z.boolean() });
 
+const suitcases = z.number().int().min(0).max(20);
+export const inquirySettingsSchema = z.object({
+  /** Optional services (ids from src/lib/inquiry/services.ts) that are switched off. */
+  disabledServices: z.array(z.string().regex(/^[a-z_]{1,40}$/)).max(40).default([]),
+  /** Suitcases that fit in each car, by vehicle slug. */
+  luggage: z.record(z.string().max(120), z.object({ large: suitcases, small: suitcases })).default({}),
+});
+
 export type GeneralSettings = z.infer<typeof generalSettingsSchema>;
 export type ContactSettings = z.infer<typeof contactSettingsSchema>;
 export type SocialSettings = z.infer<typeof socialSettingsSchema>;
@@ -163,6 +171,7 @@ export const settingSchemas = {
   social: socialSettingsSchema,
   seo: seoSettingsSchema,
   analytics: analyticsSettingsSchema,
+  inquiry: inquirySettingsSchema,
 } as const;
 
 export type SettingKey = keyof typeof settingSchemas;
@@ -173,4 +182,5 @@ export type SiteSettings = {
   social: SocialSettings;
   seo: SeoSettings;
   analytics: z.infer<typeof analyticsSettingsSchema>;
+  inquiry: z.infer<typeof inquirySettingsSchema>;
 };

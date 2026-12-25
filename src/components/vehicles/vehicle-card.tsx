@@ -6,6 +6,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { fmt, formatPrice } from "@/lib/i18n/format";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/icons/brand";
+import { SelectVehicleButton } from "@/components/inquiry/select-vehicle-button";
 import { CompareButton } from "@/components/compare/compare-button";
 import { VehicleSpecRow } from "./vehicle-specs";
 import { VehicleImagePlaceholder } from "./vehicle-image-placeholder";
@@ -78,9 +79,10 @@ export function VehicleCard({ vehicle, locale, labels, whatsappNumber, priority 
         </div>
 
         <div className="relative z-10 mt-5 grid grid-cols-[1fr_auto] gap-2 border-t border-coal/12 pt-5">
+          <SelectVehicleButton slug={vehicle.slug} name={vehicle.name} className="col-span-2" />
           <Link
             href={href}
-            className="inline-flex h-11 items-center justify-between gap-2 rounded-xs bg-night px-4 text-sm font-semibold text-white transition-colors hover:bg-coal/85"
+            className="inline-flex h-11 items-center justify-between gap-2 rounded-xs border border-coal/20 px-4 text-sm font-semibold transition-colors hover:border-coal hover:bg-coal hover:text-white"
           >
             {labels.viewDetails}
             <ArrowRight className="flip-rtl size-4 transition-transform duration-300 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" aria-hidden />
