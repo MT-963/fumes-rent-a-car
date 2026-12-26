@@ -16,6 +16,7 @@ import { PostCard } from "@/components/content/post-card";
 import { ReviewCard } from "@/components/content/review-card";
 import { ServiceIcon } from "@/components/content/service-icon";
 import { SectionHeading } from "@/components/site/section-heading";
+import { OfficeMap } from "@/components/site/office-map";
 import { Reveal } from "@/components/site/reveal";
 import { HorizonField } from "@/components/site/horizon-field";
 import { VehicleCard } from "@/components/vehicles/vehicle-card";
@@ -260,6 +261,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               )}
             </ul>
           </div>
+          <OfficeMap address={contact.address} mapUrl={contact.mapUrl} locale={locale} title={dict.contactPage.address} openLabel={dict.contactPage.openMap} className="lg:col-span-12" />
         </div>
       </section>
     </>

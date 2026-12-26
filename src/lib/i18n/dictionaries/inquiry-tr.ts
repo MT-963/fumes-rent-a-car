@@ -1,12 +1,12 @@
 import type { ServiceId } from "@/lib/inquiry/services";
-import type { ErrorKey, PlaceGroup, PlaceType } from "@/lib/inquiry/state";
+import type { AirportType, ErrorKey, PlaceGroup, PlaceType } from "@/lib/inquiry/state";
 import type { CountForms, DurationForms } from "@/lib/inquiry/dates";
 
 /** Texts of the rental request: search, calendar, options and the WhatsApp message. */
 export type InquiryDictionary = {
   search: Record<"title" | "pickup" | "dropoff" | "pickupDate" | "returnDate" | "pickupTime" | "returnTime" | "choosePlace" | "chooseDate" | "different" | "submit" | "clear" | "confirmNote" | "airportCharge", string>;
   places: Record<PlaceType, string>;
-  airportsShort: Record<"tzx" | "rzv", string>;
+  airportsShort: Record<AirportType, string>;
   placeHints: Record<PlaceType, string>;
   placeGroups: Record<PlaceGroup, string>;
   place: Record<"hotelReturn" | "searchLabel" | "searchPlaceholder" | "useTyped" | "hotelTitle" | "hotelReturnTitle" | "otherTitle" | "otherReturnTitle" | "city" | "cityPlaceholder" | "hotel" | "hotelUndecided" | "address" | "addressPlaceholder" | "hotelCharge" | "otherNote", string>;
@@ -33,9 +33,9 @@ const inquiry: InquiryDictionary = {
     confirmNote: "Araç müsaitliği ve nihai fiyat WhatsApp üzerinden teyit edilir.",
     airportCharge: "Farklı havalimanında iade ek ücrete tabidir ve teyit gerektirir. Tutarı WhatsApp'ta bildiririz.",
   },
-  places: { tzx: "Trabzon Havalimanı (TZX)", rzv: "Rize-Artvin Havalimanı (RZV)", hotel: "Otele teslimat", other: "Başka bir yer" },
-  airportsShort: { tzx: "Trabzon (TZX)", rzv: "Rize-Artvin (RZV)" },
-  placeHints: { tzx: "Trabzon", rzv: "Rize, Pazar", hotel: "Otelinizin adını yazın veya sonra bildirin", other: "Hizmet bölgemizdeki bir adres" },
+  places: { tzx: "Trabzon Havalimanı (TZX)", rzv: "Rize-Artvin Havalimanı (RZV)", ist: "İstanbul Havalimanı (IST)", saw: "Sabiha Gökçen Havalimanı (SAW)", hotel: "Otele teslimat", other: "Başka bir yer" },
+  airportsShort: { tzx: "Trabzon (TZX)", rzv: "Rize-Artvin (RZV)", ist: "İstanbul (IST)", saw: "Sabiha Gökçen (SAW)" },
+  placeHints: { tzx: "Trabzon", rzv: "Rize, Pazar", ist: "Arnavutköy, İstanbul", saw: "Pendik, İstanbul", hotel: "Otelinizin adını yazın veya sonra bildirin", other: "Hizmet bölgemizdeki bir adres" },
   placeGroups: { airports: "Havalimanları", hotels: "Oteller", others: "Diğer yerler" },
   place: {
     hotelReturn: "Otelde iade", searchLabel: "Yer ara", searchPlaceholder: "Havalimanı, otel veya ilçe", useTyped: "Bu yeri kullan: {q}",

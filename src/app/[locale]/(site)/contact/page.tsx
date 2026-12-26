@@ -8,6 +8,7 @@ import { buildMetadata } from "@/lib/seo";
 import { buildWhatsAppUrl, pageWhatsAppMessage } from "@/lib/whatsapp";
 import { PageHero } from "@/components/site/page-hero";
 import { ContactForm } from "@/components/site/contact-form";
+import { OfficeMap } from "@/components/site/office-map";
 import { Reveal } from "@/components/site/reveal";
 import { SocialLinks, hasSocial } from "@/components/site/social-links";
 import { WhatsAppIcon } from "@/components/icons/brand";
@@ -85,6 +86,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               </div>
             )}
           </Reveal>
+          <OfficeMap address={contact.address} mapUrl={contact.mapUrl} locale={locale} title={dict.contactPage.address} openLabel={dict.contactPage.openMap} className="lg:col-span-2" />
         </div>
       </section>
     </>

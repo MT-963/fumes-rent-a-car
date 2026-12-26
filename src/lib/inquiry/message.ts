@@ -15,7 +15,7 @@ export function placeName(p: Place, t: InquiryDictionary, end: TripEnd, short = 
   if (!p.type) return null;
   const own = p.type === "hotel" ? (p.hotelUndecided ? "" : line(p.hotel)) : p.type === "other" ? line(p.city) : "";
   if (own) return own;
-  return short && isAirport(p.type) ? t.airportsShort[p.type as "tzx" | "rzv"] : placeLabel(p.type, t, end);
+  return short && isAirport(p.type) ? t.airportsShort[p.type] : placeLabel(p.type, t, end);
 }
 
 function placeLines(p: Place, t: InquiryDictionary): string[] {

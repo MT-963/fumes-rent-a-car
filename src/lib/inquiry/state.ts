@@ -6,17 +6,20 @@ export const FLEET_ANCHOR = "fleet-list";
 
 /* -------------------------------- places -------------------------------- */
 
-export const PLACE_TYPES = ["tzx", "rzv", "hotel", "other"] as const;
+export const PLACE_TYPES = ["tzx", "rzv", "ist", "saw", "hotel", "other"] as const;
 export type PlaceType = (typeof PLACE_TYPES)[number];
+export type AirportType = Exclude<PlaceType, "hotel" | "other">;
 export type PlaceGroup = "airports" | "hotels" | "others";
 /** The places the company serves. These are not branches or offices. */
 export const PLACES: { type: PlaceType; group: PlaceGroup }[] = [
   { type: "tzx", group: "airports" },
   { type: "rzv", group: "airports" },
+  { type: "ist", group: "airports" },
+  { type: "saw", group: "airports" },
   { type: "hotel", group: "hotels" },
   { type: "other", group: "others" },
 ];
-export const isAirport = (type: PlaceType | null) => type === "tzx" || type === "rzv";
+export const isAirport = (type: PlaceType | null): type is AirportType => type !== null && type !== "hotel" && type !== "other";
 
 export type Place = {
   type: PlaceType | null;

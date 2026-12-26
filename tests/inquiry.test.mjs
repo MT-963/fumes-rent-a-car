@@ -115,6 +115,17 @@ test("services that are places follow the places", () => {
   assert.equal(s.different, false);
 });
 
+test("the Istanbul airports count as airports", () => {
+  const s = { ...airports, ...setReturnType(setPickupType(airports, "ist"), "saw"), flight: "TK1" };
+  const m = message(s, "en");
+  assert.match(m, /Istanbul Airport \(IST\)/);
+  assert.match(m, /Sabiha Gökçen Airport \(SAW\)/);
+  assert.match(m, /Return to a different airport/);
+  assert.match(m, /TK1/);
+  assert.match(message(s, "ar"), /مطار إسطنبول \(IST\)/);
+  assert.match(message(s, "tr"), /Sabiha Gökçen Havalimanı \(SAW\)/);
+});
+
 test("the same airport for both ends is one place", () => {
   assert.equal(setPickupType(airports, "rzv").different, false);
   assert.equal(setReturnType(airports, "tzx").different, false);
