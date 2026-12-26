@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { getAdminDictionary } from "@/lib/i18n/admin";
 import { categoryOptions } from "@/lib/admin/categories";
 import { fmt, formatPrice } from "@/lib/i18n/format";
-import { STORAGE_BUCKETS, storagePublicUrl } from "@/lib/supabase/env";
+import { vehicleImageUrl } from "@/lib/supabase/env";
 import { Badge, PageHeader } from "@/components/admin/ui";
 import { VehicleRowActions } from "@/components/admin/vehicle-row-actions";
 import { VehicleFilters } from "@/components/admin/vehicle-filters";
@@ -95,7 +95,7 @@ export default async function AdminVehiclesPage({ searchParams }: PageProps<"/ad
               <tbody className="divide-y divide-ivory/8">
                 {rows.map((v, i) => {
                   const img = v.vehicle_images.find((x) => x.is_primary) ?? v.vehicle_images[0];
-                  const thumb = img ? storagePublicUrl(STORAGE_BUCKETS.vehicles, img.storage_path) : null;
+                  const thumb = img ? vehicleImageUrl(img.storage_path) : null;
                   const name = `${v.brand} ${v.model}`;
                   return (
                     <tr key={v.id} className="hover:bg-ink/40">

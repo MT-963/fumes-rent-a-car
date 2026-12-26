@@ -27,3 +27,8 @@ export function storagePublicUrl(bucket: string, path: string | null | undefined
   const encoded = path.split("/").map(encodeURIComponent).join("/");
   return `${url}/storage/v1/object/public/${bucket}/${encoded}`;
 }
+
+/** Vehicle photos live in Storage; a path that starts with "/" is a file shipped in /public. */
+export function vehicleImageUrl(path: string): string {
+  return path.startsWith("/") ? path : storagePublicUrl(STORAGE_BUCKETS.vehicles, path)!;
+}

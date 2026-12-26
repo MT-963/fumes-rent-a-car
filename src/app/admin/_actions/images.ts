@@ -73,8 +73,11 @@ export async function deleteVehicleImage(imageId: string): Promise<ActionResult>
     .maybeSingle();
   if (!image) return { ok: false, error: "notFound" };
 
-  const { error: storageError } = await admin.supabase.storage.from(STORAGE_BUCKETS.vehicles).remove([image.storage_path]);
-  if (storageError) return { ok: false, error: "storage" };
+  // A path that starts with "/" is a file shipped with the site, not an upload.
+  if (!image.storage_path.startsWith("/")) {
+    const { error: storageError } = await admin.supabase.storage.from(STORAGE_BUCKETS.vehicles).remove([image.storage_path]);
+    if (storageError) return { ok: false, error: "storage" };
+  }
   const { error: dbError } = await admin.supabase.from("vehicle_images").delete().eq("id", imageId);
   if (dbError) return { ok: false, error: "db" };
 

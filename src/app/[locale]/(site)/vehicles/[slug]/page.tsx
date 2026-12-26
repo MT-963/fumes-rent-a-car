@@ -101,7 +101,7 @@ export default async function VehicleDetailPage({ params }: PageProps<"/[locale]
     url: `${siteUrl}/${locale}/vehicles/${vehicle.slug}`,
     ...(vehicle.modelYear ? { vehicleModelDate: String(vehicle.modelYear) } : {}),
     ...(vehicle.description ? { description: vehicle.description } : {}),
-    ...(vehicle.images.length ? { image: vehicle.images.map((i) => i.url) } : {}),
+    ...(vehicle.images.length ? { image: vehicle.images.map((i) => new URL(i.url, siteUrl).href) } : {}),
     ...(vehicle.passengerCapacity ? { seatingCapacity: vehicle.passengerCapacity } : {}),
     ...(vehicle.doors ? { numberOfDoors: vehicle.doors } : {}),
     ...(vehicle.transmission ? { vehicleTransmission: dict.transmissions[vehicle.transmission] } : {}),

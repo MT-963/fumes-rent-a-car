@@ -1,6 +1,6 @@
 import "server-only";
 import { requireAdmin } from "./auth";
-import { STORAGE_BUCKETS, storagePublicUrl } from "@/lib/supabase/env";
+import { vehicleImageUrl } from "@/lib/supabase/env";
 
 export async function getDashboardData() {
   const { supabase } = await requireAdmin();
@@ -26,7 +26,7 @@ export async function getDashboardData() {
   ]);
   const recent = (recentRes.data ?? []).map((v) => {
     const img = v.vehicle_images.find((i) => i.is_primary) ?? v.vehicle_images[0];
-    return { ...v, thumb: img ? storagePublicUrl(STORAGE_BUCKETS.vehicles, img.storage_path) : null };
+    return { ...v, thumb: img ? vehicleImageUrl(img.storage_path) : null };
   });
   const all = allRes.data ?? [];
   return {

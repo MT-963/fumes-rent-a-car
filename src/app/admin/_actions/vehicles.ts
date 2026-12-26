@@ -47,7 +47,7 @@ export async function deleteVehicle(id: string): Promise<ActionResult> {
   if (!uuid.safeParse(id).success) return { ok: false, error: "invalid" };
 
   const { data: images } = await admin.supabase.from("vehicle_images").select("storage_path").eq("vehicle_id", id);
-  const paths = (images ?? []).map((i) => i.storage_path);
+  const paths = (images ?? []).map((i) => i.storage_path).filter((p) => !p.startsWith("/"));
   if (paths.length) {
     const { error: storageError } = await admin.supabase.storage.from(STORAGE_BUCKETS.vehicles).remove(paths);
     if (storageError) console.error("deleteVehicle storage", storageError);
