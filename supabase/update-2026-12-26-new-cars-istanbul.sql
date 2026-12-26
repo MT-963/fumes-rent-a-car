@@ -1,7 +1,7 @@
 -- FUMES, 2026-12-26. Run AFTER the new site version is published. Safe to run twice.
 -- Adds two cars (Ford Tourneo Courier, Volkswagen Amarok) with their photos,
 -- updates the driving-area texts for cars collected in Istanbul,
--- and sets the site address to https://www.fumescarrental.com.
+-- adds the suitcase numbers of the two cars, and sets the site address to https://www.fumescarrental.com.
 -- No table, policy or existing car is changed or deleted. Texts edited by hand since are left alone.
 begin;
 
@@ -99,6 +99,13 @@ update public.blog_post_translations set faqs = replace(faqs::text, 'Not with ou
 where id = '2ad1c2d6-d63b-48cd-b6c8-7f7d851701a0' and strpos(faqs::text, 'Not with our cars. They may be driven in northern Türkiye only') > 0;
 update public.blog_post_translations set body = replace(body, 'Our cars also stay in northern Türkiye, so Istanbul is not possible.', 'A car collected in northern Türkiye also stays there, so you cannot drive it to Istanbul.')
 where id = '2a809ae1-9185-4766-a335-c6246a398490' and strpos(body, 'Our cars also stay in northern Türkiye, so Istanbul is not possible.') > 0;
+-- Suitcases (estimate, editable in admin > Settings). Numbers already saved for a car are kept.
+insert into public.site_settings (setting_key, setting_value, is_public) values ('inquiry', '{}', true) on conflict (setting_key) do nothing;
+update public.site_settings
+set setting_value = jsonb_set(setting_value, '{luggage}',
+  '{"ford-tourneo-courier": {"large": 4, "small": 2}, "volkswagen-amarok": {"large": 4, "small": 2}}'::jsonb || coalesce(setting_value -> 'luggage', '{}'::jsonb))
+where setting_key = 'inquiry';
+
 -- Site address
 update public.site_settings set setting_value = jsonb_set(setting_value, '{siteUrl}', '"https://www.fumescarrental.com"')
 where setting_key = 'seo' and setting_value ->> 'siteUrl' = 'https://fumescarrental.com';
@@ -106,6 +113,6 @@ where setting_key = 'seo' and setting_value ->> 'siteUrl' = 'https://fumescarren
 commit;
 
 -- Check: two cars (4 and 5 photos) and the new address.
-select v.slug, v.model_year, v.fuel_type, count(i.id) as photos, (select setting_value ->> 'siteUrl' from public.site_settings where setting_key = 'seo') as site_url
+select v.slug, v.model_year, v.fuel_type, count(i.id) as photos, (select setting_value -> 'luggage' -> v.slug from public.site_settings where setting_key = 'inquiry') as suitcases, (select setting_value ->> 'siteUrl' from public.site_settings where setting_key = 'seo') as site_url
 from public.vehicles v left join public.vehicle_images i on i.vehicle_id = v.id
 where v.slug in ('ford-tourneo-courier', 'volkswagen-amarok') group by v.id order by v.display_order;
