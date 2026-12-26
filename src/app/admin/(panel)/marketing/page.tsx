@@ -7,7 +7,7 @@ import { locales, type Locale } from "@/lib/i18n/config";
 import { getCategoryNames, getSiteSettings } from "@/lib/data/public";
 import { getImageProvider } from "@/lib/marketing/image-provider";
 import { designSchema, type Campaign } from "@/lib/marketing/types";
-import { STORAGE_BUCKETS, storagePublicUrl } from "@/lib/supabase/env";
+import { vehicleImageUrl } from "@/lib/supabase/env";
 import { MigrationNotice, PageHeader } from "@/components/admin/ui";
 import { MarketingStudio, type StudioText, type StudioVehicle } from "@/components/admin/studio/marketing-studio";
 
@@ -50,7 +50,7 @@ export default async function MarketingPage() {
     text: Object.fromEntries(locales.map((l) => [l, text(v, l)])) as StudioVehicle["text"],
     images: [...v.vehicle_images]
       .sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || a.display_order - b.display_order)
-      .map((i) => ({ id: i.id, url: storagePublicUrl(STORAGE_BUCKETS.vehicles, i.storage_path)! })),
+      .map((i) => ({ id: i.id, url: vehicleImageUrl(i.storage_path) })),
   }));
   const campaigns = (campaignsRes.data ?? []).flatMap((c): Campaign[] => {
     const design = designSchema.safeParse(c.design);

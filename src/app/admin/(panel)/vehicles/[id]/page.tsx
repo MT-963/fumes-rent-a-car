@@ -7,7 +7,7 @@ import { categoryOptions } from "@/lib/admin/categories";
 import { getAdminDictionary } from "@/lib/i18n/admin";
 import { getDictionary } from "@/lib/i18n";
 import { locales, type Locale } from "@/lib/i18n/config";
-import { STORAGE_BUCKETS, storagePublicUrl } from "@/lib/supabase/env";
+import { vehicleImageUrl } from "@/lib/supabase/env";
 import { Badge, Card, PageHeader } from "@/components/admin/ui";
 import { VehicleForm } from "@/components/admin/vehicle-form";
 import type { VehicleFormInitial } from "@/lib/admin/vehicle-form-state";
@@ -62,7 +62,7 @@ export default async function EditVehiclePage({ params }: PageProps<"/admin/vehi
   };
   const images = [...v.vehicle_images]
     .sort((a, b) => a.display_order - b.display_order)
-    .map((i) => ({ id: i.id, url: storagePublicUrl(STORAGE_BUCKETS.vehicles, i.storage_path)!, isPrimary: i.is_primary }));
+    .map((i) => ({ id: i.id, url: vehicleImageUrl(i.storage_path), isPrimary: i.is_primary }));
 
   return (
     <>

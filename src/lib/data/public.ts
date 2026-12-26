@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { createPublicClient } from "@/lib/supabase/public";
-import { STORAGE_BUCKETS, storagePublicUrl } from "@/lib/supabase/env";
+import { STORAGE_BUCKETS, storagePublicUrl, vehicleImageUrl } from "@/lib/supabase/env";
 import { getDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { defaultPages, defaultSettings, withDefaults } from "@/content/defaults";
@@ -54,7 +54,7 @@ export function toVehicleView(row: VehicleRow, locale: Locale, luggage: SiteSett
     .sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || a.display_order - b.display_order)
     .map((img) => ({
       id: img.id,
-      url: storagePublicUrl(STORAGE_BUCKETS.vehicles, img.storage_path)!,
+      url: vehicleImageUrl(img.storage_path),
       width: img.width,
       height: img.height,
       isPrimary: img.is_primary,
