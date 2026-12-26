@@ -8,14 +8,15 @@ import { Dialog } from "./dialog";
 import { DialogHeader } from "./controls";
 import { useInquiryConfig } from "./provider";
 
-export const PLACE_ICONS = { tzx: Plane, rzv: Plane, hotel: Hotel, other: MapPin } as const;
+export const PLACE_ICONS = { tzx: Plane, rzv: Plane, ist: Plane, saw: Plane, hotel: Hotel, other: MapPin } as const;
 
 /** Lower case without accents, so "riza", "Rıza" and "أرتفين / ارتفين" match. */
 const plain = (s: string) =>
   s.toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f\u064b-\u0655]/g, "").replace(/ة/g, "ه").replace(/ى/g, "ي").trim();
 /** Other spellings travellers use for the same place. */
 const ALIASES: Record<PlaceType, string> = {
-  tzx: "trabzon airport havalimani tzx طرابزون مطار", rzv: "rize artvin airport havalimani rzv ريزا ريزه ريزي ارتفين مطار", hotel: "otel hotel فندق", other: "",
+  tzx: "trabzon airport havalimani tzx طرابزون مطار", rzv: "rize artvin airport havalimani rzv ريزا ريزه ريزي ارتفين مطار",
+  ist: "istanbul airport havalimani yeni ist اسطنبول استنبول مطار", saw: "istanbul sabiha gokcen airport havalimani saw اسطنبول استنبول صبيحه غوكشن كوكجن مطار", hotel: "otel hotel فندق", other: "",
 };
 
 type Option = { key: string; type: PlaceType; label: string; hint: string; city?: string };

@@ -7,9 +7,9 @@ const inquiry: InquiryDictionary = {
     confirmNote: "Availability and final pricing are confirmed via WhatsApp.",
     airportCharge: "Returning to a different airport costs extra and has to be confirmed. We tell you the amount on WhatsApp.",
   },
-  places: { tzx: "Trabzon Airport (TZX)", rzv: "Rize-Artvin Airport (RZV)", hotel: "Hotel delivery", other: "Another location" },
-  airportsShort: { tzx: "Trabzon (TZX)", rzv: "Rize-Artvin (RZV)" },
-  placeHints: { tzx: "Trabzon", rzv: "Pazar, Rize", hotel: "Name your hotel now or tell us later", other: "An address in our service area" },
+  places: { tzx: "Trabzon Airport (TZX)", rzv: "Rize-Artvin Airport (RZV)", ist: "Istanbul Airport (IST)", saw: "Sabiha Gökçen Airport (SAW)", hotel: "Hotel delivery", other: "Another location" },
+  airportsShort: { tzx: "Trabzon (TZX)", rzv: "Rize-Artvin (RZV)", ist: "Istanbul (IST)", saw: "Sabiha Gökçen (SAW)" },
+  placeHints: { tzx: "Trabzon", rzv: "Pazar, Rize", ist: "Arnavutköy, Istanbul", saw: "Pendik, Istanbul", hotel: "Name your hotel now or tell us later", other: "An address in our service area" },
   placeGroups: { airports: "Airports", hotels: "Hotels", others: "Other locations" },
   place: {
     hotelReturn: "Hotel collection", searchLabel: "Search for a place", searchPlaceholder: "Airport, hotel or district", useTyped: "Use this place: {q}",

@@ -7,9 +7,9 @@ const inquiry: InquiryDictionary = {
     confirmNote: "تأكيد التوفر والسعر النهائي عبر واتساب.",
     airportCharge: "إعادة السيارة في مطار مختلف برسوم إضافية وتحتاج إلى تأكيد. نخبرك بالمبلغ عبر واتساب.",
   },
-  places: { tzx: "مطار طرابزون (TZX)", rzv: "مطار ريزا أرتفين (RZV)", hotel: "التوصيل إلى الفندق", other: "مكان آخر" },
-  airportsShort: { tzx: "طرابزون (TZX)", rzv: "ريزا أرتفين (RZV)" },
-  placeHints: { tzx: "طرابزون", rzv: "بازار، ريزا", hotel: "اكتب اسم الفندق الآن أو أخبرنا به لاحقًا", other: "عنوان ضمن منطقة خدمتنا" },
+  places: { tzx: "مطار طرابزون (TZX)", rzv: "مطار ريزا أرتفين (RZV)", ist: "مطار إسطنبول (IST)", saw: "مطار صبيحة كوكجن (SAW)", hotel: "التوصيل إلى الفندق", other: "مكان آخر" },
+  airportsShort: { tzx: "طرابزون (TZX)", rzv: "ريزا أرتفين (RZV)", ist: "إسطنبول (IST)", saw: "صبيحة كوكجن (SAW)" },
+  placeHints: { tzx: "طرابزون", rzv: "بازار، ريزا", ist: "أرناؤوط كوي، إسطنبول", saw: "بنديك، إسطنبول", hotel: "اكتب اسم الفندق الآن أو أخبرنا به لاحقًا", other: "عنوان ضمن منطقة خدمتنا" },
   placeGroups: { airports: "المطارات", hotels: "الفنادق", others: "أماكن أخرى" },
   place: {
     hotelReturn: "الإعادة في الفندق", searchLabel: "ابحث عن مكان", searchPlaceholder: "مطار أو فندق أو منطقة", useTyped: "استخدم هذا المكان: {q}",
