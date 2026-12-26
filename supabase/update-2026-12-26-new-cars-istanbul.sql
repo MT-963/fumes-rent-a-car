@@ -27,7 +27,7 @@ select v.id, t.locale, t.name from public.vehicles v,
 where v.id = '11d5f0a6-6c3e-4c0e-9a55-2f2b6c1e0002' on conflict do nothing;
 insert into public.vehicle_images (vehicle_id, storage_path, width, height, is_primary, display_order)
 select v.id, t.path, 2400, 1350, t.ord = 0, t.ord from public.vehicles v,
-  (values ('/content/vehicles/volkswagen-amarok-front.webp', 0), ('/content/vehicles/volkswagen-amarok-rear.webp', 1)) as t(path, ord)
+  (values ('/content/vehicles/volkswagen-amarok-front.webp', 0), ('/content/vehicles/volkswagen-amarok-rear.webp', 1), ('/content/vehicles/volkswagen-amarok-front-seats.webp', 2), ('/content/vehicles/volkswagen-amarok-rear-seats.webp', 3), ('/content/vehicles/volkswagen-amarok-bed.webp', 4)) as t(path, ord)
 where v.id = '11d5f0a6-6c3e-4c0e-9a55-2f2b6c1e0002' and not exists (select 1 from public.vehicle_images x where x.vehicle_id = v.id)
 on conflict do nothing;
 
@@ -105,7 +105,7 @@ where setting_key = 'seo' and setting_value ->> 'siteUrl' = 'https://fumescarren
 
 commit;
 
--- Check: two cars (4 and 2 photos) and the new address.
+-- Check: two cars (4 and 5 photos) and the new address.
 select v.slug, v.model_year, v.fuel_type, count(i.id) as photos, (select setting_value ->> 'siteUrl' from public.site_settings where setting_key = 'seo') as site_url
 from public.vehicles v left join public.vehicle_images i on i.vehicle_id = v.id
 where v.slug in ('ford-tourneo-courier', 'volkswagen-amarok') group by v.id order by v.display_order;
