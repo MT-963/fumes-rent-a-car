@@ -20,9 +20,9 @@ import { Footer } from "@/components/site/footer";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
 import { MotionProvider } from "@/components/site/motion-provider";
 
-// Static HTML, refreshed immediately after any admin change and at least every five
-// minutes, so scheduled articles appear and ended offers disappear on time.
-export const revalidate = 300;
+// Static HTML, refreshed immediately after any admin change and otherwise once a day,
+// to stay within Cloudflare's free cache writes (docs/CLOUDFLARE.md).
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

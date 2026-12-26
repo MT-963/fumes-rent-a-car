@@ -5,7 +5,7 @@ import { getActiveVehicleSlugs } from "@/lib/data/public";
 import { getSiteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
-export const revalidate = 300;
+export const revalidate = 86400;
 
 const STATIC_PATHS = ["", "/vehicles", "/find-my-car", "/compare", "/about", "/contact", "/privacy", "/terms"];
 /** Index pages exist in a language only when something is published in it. */
