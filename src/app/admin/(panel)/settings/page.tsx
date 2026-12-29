@@ -1,6 +1,7 @@
 import { requireAdmin } from "@/lib/admin/auth";
 import { getDictionary } from "@/lib/i18n";
 import { getAdminDictionary } from "@/lib/i18n/admin";
+import { getGoogleReviews } from "@/lib/admin/google-reviews";
 import { defaultSettings } from "@/content/defaults";
 import { settingSchemas, type SiteSettings } from "@/content/types";
 import { PageHeader } from "@/components/admin/ui";
@@ -14,6 +15,7 @@ export default async function SettingsPage() {
   const { data, error } = await supabase.from("site_settings").select("setting_key, setting_value");
   if (error) throw new Error(error.message);
   const { data: cars } = await supabase.from("vehicles").select("slug, brand, model").order("display_order");
+  const google = await getGoogleReviews(supabase);
   const settings: SiteSettings = structuredClone(defaultSettings);
   for (const row of data ?? []) {
     const key = row.setting_key as keyof SiteSettings;
@@ -25,7 +27,7 @@ export default async function SettingsPage() {
   return (
     <>
       <PageHeader title={t.settings.title} subtitle={t.settings.subtitle} />
-      <SettingsForm settings={settings} serviceNames={serviceNames} cars={(cars ?? []).map((c) => ({ slug: c.slug, name: `${c.brand} ${c.model}` }))} />
+      <SettingsForm settings={settings} googleConnected={!!google?.connected && !!google.lastOkAt} serviceNames={serviceNames} cars={(cars ?? []).map((c) => ({ slug: c.slug, name: `${c.brand} ${c.model}` }))} />
     </>
   );
 }

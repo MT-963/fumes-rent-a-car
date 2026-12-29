@@ -451,14 +451,14 @@ isOneToOne: false
                   ]
                 },"reviews": {
                   Row: {
-                    "author_name": string,"body": string,"created_at": string,"display_order": number,"external_id": string | null,"id": string,"is_featured": boolean,"is_published": boolean,"locale": string,"photo_path": string | null,"rating": number,"review_date": string,"source": string,"source_url": string | null,"updated_at": string
+                    "author_name": string,"body": string,"created_at": string,"display_order": number,"external_id": string | null,"id": string,"is_featured": boolean,"is_published": boolean,"locale": string,"photo_path": string | null,"rating": number,"review_date": string,"source": string,"source_url": string | null,"synced_at": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "author_name": string,"body": string,"created_at"?: string,"display_order"?: number,"external_id"?: string | null,"id"?: string,"is_featured"?: boolean,"is_published"?: boolean,"locale": string,"photo_path"?: string | null,"rating": number,"review_date": string,"source"?: string,"source_url"?: string | null,"updated_at"?: string
+                    "author_name": string,"body": string,"created_at"?: string,"display_order"?: number,"external_id"?: string | null,"id"?: string,"is_featured"?: boolean,"is_published"?: boolean,"locale": string,"photo_path"?: string | null,"rating": number,"review_date": string,"source"?: string,"source_url"?: string | null,"synced_at"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "author_name"?: string,"body"?: string,"created_at"?: string,"display_order"?: number,"external_id"?: string | null,"id"?: string,"is_featured"?: boolean,"is_published"?: boolean,"locale"?: string,"photo_path"?: string | null,"rating"?: number,"review_date"?: string,"source"?: string,"source_url"?: string | null,"updated_at"?: string
+                    "author_name"?: string,"body"?: string,"created_at"?: string,"display_order"?: number,"external_id"?: string | null,"id"?: string,"is_featured"?: boolean,"is_published"?: boolean,"locale"?: string,"photo_path"?: string | null,"rating"?: number,"review_date"?: string,"source"?: string,"source_url"?: string | null,"synced_at"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -653,6 +653,24 @@ isOneToOne: false
           Functions: {
             "analytics_report":
 { Args: { "p_from": string,"p_to": string }; Returns: Json
+                           },
+"google_reviews_choose":
+{ Args: { "p_location": string }; Returns: Json
+                           },
+"google_reviews_configure":
+{ Args: { "p_client_id": string,"p_client_secret": string }; Returns: undefined
+                           },
+"google_reviews_connect":
+{ Args: { "p_code": string,"p_redirect_uri": string }; Returns: Json
+                           },
+"google_reviews_disconnect":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"google_reviews_status":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"google_reviews_sync":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "is_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean

@@ -15,6 +15,8 @@ export const table = (db: Client, name: string) => db.from(name as "faqs");
 export type ContentListRow = {
   id: string; title: string; subtitle: string; image: string | null; group: string | null;
   published: boolean; publishedAt: string | null; endsAt: string | null; featured: boolean; review: string | null; langs: Locale[];
+  /** Customer reviews: what the administrator needs to see before approving. */
+  opinion: { rating: number; date: string; body: string; google: boolean } | null;
 };
 export type Option = { value: string; label: string; group?: string };
 
@@ -36,6 +38,7 @@ export async function listContent(db: Client, key: CollectionKey, locale: Locale
   const select = def.trTable ? `*, tr:${def.trTable}(${listColumns(def)})` : "*";
   let query = table(db, def.table).select(select);
   query = def.ordered ? query.order("display_order") : query.order("updated_at", { ascending: false });
+  if (key === "reviews") query = query.order("review_date", { ascending: false });
   const { data, error } = await query.order("created_at");
   if (error) {
     if (isMissingTable(error.code)) return null;
@@ -57,6 +60,7 @@ export async function listContent(db: Client, key: CollectionKey, locale: Locale
       featured: Boolean(r.is_featured),
       review: (r.review_status ?? null) as string | null,
       langs: completeLocales(def, trs),
+      opinion: key === "reviews" ? { rating: Number(r.rating), date: String(r.review_date), body: String(r.body), google: Boolean(r.synced_at) } : null,
     };
   });
 }

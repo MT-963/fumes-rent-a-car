@@ -26,6 +26,11 @@ export function formatDate(value: string | Date, locale: Locale): string {
   }).format(new Date(value));
 }
 
+/** Date and time in Türkiye. */
+export function formatDateTime(value: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(numberLocales[locale], { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Istanbul", numberingSystem: "latn" }).format(new Date(value));
+}
+
 /** Build a localized public path, e.g. lp("en", "/vehicles") => "/en/vehicles" */
 export function lp(locale: Locale, path = ""): string {
   const clean = path === "/" ? "" : path;
