@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import {
   BadgePercent, Building2, Car, ChartNoAxesColumn, CircleQuestionMark, ExternalLink, FileText, FolderTree, Globe, Images, LayoutDashboard,
-  LibraryBig, LogOut, MapPinned, Megaphone, Menu, MessageCircle, MessageSquareQuote, Newspaper, Share2, Sparkles, SquareLibrary, Tags, X, type LucideIcon,
+  LibraryBig, LogOut, MapPinned, Menu, MessageCircle, MessageSquareQuote, Newspaper, Share2, Sparkles, SquareLibrary, Tags, X, type LucideIcon,
 } from "lucide-react";
 import { logout } from "@/app/admin/_actions/auth";
 import { Logo } from "@/components/site/logo";
@@ -46,7 +46,6 @@ export function AdminShell({ email, children }: { email: string; children: React
       { href: "/admin/media", label: c.nav.media, Icon: LibraryBig },
       { href: "/admin/library", label: c.nav.library, Icon: SquareLibrary },
     ] },
-    { label: c.groups.marketing, items: [{ href: "/admin/marketing", label: t.nav.marketing, Icon: Megaphone }] },
     { label: c.groups.settings, items: [
       { href: "/admin/settings#general", label: c.nav.company, Icon: Building2 },
       { href: "/admin/settings#contact", label: c.nav.contact, Icon: MessageCircle },

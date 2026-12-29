@@ -1,7 +1,7 @@
 import type { CmsDictionary } from "./cms-tr";
 
 const cms: CmsDictionary = {
-  groups: { fleet: "الأسطول", content: "المحتوى", marketing: "التسويق", settings: "الإعدادات" },
+  groups: { fleet: "الأسطول", content: "المحتوى", settings: "الإعدادات" },
   nav: { analytics: "الإحصائيات", pages: "الرئيسية والصفحات", media: "مكتبة الوسائط", library: "المحتوى الجاهز", company: "الشركة", contact: "التواصل وواتساب", social: "وسائل التواصل", seo: "SEO واللغات" },
   collections: {
     faq: { title: "الأسئلة الشائعة", subtitle: "الأسئلة والأجوبة التي تظهر في صفحة الأسئلة وفي الرئيسية.", add: "سؤال جديد" },

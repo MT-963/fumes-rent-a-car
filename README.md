@@ -10,9 +10,6 @@ calendar or payment.
   photos), page content in 3 languages, and site settings (company name,
   WhatsApp number, contact details, social links, logo, hero image, SEO),
   vehicle categories and availability.
-- **Marketing Studio:** `/admin/marketing`. Exports Instagram, Story and
-  WhatsApp Status images from the real vehicle records. See
-  [`docs/MARKETING-STUDIO.md`](docs/MARKETING-STUDIO.md).
 - **Data:** everything comes from Supabase (Postgres, Auth, Storage, RLS).
   Admin changes appear on the public site straight away.
 
@@ -75,7 +72,7 @@ Both create:
 | `20261221000300_storage.sql` | Public-read buckets `vehicle-images` and `site-assets` (JPEG/PNG/WebP/AVIF, max 5 MB). Only admins can upload, replace or delete |
 | `20261221000400_seed.sql` | The 4 initial vehicles (Renault Duster, Dacia Sandero, Hyundai Bayon, Citroën C5 Aircross) with names only, default page texts in 3 languages and default settings. Years, specs, prices and photos are left empty to be filled in from `/admin` |
 | `20261221000500_grants.sql` | Explicit table privileges for the API roles (newer Supabase projects don't grant them by default). RLS still decides which rows each role can read or change |
-| `20261222000600_categories_availability_campaigns.sql` | `vehicle_categories` (names in 3 languages; public read, admin write), `vehicles.availability`, and `marketing_campaigns` (admins only) |
+| `20261222000600_categories_availability_campaigns.sql` | `vehicle_categories` (names in 3 languages; public read, admin write), `vehicles.availability`, and `marketing_campaigns` (admins only; unused since the Marketing Studio was removed) |
 | `20261222000700_sandero_stepway_name.sql` | Names the Dacia "Sandero Stepway" in 3 languages |
 
 **Updating a database set up before 22 December 2026:** do not run `setup.sql`

@@ -52,8 +52,8 @@ cookie is set and no IP address, name, phone number or message is stored.
 Browsers that send "Do Not Track" or Global Privacy Control, known bots and
 signed-in administrators are not counted.
 
-- Country comes from Vercel's `x-vercel-ip-country` header. On another host it
-  is "unknown" unless that host provides the same header.
+- Country comes from Cloudflare's `cf-ipcountry` header. On another host it is
+  "unknown".
 - WhatsApp clicks are clicks on a button. They are not messages or bookings.
 - Before switching it on, add a sentence about it to the privacy policy and
   have it checked together with the rest of the legal texts.
