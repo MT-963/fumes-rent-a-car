@@ -160,6 +160,14 @@ export const inquirySettingsSchema = z.object({
   luggage: z.record(z.string().max(120), z.object({ large: suitcases, small: suitcases })).default({}),
 });
 
+/** The company's rating on Google, typed in by an administrator from the Google listing. */
+export const reviewsSettingsSchema = z.object({
+  enabled: z.boolean(),
+  rating: z.number().min(1).max(5),
+  count: z.number().int().min(1).max(1_000_000),
+  url: optionalUrl,
+});
+
 export type GeneralSettings = z.infer<typeof generalSettingsSchema>;
 export type ContactSettings = z.infer<typeof contactSettingsSchema>;
 export type SocialSettings = z.infer<typeof socialSettingsSchema>;
@@ -172,6 +180,7 @@ export const settingSchemas = {
   seo: seoSettingsSchema,
   analytics: analyticsSettingsSchema,
   inquiry: inquirySettingsSchema,
+  reviews: reviewsSettingsSchema,
 } as const;
 
 export type SettingKey = keyof typeof settingSchemas;
@@ -183,4 +192,5 @@ export type SiteSettings = {
   seo: SeoSettings;
   analytics: z.infer<typeof analyticsSettingsSchema>;
   inquiry: z.infer<typeof inquirySettingsSchema>;
+  reviews: z.infer<typeof reviewsSettingsSchema>;
 };
