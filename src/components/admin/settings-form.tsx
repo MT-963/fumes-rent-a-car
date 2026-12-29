@@ -127,6 +127,24 @@ export function SettingsForm({ settings, serviceNames, cars }: { settings: SiteS
         {saveBar("social")}
       </Card>
 
+      <Card id="google-rating" title={t.settings.googleRating} description={t.settings.googleRatingHint}>
+        <div className="space-y-5">
+          <Toggle id="google-rating-enabled" label={t.settings.googleRatingShow} checked={s.reviews.enabled} onChange={(enabled) => patch("reviews", { enabled })} />
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label={t.settings.googleRatingValue} htmlFor="google-rating-value" error={err("reviews.rating")}>
+              <Input id="google-rating-value" type="number" dir="ltr" min={1} max={5} step={0.1} value={s.reviews.rating || ""} onChange={(e) => patch("reviews", { rating: Number(e.target.value) })} />
+            </Field>
+            <Field label={t.settings.googleRatingCount} htmlFor="google-rating-count" error={err("reviews.count")}>
+              <Input id="google-rating-count" type="number" dir="ltr" min={1} step={1} value={s.reviews.count || ""} onChange={(e) => patch("reviews", { count: Number(e.target.value) })} />
+            </Field>
+          </div>
+          <Field label={t.settings.googleRatingUrl} htmlFor="google-rating-url" error={err("reviews.url")}>
+            <Input id="google-rating-url" type="url" dir="ltr" placeholder="https://" value={s.reviews.url} onChange={(e) => patch("reviews", { url: e.target.value })} />
+          </Field>
+        </div>
+        {saveBar("reviews")}
+      </Card>
+
       <Card id="inquiry" title={t.settings.inquiry} description={t.settings.inquiryHint}>
         <div className="space-y-5">
           {activeServices().filter((x) => !x.follows).map((x) => (

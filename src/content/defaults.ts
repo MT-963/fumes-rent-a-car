@@ -409,6 +409,8 @@ export const defaultSettings: SiteSettings = {
   },
   analytics: { enabled: false },
   inquiry: { disabledServices: [], luggage: {} },
+  // Read on the FUMES Google listing on 2026-12-29. Kept up to date in Admin > Settings.
+  reviews: { enabled: true, rating: 4.9, count: 410, url: "https://www.google.com/maps?cid=1640259199023535116" },
 };
 
 /** The four initial vehicles. Only identity fields — no invented specs. */

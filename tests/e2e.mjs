@@ -10,7 +10,7 @@
  */
 import { chromium } from "playwright-core";
 import { strict as assert } from "node:assert";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import path from "node:path";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
@@ -167,37 +167,6 @@ try {
   await category.getByRole("button", { name: /^(Sil|Delete|حذف):/ }).click();
   await page.locator("[data-sonner-toast][data-type=error]").waitFor();
   log("New category appears on the site in each language; a category in use cannot be deleted");
-
-  // --------------------------------------------------------- marketing studio
-  await page.goto(`${BASE}/admin/marketing`);
-  const canvasReady = () => page.locator("canvas[data-status=ready]").waitFor({ timeout: 20000 });
-  await canvasReady();
-  await page.selectOption("#studio-vehicle", vehicleId);
-  assert.ok((await page.inputValue("#studio-headline")).includes("E2E Testcar"), "vehicle name is filled in");
-  assert.ok((await page.inputValue("#studio-link")).includes(encodeURIComponent("E2E Testcar aracı")));
-  for (const [format, w, h] of [["portrait", 1080, 1350], ["square", 1080, 1080], ["story", 1080, 1920], ["status", 1080, 1920]]) {
-    await page.selectOption("#studio-format", format);
-    await page.waitForFunction(([cw, ch]) => {
-      const c = document.querySelector("canvas[data-status=ready]");
-      return c?.width === cw && c.height === ch;
-    }, [w, h]);
-    const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "PNG", exact: true }).click()]);
-    const png = readFileSync(await download.path());
-    assert.equal(png.toString("latin1", 1, 4), "PNG");
-    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [w, h], `${format} export size`);
-  }
-  await page.fill("#studio-headline", "E2E kampanya");
-  await page.fill("#studio-name", "E2E tasarım");
-  await page.getByRole("button", { name: /^(Kaydet|Save|حفظ)$/ }).click();
-  await page.locator("#studio-open option", { hasText: "E2E tasarım" }).waitFor({ state: "attached" });
-  await page.reload();
-  await canvasReady();
-  await page.selectOption("#studio-open", { label: "E2E tasarım" });
-  assert.equal(await page.inputValue("#studio-headline"), "E2E kampanya");
-  await page.getByRole("button", { name: /^(Sil|Delete|حذف)$/ }).click();
-  if (await page.locator("dialog[open]").count()) await page.locator("dialog[open]").getByRole("button", { name: /^(Sil|Delete|حذف)$/ }).click();
-  await page.waitForFunction(() => ![...document.querySelectorAll("#studio-open option")].some((o) => o.textContent.includes("E2E tasarım")));
-  log("Marketing Studio exports every format at its exact size; a design is saved, reopened and deleted");
 
   // --------------------------------------------------------- contact form
   await page.goto(`${BASE}/en/contact`);

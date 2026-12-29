@@ -1,7 +1,7 @@
 import type { CmsDictionary } from "./cms-tr";
 
 const cms: CmsDictionary = {
-  groups: { fleet: "Fleet", content: "Content", marketing: "Marketing", settings: "Settings" },
+  groups: { fleet: "Fleet", content: "Content", settings: "Settings" },
   nav: { analytics: "Analytics", pages: "Homepage and pages", media: "Media library", library: "Prepared content", company: "Company", contact: "Contact and WhatsApp", social: "Social media", seo: "SEO and languages" },
   collections: {
     faq: { title: "FAQ", subtitle: "Questions and answers shown on the FAQ page and the homepage.", add: "New question" },

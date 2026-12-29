@@ -1,8 +1,8 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
+import type { ReactNode } from "react";
 import type { HomeContent } from "@/content/types";
 import { WhatsAppIcon } from "@/components/icons/brand";
 import { buttonClasses } from "@/components/ui/button";
@@ -14,6 +14,8 @@ type Props = {
   imageUrl: string | null;
   fleetHref: string;
   whatsappUrl: string;
+  /** The rating line under the description. */
+  rating?: ReactNode;
 };
 
 /**
@@ -22,23 +24,19 @@ type Props = {
  * screens: the photo fills the whole section, the text sits over the sky and sea
  * beside the car, and the search panel stands along the lower edge.
  */
-export function Hero({ content, imageUrl, fleetHref, whatsappUrl }: Props) {
+export function Hero({ content, imageUrl, fleetHref, whatsappUrl, rating }: Props) {
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-white lg:justify-start lg:bg-night">
-      <motion.div
-        className="relative min-h-[15rem] flex-1 sm:min-h-[20rem] overflow-hidden bg-mist lg:absolute lg:inset-0 lg:-z-10"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-      >
+      {/* No fade-in: the photo is the largest thing on the screen and should show as soon as it has loaded. */}
+      <div className="relative min-h-[15rem] flex-1 sm:min-h-[20rem] overflow-hidden bg-mist lg:absolute lg:inset-0 lg:-z-10">
         {imageUrl ? (
-          <Image src={imageUrl} alt="" fill priority sizes="(min-width: 1024px) 100vw, 220vw" quality={90} className="object-cover object-[37%_center] lg:object-[0%_center] rtl:object-[66%_center] rtl:lg:object-[100%_center]" />
+          <Image src={imageUrl} alt="" fill priority sizes="(min-width: 1024px) 100vw, 105vw" quality={80} className="object-cover object-[37%_center] lg:object-[0%_center] rtl:object-[66%_center] rtl:lg:object-[100%_center]" />
         ) : (
           <HeroBackdrop />
         )}
         {/* One light layer: a little shade for the navigation and, on large screens, behind the text. */}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,20,32,0.5)_0%,rgba(12,20,32,0)_8rem)] lg:bg-[radial-gradient(70%_78%_at_0%_22%,rgba(12,20,32,0.56)_0%,rgba(12,20,32,0.42)_50%,rgba(12,20,32,0)_100%),linear-gradient(180deg,rgba(12,20,32,0.5)_0%,rgba(12,20,32,0.38)_4rem,rgba(12,20,32,0)_10rem)] lg:rtl:bg-[radial-gradient(70%_78%_at_100%_22%,rgba(12,20,32,0.56)_0%,rgba(12,20,32,0.42)_50%,rgba(12,20,32,0)_100%),linear-gradient(180deg,rgba(12,20,32,0.5)_0%,rgba(12,20,32,0.38)_4rem,rgba(12,20,32,0)_10rem)]" />
-      </motion.div>
+      </div>
 
       <div className="container-x relative flex flex-col gap-6 pt-6 pb-8 text-coal lg:flex-1 lg:justify-between lg:gap-10 lg:pt-28 lg:pb-10 lg:text-white">
         <div className="contents lg:block lg:max-w-[36rem]">
@@ -53,6 +51,7 @@ export function Hero({ content, imageUrl, fleetHref, whatsappUrl }: Props) {
           <p style={{ animationDelay: "0.26s" }} className="motion-safe:animate-float-in mt-3 max-w-md text-base leading-relaxed text-muted lg:mt-5 lg:text-lg lg:text-white">
             {content.description}
           </p>
+          {rating && <div style={{ animationDelay: "0.30s" }} className="motion-safe:animate-float-in mt-3 lg:mt-5">{rating}</div>}
           </div>
           <div style={{ animationDelay: "0.34s" }} className="motion-safe:animate-float-in order-last flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-8">
             <a

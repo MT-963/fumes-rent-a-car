@@ -1,5 +1,5 @@
 const cms = {
-  groups: { fleet: "Filo", content: "İçerik", marketing: "Pazarlama", settings: "Ayarlar" },
+  groups: { fleet: "Filo", content: "İçerik", settings: "Ayarlar" },
   nav: { analytics: "İstatistikler", pages: "Ana sayfa ve sayfalar", media: "Medya kütüphanesi", library: "Hazır içerikler", company: "Şirket", contact: "İletişim ve WhatsApp", social: "Sosyal medya", seo: "SEO ve diller" },
   collections: {
     faq: { title: "Sık sorulan sorular", subtitle: "SSS sayfasında ve ana sayfada gösterilen soru ve cevaplar.", add: "Yeni soru" },

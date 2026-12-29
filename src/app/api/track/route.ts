@@ -37,8 +37,8 @@ export async function POST(request: NextRequest) {
   const parsed = schema.safeParse(input);
   if (!parsed.success) return done();
   const e = parsed.data;
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "";
-  const country = request.headers.get("x-vercel-ip-country") ?? "";
+  const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "";
+  const country = request.headers.get("cf-ipcountry") ?? "";
   const device = /ipad|tablet|(android(?!.*mobile))/i.test(agent) ? "tablet" : /mobi|iphone|android/i.test(agent) ? "mobile" : "desktop";
   const optional = (value: string | null) => (value || null) as string;
 
