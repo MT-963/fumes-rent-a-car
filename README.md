@@ -132,7 +132,12 @@ Studio or the Auth admin API, then insert them into `admin_users`.
 | `npm run db:bundle` | Rebuild `supabase/setup.sql` from the migrations |
 | `npm run test:e2e` | End-to-end test (see below) |
 
-## 6. Deploy (Vercel)
+## 6. Deploy
+
+The live site runs on Cloudflare (branch `cloudflare`, see
+`docs/CLOUDFLARE.md` there). Pushes no longer deploy to Vercel: `vercel.json`
+turns automatic deployments off. To host a copy on Vercel again, remove that
+setting and follow these steps:
 
 1. Import the GitHub repository in Vercel (framework: Next.js).
 2. Add the three environment variables from section 2 for Production (and
