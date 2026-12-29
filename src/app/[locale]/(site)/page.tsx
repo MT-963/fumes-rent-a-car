@@ -187,7 +187,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <section className="overflow-hidden bg-soft py-20 md:py-28">
           <div className="container-x">
             <SectionHeading title={c.reviews.homeTitle} />
-            <GoogleRating value={settings.reviews} locale={locale} t={c.reviews} className="mt-4 text-base" />
+            <GoogleRating value={settings.reviews} locale={locale} t={c.reviews} showDate className="mt-4 text-base" />
             <div className="mt-12">
               <Carousel label={c.reviews.homeTitle} previous={c.common.previous} next={c.common.next} itemClass="w-[82vw] sm:w-[60vw] lg:w-[calc((100%-4rem)/3)]">
                 {reviews.map((r) => <ReviewCard key={r.id} review={r} locale={locale} t={c.reviews} />)}

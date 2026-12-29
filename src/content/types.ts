@@ -165,7 +165,7 @@ export const reviewsSettingsSchema = z.object({
   enabled: z.boolean(),
   rating: z.number().min(1).max(5),
   count: z.number().int().min(1).max(1_000_000),
-  /** The day the numbers were read on Google; shown beside them. */
+  /** The day the numbers were read on Google; shown beside them above the reviews. */
   asOf: z.iso.date().or(z.literal("")).default(""),
   url: optionalUrl,
 });

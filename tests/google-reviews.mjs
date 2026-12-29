@@ -174,15 +174,16 @@ try {
   const today = sql("select (now() at time zone 'Europe/Istanbul')::date");
   const score = () => JSON.parse(sql("select setting_value from public.site_settings where setting_key='reviews'"));
   assert.deepEqual([score().rating, score().count, score().asOf], [4.8, 66, today]);
-  await eventually(async () => { const h = await html("/en"); return h.includes(">4.8<") && h.includes(`dateTime="${today}"`); }, "the new score on the homepage");
+  await eventually(async () => { const h = await html("/en"); return h.includes(">4.8<") && !h.includes(`dateTime="${today}"`); }, "the new score on the homepage");
   assert.ok(!(await html("/en")).includes("E2E Sam"));
-  log("The score, the number and the date are on the homepage without any approval");
+  log("The score and the number are on the homepage without any approval");
 
   /* -------------------------------- approval -------------------------------- */
   await page.getByRole("button", { name: "Approve: E2E Sam" }).click();
   await eventually(async () => (await html("/en")).includes("E2E Sam"), "the approved review on the homepage");
   assert.equal(count("is_published"), 1);
-  log("One click shows one review");
+  assert.equal((await html("/en")).split(`dateTime="${today}"`).length, 2);
+  log("One click shows one review; the date of the score stands above the reviews");
   await page.getByRole("button", { name: /Approve the waiting Google reviews \(64\)/ }).click();
   await page.locator("dialog[open]").getByRole("button", { name: "Approve", exact: true }).click();
   await eventually(() => count("is_published") === 65, "all approved");

@@ -64,7 +64,8 @@ Every night at 03:10 Turkish time the database asks the Google Business Profile
 Reviews API for the score and the reviews (`supabase/migrations/20261229000100_google_reviews.sql`):
 
 - the score, the number of reviews and their date go to the setting `reviews`
-  and show on the homepage without approval,
+  and show on the homepage without approval (the date only above the reviews,
+  not under the main heading),
 - every review with a text arrives **unpublished** in /admin/reviews and shows
   after the administrator approves it, one by one or all at once. Low scores
   arrive like the others. A review whose text or stars change on Google waits
