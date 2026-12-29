@@ -56,13 +56,13 @@ alter table public.reviews add column if not exists synced_at timestamptz;
 -- ---------------------------------------------------------------------
 -- Helpers
 -- ---------------------------------------------------------------------
--- Google may return its translation together with the customer's own words.
+-- Google may return its translation together with the customer's own words,
+-- with these marks in English or in the language of the account.
 create or replace function private.review_original(p_text text)
 returns text language sql immutable set search_path = '' as $$
   select left(btrim(case
-    when strpos(p_text, '(Original)') > 0 then split_part(p_text, '(Original)', 2)
-    when strpos(p_text, '(Translated by Google)') > 0 then split_part(p_text, '(Translated by Google)', 1)
-    else p_text end, E' \n\r\t'), 3000);
+    when p_text ~ '\((Original|Orijinal)\)' then regexp_replace(p_text, '^.*?\((Original|Orijinal)\)', '')
+    else regexp_replace(p_text, '\((Translated by Google|Google tarafından çevrildi)\).*$', '') end, E' \n\r\t'), 3000);
 $$;
 
 -- The site has three languages; the administrator can correct a wrong guess.

@@ -42,9 +42,11 @@ const google = {
     review("e2e-ar", "E2E أحمد", 5, "سيارة نظيفة وتعامل ممتاز", "2026-12-21"),
     review("e2e-en", "E2E Sam", 4, "Smooth handover at the airport.", "2026-12-22"),
     review("e2e-word", "E2E Word", "FOUR", "(Translated by Google) Good car\n\n(Original)\nGüzel araba", "2026-12-19"),
+    review("e2e-word-tr", "E2E Word TR", 5, "(Google tarafından çevrildi) Harika hizmet.\n\n(Orijinal)\nخدمة رائعة", "2026-12-16"),
+    review("e2e-word-end", "E2E Word end", 5, "Kind people\n\n(Translated by Google)\nNazik insanlar", "2026-12-15"),
     review("e2e-stars", "E2E Stars only", 5, undefined, "2026-12-18"),
     review("e2e-long", "E2E Long", 1, "Too slow. ".repeat(400), "2026-12-17"),
-    ...Array.from({ length: 60 }, (_, i) => review(`e2e-n${i}`, `E2E Guest ${i}`, 5, `Trip number ${i} went well.`, "2026-11-01")),
+    ...Array.from({ length: 58 }, (_, i) => review(`e2e-n${i}`, `E2E Guest ${i}`, 5, `Trip number ${i} went well.`, "2026-11-01")),
   ],
 };
 const server = createServer((req, res) => {
@@ -168,6 +170,7 @@ try {
   const [tr, ar, en, word, long] = ["e2e-tr", "e2e-ar", "e2e-en", "e2e-word", "e2e-long"].map(one);
   assert.deepEqual([tr.locale, ar.locale, en.locale, word.locale], ["tr", "ar", "en", "tr"]);
   assert.deepEqual([word.rating, word.body, en.rating, tr.review_date, tr.source], [4, "Güzel araba", 4, "2026-12-20", "google"]);
+  assert.deepEqual([one("e2e-word-tr").body, one("e2e-word-tr").locale, one("e2e-word-end").body], ["خدمة رائعة", "ar", "Kind people"]);
   assert.equal(long.rating, 1);
   assert.equal(long.body.length <= 3000, true);
   log("Language, stars, date and the customer's own words are read correctly; low scores arrive too");
