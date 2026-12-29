@@ -1,6 +1,7 @@
 import "server-only";
 import type { Metadata } from "next";
 import { locales, localeMeta, type Locale } from "@/lib/i18n/config";
+import { INTERNATIONAL_LOCALE } from "@/lib/i18n/negotiate";
 import { getSiteSettings, assetUrl } from "@/lib/data/public";
 
 export async function getSiteUrl(): Promise<string> {
@@ -39,7 +40,8 @@ export async function buildMetadata({ locale, path, title, description, image, n
     const own = paths ? paths[l] : path;
     if (own !== undefined) languages[l] = `${siteUrl}/${l}${own}`;
   }
-  languages["x-default"] = languages[settings.general.defaultLocale] ?? Object.values(languages)[0];
+  // For people whose language the site does not have, as in src/proxy.ts.
+  languages["x-default"] = languages[INTERNATIONAL_LOCALE] ?? languages[settings.general.defaultLocale] ?? Object.values(languages)[0];
 
   const fullTitle = title ? `${title} | ${settings.general.companyName}` : siteTitle;
 

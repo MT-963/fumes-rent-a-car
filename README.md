@@ -149,7 +149,8 @@ Any Node.js host that runs `next build && next start` works the same way.
 ## 7. How it works
 
 - **Languages.** `/tr`, `/ar`, `/en`. Visitors without a prefix go to their last
-  chosen language, otherwise to the default language set in admin. The switcher
+  chosen language, otherwise to the language of their device (English when the
+  site does not have it), otherwise to the default set in admin. The switcher
   keeps the current page. Arabic uses `dir="rtl"` and an Arabic font. All
   admin-managed text (vehicles, pages, settings) has TR, AR and EN fields; if
   AR or EN is empty, the Turkish text is shown.
