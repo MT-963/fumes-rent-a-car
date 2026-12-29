@@ -60,17 +60,41 @@ signed-in administrators are not counted.
 
 ## Google reviews
 
-Not connected. Reviews are typed in by an administrator, with their source and
-an optional link. Only real reviews may be entered.
+Every night at 03:10 Turkish time the database asks the Google Business Profile
+Reviews API for the score and the reviews (`supabase/migrations/20261229000100_google_reviews.sql`):
 
-The database is ready for an official connection: `reviews.source` has the value
-`google` and `reviews.external_id` is unique, so an import can update a review
-instead of adding it twice. It would need:
+- the score, the number of reviews and their date go to the setting `reviews`
+  and show on the homepage without approval (the date only above the reviews,
+  not under the main heading),
+- every review with a text arrives **unpublished** in /admin/reviews and shows
+  after the administrator approves it, one by one or all at once. Low scores
+  arrive like the others. A review whose text or stars change on Google waits
+  for approval again; one that Google no longer returns is deleted,
+- the homepage shows the 12 newest approved reviews, the visitor's language first,
+- the public pages pick up the night's changes at their daily refresh. "Update
+  now" and approving refresh them at once,
+- an error changes nothing on the site and is explained in the panel. Google
+  content that could not be refreshed for 30 days is deleted (Google's policy).
 
-1. a verified Google Business Profile for FUMES, and approved access to the
-   Google Business Profile API (or a Places API key),
-2. the credentials as server-only environment variables, never `NEXT_PUBLIC_`,
-3. a scheduled server job that saves reviews **unpublished**, following Google's
-   rules on showing and storing them.
+The work is done inside Supabase (`http`, `pg_cron`, Vault), so the website has
+no Google key and Cloudflare needs no secret or schedule. The keys are encrypted
+and cannot be read back through the API or the panel.
 
-Reviews must not be collected by scraping.
+To connect it, once:
+
+1. Run `supabase/update-2026-12-29-google-reviews.sql` in the Supabase SQL Editor.
+2. With the Google account that owns or manages the listing: create a Google
+   Cloud project and apply for Business Profile API access with its project
+   number ("Application for Basic API Access"; Google answers within 14 days).
+   A quota of 0 means that it is not approved yet.
+3. In that project enable `businessprofilereviews.googleapis.com` and
+   `mybusinessbusinessinformation.googleapis.com`.
+4. Set up the OAuth consent screen (external) and publish it **in production**.
+   In "Testing" the permission ends after 7 days. Google shows an "unverified
+   app" warning; that is expected, because only FUMES uses it.
+5. Create an OAuth client (web application) with the redirect address shown in
+   /admin/reviews, paste its ID and secret there, and press "Connect".
+
+The Reviews API is `v1alpha`: Google may change it. `npm run test:google` runs
+the whole path against a stand-in for Google. Reviews must not be collected by
+scraping, and reviews from other places are still typed in by hand.

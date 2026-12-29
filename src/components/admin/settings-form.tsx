@@ -14,7 +14,10 @@ import { Card, Field, Input, Select, Textarea, Toggle } from "./ui";
 import { activeServices } from "@/lib/inquiry/services";
 import { actionErrorMessage, fmt, useAdmin } from "./admin-context";
 
-export function SettingsForm({ settings, serviceNames, cars }: { settings: SiteSettings; serviceNames: Record<string, string>; cars: { slug: string; name: string }[] }) {
+/** Today in Türkiye, as YYYY-MM-DD. */
+const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
+
+export function SettingsForm({ settings, googleConnected, serviceNames, cars }: { settings: SiteSettings; googleConnected: boolean; serviceNames: Record<string, string>; cars: { slug: string; name: string }[] }) {
   const { t } = useAdmin();
   const router = useRouter();
   const [s, setS] = useState<SiteSettings>(settings);
@@ -127,15 +130,15 @@ export function SettingsForm({ settings, serviceNames, cars }: { settings: SiteS
         {saveBar("social")}
       </Card>
 
-      <Card id="google-rating" title={t.settings.googleRating} description={t.settings.googleRatingHint}>
+      <Card id="google-rating" title={t.settings.googleRating} description={googleConnected ? t.cms.google.auto : t.settings.googleRatingHint}>
         <div className="space-y-5">
           <Toggle id="google-rating-enabled" label={t.settings.googleRatingShow} checked={s.reviews.enabled} onChange={(enabled) => patch("reviews", { enabled })} />
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label={t.settings.googleRatingValue} htmlFor="google-rating-value" error={err("reviews.rating")}>
-              <Input id="google-rating-value" type="number" dir="ltr" min={1} max={5} step={0.1} value={s.reviews.rating || ""} onChange={(e) => patch("reviews", { rating: Number(e.target.value) })} />
+              <Input id="google-rating-value" disabled={googleConnected} type="number" dir="ltr" min={1} max={5} step={0.1} value={s.reviews.rating || ""} onChange={(e) => patch("reviews", { rating: Number(e.target.value), asOf: today() })} />
             </Field>
             <Field label={t.settings.googleRatingCount} htmlFor="google-rating-count" error={err("reviews.count")}>
-              <Input id="google-rating-count" type="number" dir="ltr" min={1} step={1} value={s.reviews.count || ""} onChange={(e) => patch("reviews", { count: Number(e.target.value) })} />
+              <Input id="google-rating-count" disabled={googleConnected} type="number" dir="ltr" min={1} step={1} value={s.reviews.count || ""} onChange={(e) => patch("reviews", { count: Number(e.target.value), asOf: today() })} />
             </Field>
           </div>
           <Field label={t.settings.googleRatingUrl} htmlFor="google-rating-url" error={err("reviews.url")}>

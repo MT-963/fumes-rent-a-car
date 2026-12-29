@@ -25,4 +25,9 @@ bundle("supabase/update-2026-12-22-expansion.sql", "update for FAQ, services, bl
   "For a database that already runs update-2026-12-22.sql. Paste into SQL Editor → Run.",
   "Only adds new tables, functions and access rules. It does not change or delete",
   "vehicles, photos, texts, settings or administrators. Running it twice is safe.",
-], files.filter((f) => f >= "20261222000800"));
+], files.filter((f) => f >= "20261222000800" && f < "20261229"));
+bundle("supabase/update-2026-12-29-google-reviews.sql", "update for the automatic Google reviews", [
+  "For a database that already runs update-2026-12-22-expansion.sql. Paste into SQL Editor → Run.",
+  "Adds the connection, a nightly job and one column. It does not change or delete",
+  "vehicles, photos, texts, settings, reviews or administrators. Running it twice is safe.",
+], files.filter((f) => f >= "20261229"));

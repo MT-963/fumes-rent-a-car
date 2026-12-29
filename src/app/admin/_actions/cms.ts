@@ -158,6 +158,20 @@ export async function setContentFlag(key: string, id: string, field: "is_publish
   return { ok: true };
 }
 
+/** Publishes many items without translations (customer reviews) and refreshes the website once. */
+export async function publishAll(key: string, ids: string[]): Promise<ActionResult> {
+  const { admin, error } = await adminOrError();
+  if (!admin) return error;
+  const def = getCollection(key);
+  if (!def?.publish || def.trTable || !z.array(uuid).min(1).max(5000).safeParse(ids).success) return { ok: false, error: "invalid" };
+  for (let i = 0; i < ids.length; i += 100) {
+    const { error: e } = await table(admin.supabase, def.table).update({ is_published: true } as never).in("id", ids.slice(i, i + 100));
+    if (e) return dbError(e.code);
+  }
+  done(key);
+  return { ok: true };
+}
+
 export async function deleteContent(key: string, id: string): Promise<ActionResult> {
   const { admin, error } = await adminOrError();
   if (!admin) return error;

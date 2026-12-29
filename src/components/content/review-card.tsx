@@ -13,7 +13,7 @@ export function ReviewCard({ review: r, locale, t }: { review: ReviewView; local
       <p role="img" aria-label={fmt(t.rating, { n: r.rating })} className="flex gap-1">
         {[1, 2, 3, 4, 5].map((n) => <Star key={n} aria-hidden className={cn("size-4", n <= r.rating ? "fill-gold text-gold" : "text-coal/20")} />)}
       </p>
-      <blockquote lang={r.locale} dir={localeMeta[r.locale].dir} className="mt-5 text-lg leading-relaxed whitespace-pre-line">{r.body}</blockquote>
+      <blockquote lang={r.locale} dir={localeMeta[r.locale].dir} className="mt-5 line-clamp-[9] text-lg leading-relaxed whitespace-pre-line">{r.body}</blockquote>
       <figcaption className="mt-auto flex items-center gap-4 pt-7 text-sm">
         {r.photoUrl && <Image src={r.photoUrl} alt="" width={48} height={48} className="size-12 rounded-full object-cover" />}
         <span>

@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { ArrowDown, ArrowUp, Eye, EyeOff, ImageIcon, Pencil, Star, Trash2 } from "lucide-react";
-import { deleteContent, reorderContent, setContentFlag } from "@/app/admin/_actions/cms";
+import { deleteContent, publishAll, reorderContent, setContentFlag } from "@/app/admin/_actions/cms";
 import type { ContentListRow, Option } from "@/lib/admin/content-queries";
 import { CATEGORY_KINDS, collections, REVIEW_STATUSES, type CollectionDef, type CollectionKey } from "@/lib/content/collections";
 import { locales } from "@/lib/i18n/config";
@@ -27,6 +27,7 @@ export function ContentList({ collection, rows, categories, now }: { collection:
   const [pending, start] = useTransition();
   const [f, setF] = useState({ q: "", state: "", review: "", missing: "", group: "" });
   const [publishing, setPublishing] = useState(false);
+  const [approving, setApproving] = useState(false);
   const [removing, setRemoving] = useState<ContentListRow | null>(null);
   const kinds = collection === "content-categories";
   const groups: Option[] = kinds ? CATEGORY_KINDS.map((k) => ({ value: k, label: c.options.kind[k] })) : categories;
@@ -64,6 +65,7 @@ export function ContentList({ collection, rows, categories, now }: { collection:
       if (failed) toast.error(actionErrorMessage(t, failed));
       router.refresh();
     });
+  const waiting = shown.filter((r) => r.opinion?.google && !r.published);
   const move = (id: string, by: number) => {
     const ids = rows.map((r) => r.id);
     const i = ids.indexOf(id);
@@ -93,6 +95,7 @@ export function ContentList({ collection, rows, categories, now }: { collection:
         {filtered && def.ordered ? ` · ${c.list.orderHint}` : ""}
       </p>
       {ready.length > 0 && <Button type="button" variant="gold" className="mb-4" disabled={pending} onClick={() => setPublishing(true)}>{fmt(c.list.publishReady, { n: ready.length })}</Button>}
+      {waiting.length > 1 && <Button type="button" variant="gold" className="mb-4" disabled={pending} onClick={() => setApproving(true)}>{fmt(c.google.approveAll, { n: waiting.length })}</Button>}
       {!shown.length && <p className="border border-dashed border-ivory/15 p-12 text-center text-steel">{c.list.noMatch}</p>}
       <ul className={cn("divide-y divide-ivory/10 border-ivory/10 bg-graphite", shown.length && "border", pending && "opacity-60")}>
         {shown.map((r) => {
@@ -117,10 +120,15 @@ export function ContentList({ collection, rows, categories, now }: { collection:
                         {locales.map((l) => <span key={l} className={cn("rounded-xs px-1 uppercase", r.langs.includes(l) ? "bg-ivory/10 text-ivory" : "text-ivory/30 line-through")}>{l}</span>)}
                       </span>
                     )}
+                    {r.opinion && <span className="text-xs text-steel"><span aria-label={`${r.opinion.rating} / 5`} role="img" className="text-gold">{"★".repeat(r.opinion.rating)}</span> · {formatDate(r.opinion.date, locale)}{r.opinion.google ? " · Google" : ""}</span>}
                   </div>
+                  {r.opinion && <p dir="auto" className="mt-2 line-clamp-3 max-w-3xl text-sm leading-relaxed text-steel">{r.opinion.body}</p>}
                 </div>
               </div>
               <div className={cn("flex shrink-0 items-center md:justify-end", pending && "pointer-events-none")}>
+                {r.opinion?.google && !r.published && (
+                  <Button type="button" size="sm" className="me-2" aria-label={`${c.google.approve}: ${r.title}`} onClick={() => run(() => publishAll(collection, [r.id]), c.list.updated)}>{c.google.approve}</Button>
+                )}
                 {def.ordered && (
                   <>
                     <button type="button" className={iconBtn} aria-label={`${c.list.up}: ${r.title}`} title={c.list.up} disabled={!!filtered || index === 0} onClick={() => move(r.id, -1)}><ArrowUp className="size-4" /></button>
@@ -149,6 +157,15 @@ export function ContentList({ collection, rows, categories, now }: { collection:
       <ConfirmDialog
         open={publishing} title={fmt(c.list.publishReady, { n: ready.length })} text={fmt(c.list.publishReadyText, { n: ready.length })}
         confirmLabel={c.list.publish} cancelLabel={t.common.cancel} busy={pending} onCancel={() => setPublishing(false)} onConfirm={publishReady}
+      />
+      <ConfirmDialog
+        open={approving} title={fmt(c.google.approveAll, { n: waiting.length })} text={fmt(c.google.approveAllText, { n: waiting.length })}
+        confirmLabel={c.google.approve} cancelLabel={t.common.cancel} busy={pending} onCancel={() => setApproving(false)}
+        onConfirm={() => run(async () => {
+          const res = await publishAll(collection, waiting.map((r) => r.id));
+          setApproving(false);
+          return res;
+        }, fmt(c.google.approved, { n: waiting.length }))}
       />
       <ConfirmDialog
         open={removing !== null} title={c.list.deleteTitle} text={fmt(c.list.deleteText, { name: removing?.title ?? "" })}

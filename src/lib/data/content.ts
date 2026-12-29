@@ -249,12 +249,14 @@ export async function getOffers(locale: Locale): Promise<OfferView[]> {
 
 export type ReviewView = { id: string; author: string; rating: number; body: string; date: string; photoUrl: string | null; source: string; sourceUrl: string | null; locale: Locale };
 
-/** Featured reviews; those written in the visitor's language come first. */
+const HOME_REVIEWS = 12;
+
+/** Featured reviews for the homepage; those written in the visitor's language come first. */
 export const getReviews = cache(async (locale: Locale): Promise<ReviewView[]> => {
-  const list = rows(await createPublicClient().from("reviews").select("*").eq("is_featured", true).order("display_order").order("review_date", { ascending: false }), "reviews");
-  return list
-    .map((r) => ({ id: r.id, author: r.author_name, rating: r.rating, body: r.body, date: r.review_date, photoUrl: contentImageUrl(r.photo_path), source: r.source, sourceUrl: r.source_url, locale: r.locale as Locale }))
-    .sort((a, b) => Number(b.locale === locale) - Number(a.locale === locale));
+  const query = () => createPublicClient().from("reviews").select("*").eq("is_featured", true).order("display_order").order("review_date", { ascending: false }).limit(HOME_REVIEWS);
+  const [own, others] = await Promise.all([query().eq("locale", locale), query().neq("locale", locale)]);
+  return [...rows(own, "reviews"), ...rows(others, "reviews")].slice(0, HOME_REVIEWS)
+    .map((r) => ({ id: r.id, author: r.author_name, rating: r.rating, body: r.body, date: r.review_date, photoUrl: contentImageUrl(r.photo_path), source: r.source, sourceUrl: r.source_url, locale: r.locale as Locale }));
 });
 
 /* ------------------------------ gallery ------------------------------ */
