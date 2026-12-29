@@ -1,9 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { defaultLocale, isLocale, type Locale } from "@/lib/i18n/config";
+import { localeFromHeader } from "@/lib/i18n/negotiate";
 
 /* -------------------------------------------------------------------------
- * 1. Locale routing: "/vehicles" -> "/tr/vehicles" (cookie or site default)
+ * 1. Locale routing: "/vehicles" -> "/ar/vehicles". The language the visitor
+ *    picked on the site comes first, then the language of the device, then the
+ *    site default. An address that already names a language is left alone.
  * 2. Admin: refresh the Supabase session cookie and send signed-out
  *    visitors to /admin/login. (Real authorization happens server-side in
  *    the admin layout, every server action, and Postgres RLS.)
@@ -83,10 +86,14 @@ export async function proxy(request: NextRequest) {
   if (isLocale(first)) return NextResponse.next();
 
   const cookieLocale = request.cookies.get("NEXT_LOCALE")?.value;
-  const locale = isLocale(cookieLocale) ? cookieLocale : await siteDefaultLocale();
+  const locale = isLocale(cookieLocale) ? cookieLocale : (localeFromHeader(request.headers.get("accept-language")) ?? (await siteDefaultLocale()));
   const target = request.nextUrl.clone();
   target.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(target);
+  const response = NextResponse.redirect(target);
+  // The answer differs per visitor, so no browser or CDN may reuse it.
+  response.headers.set("Cache-Control", "private, no-store");
+  response.headers.set("Vary", "Accept-Language, Cookie");
+  return response;
 }
 
 export const config = {
