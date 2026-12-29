@@ -17,7 +17,7 @@ import { ReviewCard } from "@/components/content/review-card";
 import { ServiceIcon } from "@/components/content/service-icon";
 import { SectionHeading } from "@/components/site/section-heading";
 import { OfficeMap } from "@/components/site/office-map";
-import { GoogleReviewsLink } from "@/components/site/google-reviews-link";
+import { GoogleRating } from "@/components/site/google-rating";
 import { Reveal } from "@/components/site/reveal";
 import { HorizonField } from "@/components/site/horizon-field";
 import { VehicleCard } from "@/components/vehicles/vehicle-card";
@@ -66,7 +66,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <>
       <Hero content={content.hero} imageUrl={heroImage} fleetHref={`/${locale}/vehicles`} whatsappUrl={whatsappUrl}
-        reviewsLink={<GoogleReviewsLink value={settings.reviews} t={c.reviews} />} />
+        rating={<GoogleRating value={settings.reviews} locale={locale} t={c.reviews} />} />
 
       {/* Confirmed benefits, managed under Services */}
       {benefits.length > 0 && (
@@ -187,7 +187,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <section className="overflow-hidden bg-soft py-20 md:py-28">
           <div className="container-x">
             <SectionHeading title={c.reviews.homeTitle} />
-            <GoogleReviewsLink value={settings.reviews} t={c.reviews} className="mt-4 text-base" />
+            <GoogleRating value={settings.reviews} locale={locale} t={c.reviews} className="mt-4 text-base" />
             <div className="mt-12">
               <Carousel label={c.reviews.homeTitle} previous={c.common.previous} next={c.common.next} itemClass="w-[82vw] sm:w-[60vw] lg:w-[calc((100%-4rem)/3)]">
                 {reviews.map((r) => <ReviewCard key={r.id} review={r} locale={locale} t={c.reviews} />)}

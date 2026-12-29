@@ -74,16 +74,3 @@ instead of adding it twice. It would need:
    rules on showing and storing them.
 
 Reviews must not be collected by scraping.
-
-The website shows only a link to the reviews on Google, never the score, the
-stars, the number of reviews or copied texts:
-
-- Türkiye's advertising regulation (Ticari Reklam ve Haksız Ticari Uygulamalar
-  Yönetmeliği, art. 28/B, in force since 1 August 2026) does not allow
-  publishing reviews from a channel that cannot verify the purchase, or using
-  them in advertising. Its definition of a review includes scores and stars.
-- Google asks for the reviewer's consent before a review is used in marketing.
-
-A review entered in the admin must therefore come from a customer whose rental
-FUMES can prove. Reviews must not be chosen by whether they are positive, and
-stay up for at least a year.
