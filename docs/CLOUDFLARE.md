@@ -33,6 +33,13 @@ This lives on the `cloudflare` branch. The live site stays on Vercel and deploys
 The build stops with `EPERM: operation not permitted, symlink` unless Windows allows symlinks
 (Developer Mode). Build on Linux, or let Cloudflare build from GitHub.
 
+## Photos
+
+Cloudflare does not cache what the Images binding returns. `cloudflare/worker.mjs` (the `main` of
+`wrangler.jsonc`) sits in front of the OpenNext worker and keeps every resized photo: 30 days at
+Cloudflare, one day in the browser. Pages are not cached there. If a photo in `public/` is replaced,
+give the new file a new name. Test: `npm run test:images`.
+
 ## Domain
 
 `fumescarrental.com` is registered at GoDaddy and uses Cloudflare's name servers. `wrangler.jsonc` ties it
