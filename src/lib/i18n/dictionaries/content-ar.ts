@@ -38,7 +38,7 @@ const content: ContentDictionary = {
     warnings: { bags: "سعة الصندوق: {bags}. عدد حقائبكم أكبر، اسألنا قبل الاختيار.", capacity: "عدد المقاعد غير مسجل في موقعنا. اسألنا إن كانت تناسب {n} مسافرين.", luggage: "حجم الصندوق غير مسجل. اسألنا إن كان يتسع لعدد {n} من الحقائب.", category: "تختلف عن الفئة التي اخترتها", transmission: "ناقل الحركة يختلف عن اختيارك" },
   },
   offers: { title: "العروض", description: "عروضنا السارية حاليًا.", homeTitle: "عروضنا الحالية", until: "حتى {date}", discount: "خصم {n}%", terms: "شروط العرض", vehicles: "سيارات العرض", ask: "اسأل عن العرض" },
-  reviews: { google: { few: "تقييمات على Google", many: "تقييمًا على Google", other: "تقييم على Google" }, homeTitle: "ماذا يقول عملاؤنا؟", rating: "{n} من 5", source: { direct: "وصلنا مباشرة", google: "تقييم على Google", whatsapp: "واتساب", instagram: "إنستغرام", other: "رأي عميل" }, viewSource: "مصدر الرأي", language: "كُتب {lang}", languages: { tr: "بالتركية", ar: "بالعربية", en: "بالإنجليزية" } },
+  reviews: { googleLink: "شاهد آراء عملائنا على Google", homeTitle: "ماذا يقول عملاؤنا؟", rating: "{n} من 5", source: { direct: "وصلنا مباشرة", google: "تقييم على Google", whatsapp: "واتساب", instagram: "إنستغرام", other: "رأي عميل" }, viewSource: "مصدر الرأي", language: "كُتب {lang}", languages: { tr: "بالتركية", ar: "بالعربية", en: "بالإنجليزية" } },
   gallery: { title: "معرض الصور", description: "صور لسياراتنا ولطرق الشمال التركي.", categories: "تصنيفات المعرض", open: "تكبير الصورة: {alt}", video: "افتح الفيديو", close: "إغلاق", next: "الصورة التالية", previous: "الصورة السابقة" },
   whatsapp: {
     faq: "مرحبًا، لدي سؤال عن استئجار سيارة.", services: "مرحبًا، أود معرفة المزيد عن خدماتكم.", service: "مرحبًا، أود الاستفسار عن خدمة \"{service}\".",

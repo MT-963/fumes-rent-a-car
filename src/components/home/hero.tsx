@@ -14,8 +14,8 @@ type Props = {
   imageUrl: string | null;
   fleetHref: string;
   whatsappUrl: string;
-  /** The rating line under the description. */
-  rating?: ReactNode;
+  /** The link to the reviews, under the description. */
+  reviewsLink?: ReactNode;
 };
 
 /**
@@ -24,7 +24,7 @@ type Props = {
  * screens: the photo fills the whole section, the text sits over the sky and sea
  * beside the car, and the search panel stands along the lower edge.
  */
-export function Hero({ content, imageUrl, fleetHref, whatsappUrl, rating }: Props) {
+export function Hero({ content, imageUrl, fleetHref, whatsappUrl, reviewsLink }: Props) {
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-white lg:justify-start lg:bg-night">
       {/* No fade-in: the photo is the largest thing on the screen and should show as soon as it has loaded. */}
@@ -51,7 +51,7 @@ export function Hero({ content, imageUrl, fleetHref, whatsappUrl, rating }: Prop
           <p style={{ animationDelay: "0.26s" }} className="motion-safe:animate-float-in mt-3 max-w-md text-base leading-relaxed text-muted lg:mt-5 lg:text-lg lg:text-white">
             {content.description}
           </p>
-          {rating && <div style={{ animationDelay: "0.30s" }} className="motion-safe:animate-float-in mt-3 lg:mt-5">{rating}</div>}
+          {reviewsLink && <div style={{ animationDelay: "0.30s" }} className="motion-safe:animate-float-in mt-3 lg:mt-5">{reviewsLink}</div>}
           </div>
           <div style={{ animationDelay: "0.34s" }} className="motion-safe:animate-float-in order-last flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-8">
             <a

@@ -160,11 +160,9 @@ export const inquirySettingsSchema = z.object({
   luggage: z.record(z.string().max(120), z.object({ large: suitcases, small: suitcases })).default({}),
 });
 
-/** The company's rating on Google, typed in by an administrator from the Google listing. */
+/** The link to the company's reviews on Google. No score or count: see docs/CONTENT.md, "Google reviews". */
 export const reviewsSettingsSchema = z.object({
   enabled: z.boolean(),
-  rating: z.number().min(1).max(5),
-  count: z.number().int().min(1).max(1_000_000),
   url: optionalUrl,
 });
 
