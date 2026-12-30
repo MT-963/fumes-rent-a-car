@@ -21,7 +21,7 @@ export default async function NewVehiclePage() {
   const { data: last } = await supabase.from("vehicles").select("display_order").order("display_order", { ascending: false }).limit(1).maybeSingle();
   return (
     <>
-      <Link href="/admin/vehicles" className="mb-4 inline-flex items-center gap-2 text-sm text-steel hover:text-ivory">
+      <Link href="/admin/vehicles" className="mb-4 inline-flex items-center gap-2 text-sm text-muted hover:text-coal">
         <ArrowLeft className="flip-rtl size-4" /> {t.vehicles.title}
       </Link>
       <PageHeader title={t.form.newTitle} />

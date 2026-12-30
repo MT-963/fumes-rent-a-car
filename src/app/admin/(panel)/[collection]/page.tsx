@@ -25,7 +25,7 @@ export default async function CollectionPage({ params }: PageProps<"/admin/[coll
   const [rows, options] = await Promise.all([listContent(supabase, key, locale), getEditorOptions(supabase, key, locale)]);
   return (
     <>
-      <PageHeader title={text.title} subtitle={text.subtitle} actions={rows && <Link href={`/admin/${key}/new`} className={buttonClasses("dark")}><Plus className="size-4" /> {text.add}</Link>} />
+      <PageHeader title={text.title} subtitle={text.subtitle} actions={rows && <Link href={`/admin/${key}/new`} className={buttonClasses("night")}><Plus className="size-4" /> {text.add}</Link>} />
       {rows ? <ContentList collection={key} rows={rows} categories={options.categories} now={new Date().getTime()} /> : <MigrationNotice text={t.common.migrationNeeded} file={EXPANSION_SQL} />}
     </>
   );

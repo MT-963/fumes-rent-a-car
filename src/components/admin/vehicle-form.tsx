@@ -182,7 +182,7 @@ export function VehicleForm({ id, initial, site, categories, hasAvailability }: 
               <div className="flex gap-2">
                 <Input id="slug" value={state.slug} dir="ltr" aria-invalid={!!errors.slug} maxLength={120}
                   onChange={(e) => { setSlugTouched(true); set("slug", e.target.value.toLowerCase().replace(/\s+/g, "-")); }} />
-                <Button type="button" variant="outline" size="md" className="shrink-0 px-3" title={t.form.generateSlug} aria-label={t.form.generateSlug}
+                <Button type="button" variant="line" size="md" className="shrink-0 px-3" title={t.form.generateSlug} aria-label={t.form.generateSlug}
                   onClick={() => set("slug", slugify(`${state.brand} ${state.model}`))}>
                   <Wand2 className="size-4" />
                 </Button>
@@ -192,11 +192,11 @@ export function VehicleForm({ id, initial, site, categories, hasAvailability }: 
         </Card>
 
         <Card title={t.form.translations} description={t.form.translationsHint}>
-          <div role="tablist" className="mb-5 flex gap-1 border-b border-ivory/10">
+          <div role="tablist" className="mb-5 flex gap-1 border-b border-coal/10">
             {locales.map((l) => (
               <button key={l} type="button" role="tab" aria-selected={tab === l} onClick={() => setTab(l)}
                 className={cn("-mb-px flex h-10 items-center gap-2 border-b-2 px-4 text-sm font-semibold",
-                  tab === l ? "border-gold text-ivory" : "border-transparent text-steel hover:text-ivory")}>
+                  tab === l ? "border-gold text-coal" : "border-transparent text-muted hover:text-coal")}>
                 {t.locales[l]}
                 {errors[`name_${l}`] && <span className="size-1.5 rounded-full bg-danger" />}
               </button>
@@ -255,10 +255,10 @@ export function VehicleForm({ id, initial, site, categories, hasAvailability }: 
             {staged.length > 0 && (
               <ul className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {staged.map((f, i) => (
-                  <li key={`${f.name}-${i}`} className="relative overflow-hidden rounded-xs border border-ivory/10">
+                  <li key={`${f.name}-${i}`} className="relative overflow-hidden rounded-xs border border-coal/10">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={URL.createObjectURL(f)} alt="" className="aspect-[4/3] w-full object-cover" />
-                    {i === 0 && <span className="absolute start-2 top-2 rounded-full bg-gold px-2 py-0.5 text-[0.65rem] font-semibold">{t.images.primary}</span>}
+                    {i === 0 && <span className="absolute start-2 top-2 rounded-full bg-gold px-2 py-0.5 text-[0.65rem] font-semibold text-ink">{t.images.primary}</span>}
                     <button type="button" onClick={() => setStaged((s) => s.filter((_, j) => j !== i))} aria-label={t.images.remove}
                       className="absolute end-2 top-2 flex size-7 items-center justify-center rounded-full bg-ink/70 text-ivory"><X className="size-3.5" /></button>
                   </li>
@@ -303,10 +303,10 @@ export function VehicleForm({ id, initial, site, categories, hasAvailability }: 
         </Card>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ivory/10 bg-graphite/95 backdrop-blur lg:start-64">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-coal/10 bg-white/95 backdrop-blur lg:start-64">
         <div className="mx-auto flex max-w-7xl items-center justify-end gap-2 px-4 py-3 md:px-8">
-          <Button type="button" variant="outline" onClick={() => router.push("/admin/vehicles")} disabled={pending}>{t.common.cancel}</Button>
-          <Button type="submit" variant="dark" disabled={pending}>{pending ? t.common.saving : t.common.save}</Button>
+          <Button type="button" variant="line" onClick={() => router.push("/admin/vehicles")} disabled={pending}>{t.common.cancel}</Button>
+          <Button type="submit" variant="night" disabled={pending}>{pending ? t.common.saving : t.common.save}</Button>
         </div>
       </div>
     </form>

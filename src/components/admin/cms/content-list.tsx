@@ -16,7 +16,7 @@ import { Badge, Input, Select } from "../ui";
 import { ConfirmDialog } from "../confirm-dialog";
 import { actionErrorMessage, fmt, useAdmin } from "../admin-context";
 
-const iconBtn = "flex size-9 items-center justify-center rounded-xs text-steel transition-colors hover:bg-ivory/5 hover:text-ivory disabled:opacity-30";
+const iconBtn = "flex size-9 items-center justify-center rounded-xs text-muted transition-colors hover:bg-coal/5 hover:text-coal disabled:opacity-30";
 type State = "published" | "draft" | "scheduled" | "expired";
 
 export function ContentList({ collection, rows, categories, now }: { collection: CollectionKey; rows: ContentListRow[]; categories: Option[]; now: number }) {
@@ -78,7 +78,7 @@ export function ContentList({ collection, rows, categories, now }: { collection:
     </Select>
   );
 
-  if (!rows.length) return <p className="border border-dashed border-ivory/15 p-12 text-center text-steel">{c.list.empty}</p>;
+  if (!rows.length) return <p className="border border-dashed border-coal/15 p-12 text-center text-muted">{c.list.empty}</p>;
   return (
     <div>
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -88,13 +88,13 @@ export function ContentList({ collection, rows, categories, now }: { collection:
         {def.trTable && filter("missing", c.list.language, locales.map((l) => ({ value: l, label: fmt(c.list.missing, { lang: t.locales[l] }) })))}
         {groups.length > 0 && filter("group", kinds ? c.fields.kind : c.list.category, groups)}
       </div>
-      <p className="mb-3 text-sm text-steel" aria-live="polite">
+      <p className="mb-3 text-sm text-muted" aria-live="polite">
         {fmt(c.list.count, { n: shown.length })}
         {filtered && def.ordered ? ` · ${c.list.orderHint}` : ""}
       </p>
       {ready.length > 0 && <Button type="button" variant="gold" className="mb-4" disabled={pending} onClick={() => setPublishing(true)}>{fmt(c.list.publishReady, { n: ready.length })}</Button>}
-      {!shown.length && <p className="border border-dashed border-ivory/15 p-12 text-center text-steel">{c.list.noMatch}</p>}
-      <ul className={cn("divide-y divide-ivory/10 border-ivory/10 bg-graphite", shown.length && "border", pending && "opacity-60")}>
+      {!shown.length && <p className="border border-dashed border-coal/15 p-12 text-center text-muted">{c.list.noMatch}</p>}
+      <ul className={cn("divide-y divide-coal/10 border-coal/10 bg-white", shown.length && "border", pending && "opacity-60")}>
         {shown.map((r) => {
           const state = stateOf(r);
           const index = rows.indexOf(r);
@@ -102,19 +102,19 @@ export function ContentList({ collection, rows, categories, now }: { collection:
             <li key={r.id} data-content={r.subtitle || r.id} className="flex flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:gap-4 md:px-5">
               <div className="flex min-w-0 flex-1 items-center gap-4">
                 {def.image && (
-                  <span className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xs bg-ivory/5">
-                    {r.image ? <Image src={r.image} alt="" fill sizes="96px" className="object-cover" /> : <ImageIcon className="size-5 text-ivory/30" />}
+                  <span className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xs bg-coal/5">
+                    {r.image ? <Image src={r.image} alt="" fill sizes="96px" className="object-cover" /> : <ImageIcon className="size-5 text-coal/30" />}
                   </span>
                 )}
                 <div className="min-w-0">
-                  <Link href={`/admin/${collection}/${r.id}`} className="line-clamp-2 font-semibold hover:text-gold">{r.title}</Link>
+                  <Link href={`/admin/${collection}/${r.id}`} className="line-clamp-2 font-semibold underline-offset-4 hover:underline">{r.title}</Link>
                   <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                     {def.publish && <Badge tone={tone[state]}>{c.list[state]}{state === "scheduled" ? ` · ${formatDate(r.publishedAt!, locale)}` : ""}</Badge>}
                     {r.review && !r.published && <Badge tone={r.review === "ready" ? "gold" : "neutral"}>{c.options.review_status[r.review]}</Badge>}
-                    {r.group && <span className="text-xs text-steel">{groupName.get(r.group)}</span>}
+                    {r.group && <span className="text-xs text-muted">{groupName.get(r.group)}</span>}
                     {def.trTable && (
                       <span className="flex gap-1 text-[0.65rem] font-semibold" title={c.list.languages} dir="ltr">
-                        {locales.map((l) => <span key={l} className={cn("rounded-xs px-1 uppercase", r.langs.includes(l) ? "bg-ivory/10 text-ivory" : "text-ivory/30 line-through")}>{l}</span>)}
+                        {locales.map((l) => <span key={l} className={cn("rounded-xs px-1 uppercase", r.langs.includes(l) ? "bg-coal/10 text-coal" : "text-coal/30 line-through")}>{l}</span>)}
                       </span>
                     )}
                   </div>
@@ -128,9 +128,9 @@ export function ContentList({ collection, rows, categories, now }: { collection:
                   </>
                 )}
                 {def.featured && (
-                  <button type="button" className={cn(iconBtn, r.featured && "text-gold")} aria-pressed={r.featured} aria-label={`${r.featured ? c.list.unfeature : c.list.feature}: ${r.title}`} title={r.featured ? c.list.unfeature : c.list.feature}
+                  <button type="button" className={iconBtn} aria-pressed={r.featured} aria-label={`${r.featured ? c.list.unfeature : c.list.feature}: ${r.title}`} title={r.featured ? c.list.unfeature : c.list.feature}
                     onClick={() => run(() => setContentFlag(collection, r.id, "is_featured", !r.featured), c.list.updated)}>
-                    <Star className={cn("size-4", r.featured && "fill-current")} />
+                    <Star className={cn("size-4", r.featured && "fill-gold text-gold")} />
                   </button>
                 )}
                 {def.publish && (

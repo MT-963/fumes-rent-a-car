@@ -32,7 +32,7 @@ export function ConfirmDialog({ open, title, text, confirmLabel, cancelLabel, bu
         e.preventDefault();
         if (!busy) onCancel();
       }}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-sm bg-graphite p-0 text-ivory shadow-2xl backdrop:bg-ink/60 backdrop:backdrop-blur-sm"
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-sm bg-white p-0 text-coal shadow-2xl backdrop:bg-ink/50 backdrop:backdrop-blur-sm"
       aria-labelledby="confirm-title"
     >
       <div className="p-6">
@@ -42,11 +42,11 @@ export function ConfirmDialog({ open, title, text, confirmLabel, cancelLabel, bu
           </span>
           <div>
             <h2 id="confirm-title" className="text-lg font-semibold">{title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate">{text}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
           </div>
         </div>
         <div className="mt-6 flex justify-end gap-2">
-          <Button type="button" variant="outline" size="sm" onClick={onCancel} disabled={busy}>
+          <Button type="button" variant="line" size="sm" onClick={onCancel} disabled={busy}>
             {cancelLabel}
           </Button>
           <Button type="button" variant="danger" size="sm" onClick={onConfirm} disabled={busy} autoFocus>

@@ -52,8 +52,8 @@ export function SettingsForm({ settings, serviceNames, cars }: { settings: SiteS
   };
 
   const saveBar = (k: SettingKey) => (
-    <div className="mt-6 flex justify-end border-t border-ivory/8 pt-5">
-      <Button type="button" variant="dark" onClick={() => save(k)} disabled={saving !== null}>
+    <div className="mt-6 flex justify-end border-t border-coal/8 pt-5">
+      <Button type="button" variant="night" onClick={() => save(k)} disabled={saving !== null}>
         {saving === k ? t.common.saving : t.common.save}
       </Button>
     </div>
@@ -103,7 +103,7 @@ export function SettingsForm({ settings, serviceNames, cars }: { settings: SiteS
             <Input id="map" type="url" dir="ltr" value={s.contact.mapUrl} onChange={(e) => patch("contact", { mapUrl: e.target.value })} placeholder="https://" />
           </Field>
           <fieldset>
-            <legend className="mb-2 text-sm font-medium">{t.settings.workingHours} <span className="text-xs text-steel">({t.common.optional})</span></legend>
+            <legend className="mb-2 text-sm font-medium">{t.settings.workingHours} <span className="text-xs text-muted">({t.common.optional})</span></legend>
             <div className="grid gap-3">
               {locales.map((l) => (
                 <Input key={l} aria-label={`${t.settings.workingHours} ${l.toUpperCase()}`} placeholder={t.locales[l]} dir={l === "ar" ? "rtl" : "ltr"}
@@ -152,16 +152,16 @@ export function SettingsForm({ settings, serviceNames, cars }: { settings: SiteS
               onChange={(on) => patch("inquiry", { disabledServices: on ? s.inquiry.disabledServices.filter((y) => y !== x.id) : [...s.inquiry.disabledServices, x.id] })} />
           ))}
           {cars.length > 0 && (
-            <fieldset className="border-t border-ivory/8 pt-5">
+            <fieldset className="border-t border-coal/8 pt-5">
               <legend className="sr-only">{t.settings.bags}</legend>
               <p className="text-sm font-medium" aria-hidden>{t.settings.bags}</p>
-              <p className="mt-1 text-xs text-steel">{t.settings.bagsHint}</p>
+              <p className="mt-1 text-xs text-muted">{t.settings.bagsHint}</p>
               <ul className="mt-4 space-y-3">
                 {cars.map((c) => (
                   <li key={c.slug} className="flex flex-wrap items-end justify-between gap-3">
                     <span className="min-w-40 flex-1 pb-2.5 text-sm"><bdi>{c.name}</bdi></span>
                     {(["large", "small"] as const).map((size) => (
-                      <label key={size} className="w-20 text-xs text-steel">{size === "large" ? t.settings.bagsLarge : t.settings.bagsSmall}
+                      <label key={size} className="w-20 text-xs text-muted">{size === "large" ? t.settings.bagsLarge : t.settings.bagsSmall}
                         <Input id={`bags-${c.slug}-${size}`} inputMode="numeric" className="mt-1" aria-label={`${c.name}: ${size === "large" ? t.settings.bagsLarge : t.settings.bagsSmall}`}
                           value={s.inquiry.luggage[c.slug] ? String(s.inquiry.luggage[c.slug][size]) : ""} onChange={(e) => setBags(c.slug, size, e.target.value)} />
                       </label>
@@ -181,8 +181,8 @@ export function SettingsForm({ settings, serviceNames, cars }: { settings: SiteS
             <Input id="siteUrl" type="url" dir="ltr" placeholder="https://" value={s.seo.siteUrl} onChange={(e) => patch("seo", { siteUrl: e.target.value })} />
           </Field>
           {locales.map((l) => (
-            <div key={l} className="space-y-3 rounded-xs border border-ivory/10 p-4" dir={l === "ar" ? "rtl" : "ltr"}>
-              <p className="text-xs font-semibold text-steel">{t.locales[l]}</p>
+            <div key={l} className="space-y-3 rounded-xs border border-coal/10 p-4" dir={l === "ar" ? "rtl" : "ltr"}>
+              <p className="text-xs font-semibold text-muted">{t.locales[l]}</p>
               <Field label={`${t.settings.seoTitle} (${s.seo.title[l].length}/70)`} htmlFor={`seo-title-${l}`}>
                 <Input id={`seo-title-${l}`} maxLength={70} value={s.seo.title[l]} onChange={(e) => patch("seo", { title: { ...s.seo.title, [l]: e.target.value } })} />
               </Field>
@@ -240,17 +240,17 @@ function AssetField({ label, hint, path, prefix, maxSize, contain, onChange }: {
     }
   };
 
-  let preview: ReactNode = <ImagePlus className="size-6 stroke-[1.4] text-ivory/40" />;
+  let preview: ReactNode = <ImagePlus className="size-6 stroke-[1.4] text-coal/40" />;
   if (url) preview = <Image src={url} alt="" fill sizes="200px" className={contain ? "object-contain p-3" : "object-cover"} />;
 
   return (
     <Field label={label} hint={hint}>
       <div className="flex items-center gap-4">
-        <div className="relative flex h-20 w-32 shrink-0 items-center justify-center overflow-hidden rounded-xs bg-graphite">
-          {busy ? <LoaderCircle className="size-5 animate-spin text-ivory/60" /> : preview}
+        <div className="relative flex h-20 w-32 shrink-0 items-center justify-center overflow-hidden rounded-xs bg-white">
+          {busy ? <LoaderCircle className="size-5 animate-spin text-muted" /> : preview}
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button type="button" variant="outline" size="sm" disabled={busy} onClick={() => input.current?.click()}>
+          <Button type="button" variant="line" size="sm" disabled={busy} onClick={() => input.current?.click()}>
             {url ? t.settings.replace : t.settings.upload}
           </Button>
           {url && (

@@ -148,11 +148,11 @@ export function ContentForm({ collection, id: initialId, initial, options }: { c
         const url = contentImageUrl(value as string | null);
         control = (
           <div className="flex items-center gap-4">
-            <div className={cn("relative flex h-24 w-36 shrink-0 items-center justify-center overflow-hidden rounded-xs bg-ivory/5", invalid && "ring-1 ring-danger")}>
-              {url ? <Image src={url} alt="" fill sizes="256px" className="object-cover" /> : <ImagePlus className="size-6 stroke-[1.4] text-ivory/40" />}
+            <div className={cn("relative flex h-24 w-36 shrink-0 items-center justify-center overflow-hidden rounded-xs bg-coal/5", invalid && "ring-1 ring-danger")}>
+              {url ? <Image src={url} alt="" fill sizes="256px" className="object-cover" /> : <ImagePlus className="size-6 stroke-[1.4] text-coal/40" />}
             </div>
             <div className="flex flex-wrap gap-2">
-              <Button id={fid} type="button" variant="outline" size="sm" onClick={() => setPicking(f.name)}>{url ? e.changeImage : e.chooseImage}</Button>
+              <Button id={fid} type="button" variant="line" size="sm" onClick={() => setPicking(f.name)}>{url ? e.changeImage : e.chooseImage}</Button>
               {url && !f.required && <Button type="button" variant="ghost" size="sm" className="text-danger" onClick={() => onChange(null)}><Trash2 className="size-4" /> {e.removeImage}</Button>}
             </div>
           </div>
@@ -184,18 +184,18 @@ export function ContentForm({ collection, id: initialId, initial, options }: { c
       <div className="min-w-0 space-y-6">
         {def.trTable && (
           <Card title={e.texts}>
-            <div role="tablist" aria-label={e.tabs} className="mb-6 flex gap-1 border-b border-ivory/10">
+            <div role="tablist" aria-label={e.tabs} className="mb-6 flex gap-1 border-b border-coal/10">
               {locales.map((l) => (
                 <button key={l} id={`tab-${l}`} type="button" role="tab" aria-selected={tab === l} aria-controls={`panel-${l}`} onClick={() => setTab(l)}
-                  className={cn("-mb-px flex min-h-11 items-center gap-2 border-b-2 px-3 text-sm font-semibold", tab === l ? "border-gold text-ivory" : "border-transparent text-steel hover:text-ivory")}>
+                  className={cn("-mb-px flex min-h-11 items-center gap-2 border-b-2 px-3 text-sm font-semibold", tab === l ? "border-gold text-coal" : "border-transparent text-muted hover:text-coal")}>
                   {t.locales[l]}
-                  <span className={cn("size-2 rounded-full", isComplete(l) ? "bg-success" : "bg-ivory/20")} title={isComplete(l) ? e.complete : e.notComplete} />
+                  <span className={cn("size-2 rounded-full", isComplete(l) ? "bg-success" : "bg-coal/20")} title={isComplete(l) ? e.complete : e.notComplete} />
                 </button>
               ))}
             </div>
             {locales.map((l) => (
               <div key={l} id={`panel-${l}`} role="tabpanel" aria-labelledby={`tab-${l}`} hidden={tab !== l}>
-                {!isComplete(l) && <p className="mb-5 text-xs text-steel">{e.notComplete}</p>}
+                {!isComplete(l) && <p className="mb-5 text-xs text-muted">{e.notComplete}</p>}
                 <div className="grid gap-5 sm:grid-cols-2">{def.tr.map((f) => renderField(f, data.translations[l][f.name], (v) => setText(l, f.name, v), l))}</div>
               </div>
             ))}
@@ -246,27 +246,27 @@ export function ContentForm({ collection, id: initialId, initial, options }: { c
               {published ? (
                 <>
                   <Button type="button" data-save variant="gold" disabled={saving} onClick={() => save({ value: true })}>{saving ? e.saving : e.update}</Button>
-                  <Button type="button" variant="outline" disabled={saving} onClick={() => save({ value: false })}>{e.unpublish}</Button>
+                  <Button type="button" variant="line" disabled={saving} onClick={() => save({ value: false })}>{e.unpublish}</Button>
                 </>
               ) : (
                 <>
-                  <Button type="submit" data-save variant="dark" disabled={saving}>{saving ? e.saving : e.saveDraft}</Button>
+                  <Button type="submit" data-save variant="night" disabled={saving}>{saving ? e.saving : e.saveDraft}</Button>
                   {def.publish && <Button type="button" data-publish variant="gold" disabled={saving} onClick={() => save({ value: true })}>{future ? e.schedule : e.publish}</Button>}
                 </>
               )}
             </div>
-            <p className="min-h-4 text-xs text-steel" aria-live="polite">{dirty ? e.unsaved : autosavedAt ? fmt(e.autosaved, { time: autosavedAt }) : ""}</p>
+            <p className="min-h-4 text-xs text-muted" aria-live="polite">{dirty ? e.unsaved : autosavedAt ? fmt(e.autosaved, { time: autosavedAt }) : ""}</p>
             {(collection === "blog" || collection === "destinations") && (
               id ? (
-                <div className="flex flex-wrap gap-2 border-t border-ivory/10 pt-4">
-                  <span className="w-full text-xs text-steel">{e.preview}</span>
+                <div className="flex flex-wrap gap-2 border-t border-coal/10 pt-4">
+                  <span className="w-full text-xs text-muted">{e.preview}</span>
                   {locales.map((l) => (
-                    <a key={l} href={`/${l}/preview/${collection}/${id}`} target="_blank" rel="noopener" className={buttonClasses("outline", "sm", "uppercase")}>{l} <ExternalLink className="size-3.5" /></a>
+                    <a key={l} href={`/${l}/preview/${collection}/${id}`} target="_blank" rel="noopener" className={buttonClasses("line", "sm", "uppercase")}>{l} <ExternalLink className="size-3.5" /></a>
                   ))}
                 </div>
-              ) : <p className="border-t border-ivory/10 pt-4 text-xs text-steel">{e.previewHint}</p>
+              ) : <p className="border-t border-coal/10 pt-4 text-xs text-muted">{e.previewHint}</p>
             )}
-            <Link href={`/admin/${collection}`} className="inline-block text-sm text-steel underline-offset-4 hover:text-ivory hover:underline">{t.common.back}</Link>
+            <Link href={`/admin/${collection}`} className="inline-block text-sm text-muted underline-offset-4 hover:text-coal hover:underline">{t.common.back}</Link>
           </div>
         </Card>
       </aside>
@@ -283,14 +283,14 @@ export function ContentForm({ collection, id: initialId, initial, options }: { c
 
 function CheckList({ name, options, value, onChange }: { name: string; options: Option[]; value: string[]; onChange: (v: string[]) => void }) {
   const { t } = useAdmin();
-  if (!options.length) return <p className="text-sm text-steel">{t.cms.list.empty}</p>;
+  if (!options.length) return <p className="text-sm text-muted">{t.cms.list.empty}</p>;
   return (
     <ul className="flex max-h-64 flex-wrap gap-2 overflow-y-auto">
       {options.map((o) => {
         const on = value.includes(o.value);
         return (
           <li key={o.value}>
-            <label className={cn("flex min-h-10 cursor-pointer items-center gap-2 rounded-xs border px-3 text-sm has-focus-visible:ring-2 has-focus-visible:ring-gold", on ? "border-gold bg-gold/10" : "border-ivory/15 text-steel hover:border-ivory/40")}>
+            <label className={cn("flex min-h-10 cursor-pointer items-center gap-2 rounded-xs border px-3 text-sm has-focus-visible:ring-2 has-focus-visible:ring-gold", on ? "border-gold bg-gold/10" : "border-coal/15 text-muted hover:border-coal/40")}>
               <input type="checkbox" name={name} value={o.value} checked={on} onChange={() => onChange(on ? value.filter((v) => v !== o.value) : [...value, o.value])} className="accent-gold" />
               {o.label}
             </label>
@@ -308,15 +308,15 @@ function FaqList({ value, scope, onChange }: { value: FaqEntry[]; scope: Locale;
   return (
     <div className="space-y-3">
       {value.map((entry, i) => (
-        <div key={i} className="grid gap-2 border border-ivory/10 p-3" dir={localeMeta[scope].dir}>
+        <div key={i} className="grid gap-2 border border-coal/10 p-3" dir={localeMeta[scope].dir}>
           <div className="flex gap-2">
             <Input aria-label={`${f.q} ${i + 1}`} placeholder={f.q} maxLength={300} value={entry.q} onChange={(e) => set(i, { q: e.target.value })} />
-            <button type="button" aria-label={`${f.remove} ${i + 1}`} onClick={() => onChange(value.filter((_, n) => n !== i))} className="flex size-11 shrink-0 items-center justify-center text-steel hover:text-danger"><Trash2 className="size-4" /></button>
+            <button type="button" aria-label={`${f.remove} ${i + 1}`} onClick={() => onChange(value.filter((_, n) => n !== i))} className="flex size-11 shrink-0 items-center justify-center text-muted hover:text-danger"><Trash2 className="size-4" /></button>
           </div>
           <Textarea aria-label={`${f.a} ${i + 1}`} placeholder={f.a} rows={3} maxLength={3000} value={entry.a} onChange={(e) => set(i, { a: e.target.value })} />
         </div>
       ))}
-      <Button type="button" variant="outline" size="sm" onClick={() => onChange([...value, { q: "", a: "" }])}><Plus className="size-4" /> {f.add}</Button>
+      <Button type="button" variant="line" size="sm" onClick={() => onChange([...value, { q: "", a: "" }])}><Plus className="size-4" /> {f.add}</Button>
     </div>
   );
 }
@@ -334,13 +334,13 @@ function Sources({ value, errors, onChange }: { value: SourceRow[]; errors: Reco
     <Card title={`${t.cms.editor.sources} (${value.length})`} description={s.hint}>
       <div className="space-y-3">
         {value.map((src, i) => (
-          <details key={i} open={!src.url} className="border border-ivory/10">
+          <details key={i} open={!src.url} className="border border-coal/10">
             <summary className="flex cursor-pointer items-center gap-3 px-4 py-3 text-sm">
               <span className="min-w-0 flex-1 truncate font-medium">{src.title || src.url || s.title}</span>
               {src.is_public && <Badge tone="gold">{s.is_public}</Badge>}
               <Badge tone={src.status === "verified" ? "success" : "muted"}>{t.cms.options.status[src.status]}</Badge>
             </summary>
-            <div className="grid gap-4 border-t border-ivory/10 p-4 sm:grid-cols-2">
+            <div className="grid gap-4 border-t border-coal/10 p-4 sm:grid-cols-2">
               {text(i, "title", 300, true)}
               {text(i, "url", 1000, true)}
               {text(i, "publisher", 200)}
@@ -358,12 +358,12 @@ function Sources({ value, errors, onChange }: { value: SourceRow[]; errors: Reco
               </Field>
               <div className="flex items-end justify-between gap-3">
                 <div className="flex-1 pb-2"><Toggle id={`src-${i}-public`} label={s.is_public} checked={src.is_public} onChange={(v) => set(i, { is_public: v })} /></div>
-                <button type="button" aria-label={s.remove} title={s.remove} onClick={() => onChange(value.filter((_, n) => n !== i))} className="flex size-11 items-center justify-center text-steel hover:text-danger"><Trash2 className="size-4" /></button>
+                <button type="button" aria-label={s.remove} title={s.remove} onClick={() => onChange(value.filter((_, n) => n !== i))} className="flex size-11 items-center justify-center text-muted hover:text-danger"><Trash2 className="size-4" /></button>
               </div>
             </div>
           </details>
         ))}
-        <Button type="button" variant="outline" size="sm" onClick={() => onChange([...value, emptySource])}><Plus className="size-4" /> {s.add}</Button>
+        <Button type="button" variant="line" size="sm" onClick={() => onChange([...value, emptySource])}><Plus className="size-4" /> {s.add}</Button>
       </div>
     </Card>
   );

@@ -21,7 +21,7 @@ export function LoginForm() {
       <Field label={t.login.password} htmlFor="password">
         <Input id="password" name="password" type="password" autoComplete="current-password" required dir="ltr" />
       </Field>
-      <Button type="submit" variant="dark" size="lg" className="w-full" disabled={pending}>
+      <Button type="submit" variant="night" size="lg" className="w-full" disabled={pending}>
         {pending ? t.login.submitting : t.login.submit}
       </Button>
     </form>

@@ -33,7 +33,7 @@ export function VehicleFilters({ q, status, featured }: { q: string; status: str
   return (
     <div className={`flex flex-col gap-3 sm:flex-row sm:items-center ${pending ? "opacity-70" : ""}`}>
       <div className="relative flex-1">
-        <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-steel" />
+        <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
         <Input
           type="search"
           value={text}
@@ -48,8 +48,8 @@ export function VehicleFilters({ q, status, featured }: { q: string; status: str
         <option value="active">{t.common.active}</option>
         <option value="hidden">{t.common.hidden}</option>
       </Select>
-      <label className="flex h-11 items-center gap-2 rounded-xs border border-ivory/15 bg-graphite px-3 text-sm">
-        <input type="checkbox" checked={featured} onChange={(e) => push({ featured: e.target.checked })} className="size-4 accent-ink" />
+      <label className="flex h-11 items-center gap-2 rounded-xs border border-coal/15 bg-white px-3 text-sm">
+        <input type="checkbox" checked={featured} onChange={(e) => push({ featured: e.target.checked })} className="size-4 accent-coal" />
         {t.vehicles.featuredOnly}
       </label>
     </div>

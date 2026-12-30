@@ -13,6 +13,9 @@ const adminAr: AdminDictionary = {
     viewSite: "عرض الموقع",
     logout: "تسجيل الخروج",
     language: "لغة اللوحة",
+    theme: "المظهر",
+    themeLight: "مظهر فاتح",
+    themeDark: "مظهر أسود",
     menu: "القائمة",
   },
   login: {

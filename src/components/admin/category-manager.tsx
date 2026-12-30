@@ -73,29 +73,29 @@ export function CategoryManager({ rows }: { rows: CategoryRow[] }) {
               </Field>
             </div>
             <div className="flex justify-end gap-2">
-              <Button type="button" variant="outline" onClick={() => setDraft(null)} disabled={pending}>{t.common.cancel}</Button>
-              <Button type="submit" variant="dark" disabled={pending}>{pending ? t.common.saving : t.common.save}</Button>
+              <Button type="button" variant="line" onClick={() => setDraft(null)} disabled={pending}>{t.common.cancel}</Button>
+              <Button type="submit" variant="night" disabled={pending}>{pending ? t.common.saving : t.common.save}</Button>
             </div>
           </form>
         </Card>
       ) : (
-        <Button type="button" variant="dark" onClick={() => open({ slug: null, name_tr: "", name_ar: "", name_en: "", display_order: String(nextOrder) })}>
+        <Button type="button" variant="night" onClick={() => open({ slug: null, name_tr: "", name_ar: "", name_en: "", display_order: String(nextOrder) })}>
           <Plus className="size-4" /> {t.categories.add}
         </Button>
       )}
 
-      <ul className="divide-y divide-ivory/10 border border-ivory/10 bg-graphite">
+      <ul className="divide-y divide-coal/10 border border-coal/10 bg-white">
         {rows.map((r) => (
           <li key={r.slug} data-category={r.slug} className="flex items-center gap-4 px-5 py-3">
             <div className="min-w-0 flex-1">
               <p className="font-semibold">{r[key(locale)]}</p>
-              <p className="mt-0.5 truncate text-sm text-steel">{locales.filter((l) => l !== locale).map((l) => r[key(l)]).join(" · ")}</p>
+              <p className="mt-0.5 text-sm sm:truncate text-muted">{locales.filter((l) => l !== locale).map((l) => r[key(l)]).join(" · ")}</p>
             </div>
-            <span className="text-sm text-steel">{fmt(t.categories.vehicles, { n: r.vehicles })}</span>
-            <button type="button" aria-label={`${t.common.edit}: ${r[key(locale)]}`} onClick={() => open({ ...r, display_order: String(r.display_order) })} className="flex size-10 items-center justify-center text-steel hover:text-ivory">
+            <span className="text-sm text-muted">{fmt(t.categories.vehicles, { n: r.vehicles })}</span>
+            <button type="button" aria-label={`${t.common.edit}: ${r[key(locale)]}`} onClick={() => open({ ...r, display_order: String(r.display_order) })} className="flex size-10 items-center justify-center text-muted hover:text-coal">
               <Pencil className="size-4" />
             </button>
-            <button type="button" aria-label={`${t.common.delete}: ${r[key(locale)]}`} onClick={() => (r.vehicles ? toast.error(t.categories.inUse) : setRemoving(r))} className="flex size-10 items-center justify-center text-steel hover:text-danger">
+            <button type="button" aria-label={`${t.common.delete}: ${r[key(locale)]}`} onClick={() => (r.vehicles ? toast.error(t.categories.inUse) : setRemoving(r))} className="flex size-10 items-center justify-center text-muted hover:text-danger">
               <Trash2 className="size-4" />
             </button>
           </li>
