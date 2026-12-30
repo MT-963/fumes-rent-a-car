@@ -66,7 +66,7 @@ export default async function EditVehiclePage({ params }: PageProps<"/admin/vehi
 
   return (
     <>
-      <Link href="/admin/vehicles" className="mb-4 inline-flex items-center gap-2 text-sm text-steel hover:text-ivory">
+      <Link href="/admin/vehicles" className="mb-4 inline-flex items-center gap-2 text-sm text-muted hover:text-coal">
         <ArrowLeft className="flip-rtl size-4" /> {t.vehicles.title}
       </Link>
       <PageHeader
@@ -76,7 +76,7 @@ export default async function EditVehiclePage({ params }: PageProps<"/admin/vehi
           <>
             <Badge tone={v.is_active ? "success" : "muted"}>{v.is_active ? t.common.active : t.common.hidden}</Badge>
             {v.is_active && (
-              <a href={`/${locale as Locale}/vehicles/${v.slug}`} target="_blank" rel="noopener" className={buttonClasses("outline", "sm")}>
+              <a href={`/${locale as Locale}/vehicles/${v.slug}`} target="_blank" rel="noopener" className={buttonClasses("line", "sm")}>
                 <ExternalLink className="size-4" /> {t.nav.viewSite}
               </a>
             )}

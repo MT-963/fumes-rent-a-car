@@ -1,14 +1,13 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-/** The original shield logo, byte for byte. Used in the admin panel, icons and structured data. */
+/** The original shield logo, byte for byte. Used in icons and structured data. */
 export const ORIGINAL_LOGO = "/brand/fumes-logo.png";
 
 /** Official files, used exactly as supplied: only ever scaled in proportion. */
 const FILES = {
   white: { src: "/brand/FUMES-white.png", width: 1539, height: 325 },
   black: { src: "/brand/FUMES-black.png", width: 1539, height: 325 },
-  shield: { src: ORIGINAL_LOGO, width: 2650, height: 1536 },
 } as const;
 
 const SIZES = {
@@ -38,7 +37,7 @@ export function Logo({ variant = "black", size = "medium", logoUrl, alt = "FUMES
       height={file.height}
       sizes="180px"
       quality={90}
-      className={cn("h-auto object-contain", variant === "shield" ? "w-[7.5rem]" : SIZES[size], className)}
+      className={cn("h-auto object-contain", SIZES[size], className)}
       priority={priority}
     />
   );

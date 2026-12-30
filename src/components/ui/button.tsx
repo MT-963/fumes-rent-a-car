@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "gold" | "dark" | "light" | "outline" | "outline-light" | "ghost" | "line" | "night" | "whatsapp" | "danger";
+type Variant = "gold" | "ghost" | "line" | "night" | "whatsapp" | "danger";
 type Size = "sm" | "md" | "lg";
 
 const base =
@@ -10,17 +10,13 @@ const base =
 
 const variants: Record<Variant, string> = {
   gold: "bg-gold text-ink hover:bg-gold-soft",
-  dark: "bg-ivory text-ink hover:bg-gold-soft",
-  light: "bg-graphite text-ivory hover:bg-gold-soft",
-  outline: "border border-ivory/20 text-ivory hover:border-ivory hover:bg-ivory hover:text-ink",
-  "outline-light": "border border-ivory/30 text-ivory hover:border-ivory hover:bg-ivory hover:text-ivory",
-  /** Public website: outline on light backgrounds. */
+  /** Outline on light backgrounds. */
   line: "border border-coal/20 bg-white text-coal hover:border-coal hover:bg-coal hover:text-white",
-  /** Public website: the main action beside a gold WhatsApp button. */
+  /** The main action in the admin panel, and beside a gold WhatsApp button on the website. */
   night: "bg-night text-white hover:bg-coal/85",
-  ghost: "text-ivory hover:bg-ivory/5",
+  ghost: "text-coal hover:bg-coal/5",
   whatsapp: "bg-gold text-ink hover:bg-gold-soft",
-  danger: "bg-danger text-ivory hover:brightness-95",
+  danger: "bg-danger text-white hover:brightness-95",
 };
 
 const sizes: Record<Size, string> = {
