@@ -16,7 +16,7 @@ const variants: Record<Variant, string> = {
   night: "bg-night text-white hover:bg-coal/85",
   ghost: "text-coal hover:bg-coal/5",
   whatsapp: "bg-gold text-ink hover:bg-gold-soft",
-  danger: "bg-danger text-white hover:brightness-95",
+  danger: "bg-danger text-ivory hover:brightness-95",
 };
 
 const sizes: Record<Size, string> = {

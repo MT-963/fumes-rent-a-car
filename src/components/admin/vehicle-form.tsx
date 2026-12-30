@@ -258,9 +258,9 @@ export function VehicleForm({ id, initial, site, categories, hasAvailability }: 
                   <li key={`${f.name}-${i}`} className="relative overflow-hidden rounded-xs border border-coal/10">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={URL.createObjectURL(f)} alt="" className="aspect-[4/3] w-full object-cover" />
-                    {i === 0 && <span className="absolute start-2 top-2 rounded-full bg-gold px-2 py-0.5 text-[0.65rem] font-semibold">{t.images.primary}</span>}
+                    {i === 0 && <span className="absolute start-2 top-2 rounded-full bg-gold px-2 py-0.5 text-[0.65rem] font-semibold text-ink">{t.images.primary}</span>}
                     <button type="button" onClick={() => setStaged((s) => s.filter((_, j) => j !== i))} aria-label={t.images.remove}
-                      className="absolute end-2 top-2 flex size-7 items-center justify-center rounded-full bg-coal/70 text-white"><X className="size-3.5" /></button>
+                      className="absolute end-2 top-2 flex size-7 items-center justify-center rounded-full bg-ink/70 text-ivory"><X className="size-3.5" /></button>
                   </li>
                 ))}
               </ul>

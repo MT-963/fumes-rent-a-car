@@ -11,6 +11,9 @@ const adminTr = {
     viewSite: "Siteyi görüntüle",
     logout: "Çıkış yap",
     language: "Panel dili",
+    theme: "Tema",
+    themeLight: "Açık tema",
+    themeDark: "Koyu tema",
     menu: "Menü",
   },
   login: {

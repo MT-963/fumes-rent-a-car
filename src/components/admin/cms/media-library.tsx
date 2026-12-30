@@ -119,7 +119,7 @@ export function MediaPicker({ onPick, onClose }: { onPick: (image: PickedImage) 
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => ref.current?.showModal(), []);
   return (
-    <dialog ref={ref} onCancel={onClose} aria-label={t.cms.media.choose} className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto rounded-sm bg-soft p-5 text-coal backdrop:bg-coal/40 md:p-7">
+    <dialog ref={ref} onCancel={onClose} aria-label={t.cms.media.choose} className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto rounded-sm bg-soft p-5 text-coal backdrop:bg-ink/50 md:p-7">
       <div className="mb-5 flex items-center justify-between">
         <h2 className="text-lg font-semibold">{t.cms.media.choose}</h2>
         <button type="button" onClick={onClose} aria-label={t.common.close} className="flex size-10 items-center justify-center"><X className="size-5" /></button>

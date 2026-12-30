@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { ADMIN_LOCALE_COOKIE } from "@/lib/i18n/admin";
+import { ADMIN_THEME_COOKIE, type AdminTheme } from "@/lib/admin/theme";
 import { isLocale } from "@/lib/i18n/config";
 
 export type LoginState = { error?: "invalid" | "notAdmin" | "notConfigured" | "rateLimited"; email?: string };
@@ -44,13 +45,20 @@ export async function logout() {
   redirect("/admin/login");
 }
 
-export async function setAdminLocale(locale: string) {
-  if (!isLocale(locale)) return;
-  (await cookies()).set(ADMIN_LOCALE_COOKIE, locale, {
+async function remember(name: string, value: string) {
+  (await cookies()).set(name, value, {
     path: "/admin",
     maxAge: 60 * 60 * 24 * 365,
     sameSite: "lax",
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
   });
+}
+
+export async function setAdminLocale(locale: string) {
+  if (isLocale(locale)) await remember(ADMIN_LOCALE_COOKIE, locale);
+}
+
+export async function setAdminTheme(theme: AdminTheme) {
+  await remember(ADMIN_THEME_COOKIE, theme === "dark" ? "dark" : "light");
 }

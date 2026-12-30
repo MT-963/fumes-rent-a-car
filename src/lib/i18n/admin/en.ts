@@ -13,6 +13,9 @@ const adminEn: AdminDictionary = {
     viewSite: "View website",
     logout: "Sign out",
     language: "Panel language",
+    theme: "Theme",
+    themeLight: "Light theme",
+    themeDark: "Dark theme",
     menu: "Menu",
   },
   login: {

@@ -2,13 +2,14 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { AdminDictionary } from "@/lib/i18n/admin/tr";
 import type { Locale } from "@/lib/i18n/config";
+import type { AdminTheme } from "@/lib/admin/theme";
 import { fmt } from "@/lib/i18n/format";
 
-type Ctx = { t: AdminDictionary; locale: Locale };
+type Ctx = { t: AdminDictionary; locale: Locale; theme: AdminTheme };
 const AdminContext = createContext<Ctx | null>(null);
 
-export function AdminProvider({ t, locale, children }: Ctx & { children: ReactNode }) {
-  return <AdminContext.Provider value={{ t, locale }}>{children}</AdminContext.Provider>;
+export function AdminProvider({ t, locale, theme, children }: Ctx & { children: ReactNode }) {
+  return <AdminContext.Provider value={{ t, locale, theme }}>{children}</AdminContext.Provider>;
 }
 
 export function useAdmin() {
