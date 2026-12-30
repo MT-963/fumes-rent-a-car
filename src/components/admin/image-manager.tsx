@@ -115,8 +115,8 @@ export function ImageManager({ vehicleId, images }: { vehicleId: string; images:
                 <Image src={img.url} alt="" fill sizes="240px" className="object-cover" />
               </div>
               {img.isPrimary && (
-                <span className="absolute start-2 top-2 inline-flex items-center gap-1 rounded-full bg-gold px-2 py-0.5 text-[0.68rem] font-semibold text-coal">
-                  <Star className="size-3 fill-coal" /> {t.images.primary}
+                <span className="absolute start-2 top-2 inline-flex items-center gap-1 rounded-full bg-gold px-2 py-0.5 text-[0.68rem] font-semibold text-ink">
+                  <Star className="size-3 fill-ink" /> {t.images.primary}
                 </span>
               )}
               <div className="flex items-center justify-between gap-1 bg-white p-1.5">

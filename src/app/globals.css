@@ -3,6 +3,9 @@
 @source not "../../.claude";
 @source not "../../.agents";
 
+/* Dark theme of the admin panel, chosen with the button in its menu. */
+@custom-variant dark (&:where(html.admin.dark *));
+
 /* ==========================================================================
    FUMES design tokens
    ========================================================================== */
@@ -76,6 +79,19 @@
   html.admin { --color-success: #1c7a4b; }
   .site body { background: #fff; color: var(--color-coal); }
   html.admin body { background: var(--color-soft); }
+  /* Dark theme: the same classes, with surfaces and text swapped. Where a colour must not
+     change (on a photo, on gold, on red), the panel uses ink and ivory, which stay fixed. */
+  html.admin.dark {
+    color-scheme: dark;
+    --color-white: var(--color-graphite);
+    --color-soft: var(--color-ink);
+    --color-mist: #26272c;
+    --color-coal: var(--color-ivory);
+    --color-night: var(--color-ivory);
+    --color-muted: var(--color-steel);
+    --color-success: #5cbf8a;
+    --color-danger: #e0655c;
+  }
   .site :focus-visible { outline-color: var(--color-coal); }
   .site .on-dark :focus-visible, .site .on-dark:focus-visible { outline-color: var(--color-gold); }
   @media (prefers-reduced-motion: reduce) {

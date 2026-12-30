@@ -7,10 +7,11 @@ import {
   LibraryBig, LogOut, MapPinned, Menu, MessageCircle, MessageSquareQuote, Newspaper, Share2, Sparkles, SquareLibrary, Tags, X, type LucideIcon,
 } from "lucide-react";
 import { logout } from "@/app/admin/_actions/auth";
-import { Logo } from "@/components/site/logo";
 import { cn } from "@/lib/utils";
 import { useAdmin } from "./admin-context";
+import { AdminLogo } from "./admin-logo";
 import { AdminLocaleSwitcher } from "./locale-switcher";
+import { AdminThemeSwitcher } from "./theme-switcher";
 
 export function AdminShell({ email, children }: { email: string; children: ReactNode }) {
   const { t } = useAdmin();
@@ -59,7 +60,7 @@ export function AdminShell({ email, children }: { email: string; children: React
   const sidebar = (
     <div className="flex h-full flex-col border-e border-coal/10 bg-white text-coal">
       <div className="flex h-20 shrink-0 items-center justify-between ps-6 pe-3">
-        <Link href="/admin"><Logo size="large" priority /></Link>
+        <Link href="/admin"><AdminLogo size="large" /></Link>
         <button type="button" className="flex size-10 items-center justify-center lg:hidden" onClick={() => setOpen(false)} aria-label={t.common.close}>
           <X className="size-5" />
         </button>
@@ -80,7 +81,7 @@ export function AdminShell({ email, children }: { email: string; children: React
                       active(href, exact) ? "bg-coal text-white" : "text-muted hover:bg-mist hover:text-coal",
                     )}
                   >
-                    <Icon className={cn("size-[18px] shrink-0", active(href, exact) && "text-gold")} />
+                    <Icon className={cn("size-[18px] shrink-0", active(href, exact) && "text-gold dark:text-ink")} />
                     {label}
                   </Link>
                 </li>
@@ -90,7 +91,7 @@ export function AdminShell({ email, children }: { email: string; children: React
         ))}
       </nav>
       <div className="space-y-1 border-t border-coal/10 p-3">
-        <AdminLocaleSwitcher />
+        <div className="flex items-center justify-between"><AdminLocaleSwitcher /><AdminThemeSwitcher /></div>
         <a href="/" target="_blank" rel="noopener" className="flex h-10 items-center gap-3 rounded-xs px-3 text-sm text-muted hover:bg-mist hover:text-coal">
           <ExternalLink className="size-4" /> {t.nav.viewSite}
         </a>
@@ -109,7 +110,7 @@ export function AdminShell({ email, children }: { email: string; children: React
       <aside className="fixed inset-y-0 start-0 z-40 hidden w-64 lg:block">{sidebar}</aside>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-coal/40 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <div className="absolute inset-0 bg-ink/50 backdrop-blur-sm" onClick={() => setOpen(false)} />
           <aside className="absolute inset-y-0 start-0 w-72 max-w-[85vw]">{sidebar}</aside>
         </div>
       )}
@@ -117,7 +118,7 @@ export function AdminShell({ email, children }: { email: string; children: React
         <button type="button" onClick={() => setOpen(true)} aria-label={t.nav.menu} className="flex size-10 items-center justify-center">
           <Menu className="size-5" />
         </button>
-        <Link href="/admin"><Logo size="small" priority /></Link>
+        <Link href="/admin"><AdminLogo size="small" /></Link>
         <span className="ms-auto text-sm text-muted">{t.brand}</span>
       </header>
       <main className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-10">{children}</main>

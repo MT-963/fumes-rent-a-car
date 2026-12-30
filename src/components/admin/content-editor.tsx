@@ -122,7 +122,7 @@ export function ContentEditor({ content, defaults }: { content: Content; default
         <div role="tablist" className="flex gap-1 rounded-xs bg-white p-1">
           {locales.map((l) => (
             <button key={l} type="button" role="tab" aria-selected={locale === l} onClick={() => { setLocale(l); setErrors({}); }}
-              className={cn("h-8 rounded-xs px-3 text-sm font-semibold", locale === l ? "bg-gold text-coal" : "text-muted hover:text-coal")}>
+              className={cn("h-8 rounded-xs px-3 text-sm font-semibold", locale === l ? "bg-gold text-ink" : "text-muted hover:text-coal")}>
               {t.locales[l]}
             </button>
           ))}
