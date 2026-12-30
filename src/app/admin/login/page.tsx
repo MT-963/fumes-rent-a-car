@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { getAdmin } from "@/lib/admin/auth";
 import { getAdminDictionary } from "@/lib/i18n/admin";
 import { Logo } from "@/components/site/logo";
-import { HorizonField } from "@/components/site/horizon-field";
 import { LoginForm } from "@/components/admin/login-form";
 import { AdminLocaleSwitcher } from "@/components/admin/locale-switcher";
 
@@ -22,24 +23,25 @@ export default async function LoginPage() {
 
   return (
     <div className="grid min-h-dvh lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden bg-ink lg:block">
-        <HorizonField className="bottom-1/3" />
+      <div className="on-dark relative hidden overflow-hidden bg-mist lg:block">
+        <Image src="/content/uzungol-village-lake.webp" alt="" fill sizes="50vw" priority className="object-cover" />
+        <div className="absolute inset-0 bg-linear-to-t from-coal/60 via-transparent to-transparent" />
         <div className="absolute start-16 bottom-16">
-          <Logo variant="shield" priority />
-          <p className="mt-6 max-w-sm text-ivory/50">{t.brand}</p>
+          <Logo variant="white" size="large" priority />
+          <p className="mt-5 text-white">{t.brand}</p>
         </div>
       </div>
-      <div className="flex flex-col px-6 py-8 md:px-12">
+      <div className="flex flex-col bg-white px-6 py-8 md:px-12">
         <div className="flex items-center justify-between">
-          <Link href="/" className="text-sm font-medium text-steel hover:text-ivory">← {t.login.back}</Link>
+          <Link href="/" className="flex items-center gap-2 text-sm font-medium text-muted hover:text-coal"><ArrowLeft className="flip-rtl size-4" /> {t.login.back}</Link>
           <AdminLocaleSwitcher />
         </div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
           <div className="mb-10 lg:hidden">
-            <Logo variant="shield" priority />
+            <Logo size="large" priority />
           </div>
           <h1 className="text-3xl font-semibold">{t.login.title}</h1>
-          <p className="mt-2 text-sm text-steel">{t.login.subtitle}</p>
+          <p className="mt-2 text-sm text-muted">{t.login.subtitle}</p>
           <LoginForm />
         </div>
       </div>

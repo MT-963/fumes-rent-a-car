@@ -6,7 +6,7 @@ import { setAdminLocale } from "@/app/admin/_actions/auth";
 import { cn } from "@/lib/utils";
 import { useAdmin } from "./admin-context";
 
-export function AdminLocaleSwitcher({ tone = "dark" }: { tone?: "dark" | "light" }) {
+export function AdminLocaleSwitcher() {
   const { locale, t } = useAdmin();
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -20,9 +20,7 @@ export function AdminLocaleSwitcher({ tone = "dark" }: { tone?: "dark" | "light"
           onClick={() => start(async () => { await setAdminLocale(l); router.refresh(); })}
           className={cn(
             "min-h-9 rounded-xs px-2.5 text-xs font-semibold transition-colors",
-            l === locale
-              ? tone === "dark" ? "bg-ink text-ivory" : "bg-ivory/15 text-ivory"
-              : tone === "dark" ? "text-steel hover:text-ivory" : "text-ivory/60 hover:text-ivory",
+            l === locale ? "bg-mist text-coal" : "text-muted hover:text-coal",
           )}
         >
           {localeMeta[l].short}

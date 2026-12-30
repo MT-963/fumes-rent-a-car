@@ -39,7 +39,7 @@ export function RichEditor({ id, value, locale, invalid, onChange }: Props) {
     onUpdate: ({ editor: e }) => onChange(e.isEmpty ? "" : e.getHTML()),
   });
   // The toolbar follows the editor's state, so it can only start once there is an editor.
-  return editor ? <EditorFrame editor={editor} invalid={invalid} /> : <div className="min-h-96 border border-ivory/15" />;
+  return editor ? <EditorFrame editor={editor} invalid={invalid} /> : <div className="min-h-96 border border-coal/15" />;
 }
 
 function EditorFrame({ editor, invalid }: { editor: Editor; invalid?: boolean }) {
@@ -60,7 +60,7 @@ function EditorFrame({ editor, invalid }: { editor: Editor; invalid?: boolean })
   const chain = () => editor.chain().focus();
   const tool = (label: string, icon: ReactNode, onClick: () => void, active = false, disabled = false) => (
     <button key={label} type="button" title={label} aria-label={label} aria-pressed={active} disabled={disabled} onClick={onClick}
-      className={cn("flex size-9 items-center justify-center rounded-xs text-steel hover:bg-ivory/8 hover:text-ivory disabled:opacity-30", active && "bg-ivory/12 text-gold")}>
+      className={cn("flex size-9 items-center justify-center rounded-xs text-muted hover:bg-coal/8 hover:text-coal disabled:opacity-30", active && "bg-coal text-white hover:bg-coal hover:text-white")}>
       {icon}
     </button>
   );
@@ -72,8 +72,8 @@ function EditorFrame({ editor, invalid }: { editor: Editor; invalid?: boolean })
   };
 
   return (
-    <div className={cn("rounded-xs border border-ivory/15 bg-graphite focus-within:border-gold", invalid && "border-danger")}>
-      <div role="toolbar" aria-label={r.label} className="sticky top-16 z-10 flex flex-wrap items-center gap-0.5 border-b border-ivory/10 bg-graphite p-1.5 lg:top-0">
+    <div className={cn("rounded-xs border border-coal/15 bg-white focus-within:border-gold", invalid && "border-danger")}>
+      <div role="toolbar" aria-label={r.label} className="sticky top-16 z-10 flex flex-wrap items-center gap-0.5 border-b border-coal/10 bg-white p-1.5 lg:top-0">
         {tool(r.h2, <Heading2 className="size-4" />, () => chain().toggleHeading({ level: 2 }).run(), s.h2)}
         {tool(r.h3, <Heading3 className="size-4" />, () => chain().toggleHeading({ level: 3 }).run(), s.h3)}
         {tool(r.bold, <Bold className="size-4" />, () => chain().toggleBold().run(), s.bold)}
@@ -90,27 +90,27 @@ function EditorFrame({ editor, invalid }: { editor: Editor; invalid?: boolean })
           {tool(r.redo, <Redo2 className="flip-rtl size-4" />, () => chain().redo().run(), false, !s.redo)}
         </span>
         {link !== null && (
-          <div className="w-full border-t border-ivory/10 p-2">
+          <div className="w-full border-t border-coal/10 p-2">
             <div className="flex gap-2">
               <Input dir="ltr" autoFocus aria-label={r.link} value={link} placeholder="https://" onChange={(e) => setLink(e.target.value)} aria-invalid={link !== "" && !allowedLink(link.trim())}
                 onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); applyLink(); } if (e.key === "Escape") setLink(null); }} />
-              <Button type="button" variant="dark" onClick={applyLink} disabled={!allowedLink(link.trim())}>{r.apply}</Button>
+              <Button type="button" variant="night" onClick={applyLink} disabled={!allowedLink(link.trim())}>{r.apply}</Button>
             </div>
-            <p className="mt-2 text-xs text-steel">{r.linkHint}</p>
+            <p className="mt-2 text-xs text-muted">{r.linkHint}</p>
           </div>
         )}
         {s.image && (
-          <div className="grid w-full gap-2 border-t border-ivory/10 p-2 sm:grid-cols-2">
+          <div className="grid w-full gap-2 border-t border-coal/10 p-2 sm:grid-cols-2">
             <Input aria-label={r.alt} placeholder={r.alt} maxLength={300} value={s.image.alt ?? ""} onChange={(e) => editor.commands.updateAttributes("image", { alt: e.target.value })} />
             <Input aria-label={r.credit} placeholder={r.credit} maxLength={300} value={s.image.title ?? ""} onChange={(e) => editor.commands.updateAttributes("image", { title: e.target.value })} />
           </div>
         )}
         {s.table && (
-          <div className="flex w-full flex-wrap gap-x-4 gap-y-1 border-t border-ivory/10 p-2 text-xs">
+          <div className="flex w-full flex-wrap gap-x-4 gap-y-1 border-t border-coal/10 p-2 text-xs">
             {([
               [r.addRow, () => chain().addRowAfter().run()], [r.addColumn, () => chain().addColumnAfter().run()],
               [r.deleteRow, () => chain().deleteRow().run()], [r.deleteColumn, () => chain().deleteColumn().run()], [r.deleteTable, () => chain().deleteTable().run()],
-            ] as const).map(([label, action]) => <button key={label} type="button" onClick={action} className="min-h-8 text-steel underline-offset-4 hover:text-ivory hover:underline">{label}</button>)}
+            ] as const).map(([label, action]) => <button key={label} type="button" onClick={action} className="min-h-8 text-muted underline-offset-4 hover:text-coal hover:underline">{label}</button>)}
           </div>
         )}
       </div>

@@ -18,7 +18,7 @@
   --color-steel: #a09d96;
   --color-danger: #e0655c;
   --color-success: #5cbf8a;
-  /* Public website: light surfaces and dark text (the admin panel stays dark) */
+  /* Public website and admin panel: light surfaces and dark text */
   --color-soft: #f7f8fa;
   --color-mist: #eff1f3;
   --color-coal: #15171a;
@@ -72,7 +72,10 @@
     color-scheme: light;
     --color-danger: #b3322a;
   }
+  /* Status colours dark enough for text on white. */
+  html.admin { --color-success: #1c7a4b; }
   .site body { background: #fff; color: var(--color-coal); }
+  html.admin body { background: var(--color-soft); }
   .site :focus-visible { outline-color: var(--color-coal); }
   .site .on-dark :focus-visible, .site .on-dark:focus-visible { outline-color: var(--color-gold); }
   @media (prefers-reduced-motion: reduce) {

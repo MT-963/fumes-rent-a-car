@@ -74,8 +74,8 @@ export function ContentEditor({ content, defaults }: { content: Content; default
           <legend className="mb-3 text-sm font-semibold">{label(key)}</legend>
           <div className="grid gap-4 md:grid-cols-2">
             {v.map((item, i) => (
-              <div key={i} className="space-y-4 rounded-xs border border-ivory/10 bg-ink/40 p-4">
-                <p className="text-xs font-semibold text-steel">{fmt(t.content.fields.item, { n: i + 1 })}</p>
+              <div key={i} className="space-y-4 rounded-xs border border-coal/10 bg-soft p-4">
+                <p className="text-xs font-semibold text-muted">{fmt(t.content.fields.item, { n: i + 1 })}</p>
                 {render(item, [...path, i], (n) => onChange(v.map((x, j) => (j === i ? n : x))))}
               </div>
             ))}
@@ -114,15 +114,15 @@ export function ContentEditor({ content, defaults }: { content: Content; default
           {pages.map((p) => (
             <button key={p} type="button" onClick={() => { setPage(p); setErrors({}); }} aria-pressed={page === p}
               className={cn("h-10 shrink-0 rounded-xs px-4 text-sm font-medium whitespace-nowrap",
-                page === p ? "bg-ivory text-ink" : "bg-graphite text-steel hover:text-ivory")}>
+                page === p ? "bg-coal text-white" : "bg-white text-muted hover:text-coal")}>
               {t.content.pages[p]}
             </button>
           ))}
         </div>
-        <div role="tablist" className="flex gap-1 rounded-xs bg-graphite p-1">
+        <div role="tablist" className="flex gap-1 rounded-xs bg-white p-1">
           {locales.map((l) => (
             <button key={l} type="button" role="tab" aria-selected={locale === l} onClick={() => { setLocale(l); setErrors({}); }}
-              className={cn("h-8 rounded-xs px-3 text-sm font-semibold", locale === l ? "bg-gold text-ink" : "text-steel hover:text-ivory")}>
+              className={cn("h-8 rounded-xs px-3 text-sm font-semibold", locale === l ? "bg-gold text-coal" : "text-muted hover:text-coal")}>
               {t.locales[l]}
             </button>
           ))}
@@ -133,16 +133,16 @@ export function ContentEditor({ content, defaults }: { content: Content; default
         {topLevel}
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ivory/10 bg-graphite/95 backdrop-blur lg:start-64">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-coal/10 bg-white/95 backdrop-blur lg:start-64">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 md:px-8">
-          <span className="truncate text-sm text-steel">
+          <span className="truncate text-sm text-muted">
             {fmt(t.content.editing, { page: t.content.pages[page], locale: t.locales[locale] })}
           </span>
           <div className="flex gap-2">
-            <Button type="button" variant="outline" size="md" onClick={() => update(defaults[page][locale])} disabled={pending} title={t.content.resetDefault}>
+            <Button type="button" variant="line" size="md" onClick={() => update(defaults[page][locale])} disabled={pending} title={t.content.resetDefault}>
               <RotateCcw className="size-4" /><span className="hidden sm:inline">{t.content.resetDefault}</span>
             </Button>
-            <Button type="button" variant="dark" onClick={save} disabled={pending || !dirty}>
+            <Button type="button" variant="night" onClick={save} disabled={pending || !dirty}>
               {pending ? t.common.saving : t.common.save}
             </Button>
           </div>

@@ -71,30 +71,30 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/admin/
       <div className="space-y-6">
         <Card>
           <AnalyticsSwitch enabled={enabled} />
-          {!enabled && <p className="mt-4 text-sm text-gold">{a.off}</p>}
+          {!enabled && <p className="mt-4 text-sm font-medium text-coal">{a.off}</p>}
         </Card>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <nav aria-label={a.title} className="flex flex-wrap gap-1">
             {(Object.keys(RANGES) as (keyof typeof RANGES)[]).map((k) => (
-              <Link key={k} href={`/admin/analytics?range=${k}`} aria-current={range === k ? "true" : undefined} className={cn("flex h-11 items-center rounded-xs px-4 text-sm font-semibold", range === k ? "bg-ivory text-ink" : "bg-graphite text-steel hover:text-ivory")}>{a.ranges[k]}</Link>
+              <Link key={k} href={`/admin/analytics?range=${k}`} aria-current={range === k ? "true" : undefined} className={cn("flex h-11 items-center rounded-xs px-4 text-sm font-semibold", range === k ? "bg-coal text-white" : "bg-white text-muted hover:text-coal")}>{a.ranges[k]}</Link>
             ))}
           </nav>
           <form className="flex flex-wrap items-end gap-3">
             <Field label={a.from} htmlFor="from"><Input id="from" name="from" type="date" dir="ltr" defaultValue={from} max={today} required /></Field>
             <Field label={a.to} htmlFor="to"><Input id="to" name="to" type="date" dir="ltr" defaultValue={to} max={today} required /></Field>
-            <button type="submit" className={buttonClasses("outline")}>{a.apply}</button>
+            <button type="submit" className={buttonClasses("line")}>{a.apply}</button>
           </form>
         </div>
-        <dl className="grid grid-cols-2 gap-px border border-ivory/10 bg-ivory/10 xl:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-px border border-coal/10 bg-coal/10 xl:grid-cols-4">
           {([[a.views, r.views, ""], [a.visitors, r.visitors, a.visitorsHint], [a.vehicleViews, r.vehicleViews, ""], [a.whatsapp, r.whatsapp, a.whatsappHint]] as const).map(([label, value, hint]) => (
-            <div key={label} className="bg-graphite p-5">
-              <dt className="text-sm text-steel">{label}</dt>
-              <dd><span className="mt-1 block text-3xl font-semibold">{number.format(value)}</span>{hint && <span className="mt-2 block text-xs leading-relaxed text-steel">{hint}</span>}</dd>
+            <div key={label} className="bg-white p-5">
+              <dt className="text-sm text-muted">{label}</dt>
+              <dd><span className="mt-1 block text-3xl font-semibold">{number.format(value)}</span>{hint && <span className="mt-2 block text-xs leading-relaxed text-muted">{hint}</span>}</dd>
             </div>
           ))}
         </dl>
         <Card title={a.daily}><DailyChart days={r.days.map((d) => ({ ...d, label: formatDate(d.day, locale) }))} /></Card>
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {lists.map((l) => {
             const max = Math.max(1, ...l.rows.map((x) => x.n));
             return (
@@ -104,11 +104,11 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/admin/
                     {l.rows.map((x) => (
                       <li key={x.key}>
                         <div className="flex justify-between gap-4 text-sm"><bdi className="truncate">{l.label(x.key)}</bdi><span className="font-semibold">{number.format(x.n)}</span></div>
-                        <div aria-hidden className="mt-1.5 h-1.5 bg-ivory/5"><div className="h-full rounded-e-sm bg-gold" style={{ width: `${(x.n / max) * 100}%` }} /></div>
+                        <div aria-hidden className="mt-1.5 h-1.5 bg-coal/5"><div className="h-full rounded-e-sm bg-gold" style={{ width: `${(x.n / max) * 100}%` }} /></div>
                       </li>
                     ))}
                   </ul>
-                ) : <p className="text-sm text-steel">{a.empty}</p>}
+                ) : <p className="text-sm text-muted">{a.empty}</p>}
               </Card>
             );
           })}

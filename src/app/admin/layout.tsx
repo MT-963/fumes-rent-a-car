@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 export default async function AdminRootLayout({ children }: LayoutProps<"/admin">) {
   const { locale, t } = await getAdminDictionary();
   return (
-    <html data-scroll-behavior="smooth" lang={locale} dir={localeMeta[locale].dir} className={fontVariables}>
-      <body className="min-h-dvh bg-ink text-ivory">
+    <html data-scroll-behavior="smooth" lang={locale} dir={localeMeta[locale].dir} className={`${fontVariables} site admin`}>
+      <body className="min-h-dvh">
         <AdminProvider t={t} locale={locale}>
           {children}
         </AdminProvider>

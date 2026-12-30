@@ -87,7 +87,7 @@ export function LibraryPanel({ rows }: { rows: LibraryRow[] }) {
     router.refresh();
   };
 
-  if (!rows.length) return <p className="text-steel">{l.empty}</p>;
+  if (!rows.length) return <p className="text-muted">{l.empty}</p>;
   return (
     <div className="space-y-6">
       <Card>
@@ -96,7 +96,7 @@ export function LibraryPanel({ rows }: { rows: LibraryRow[] }) {
           {progress === null ? fmt(l.add, { n: todo.length }) : fmt(l.working, progress)}
         </Button>
         {(drafts.length > 0 || published) && (
-          <Button type="button" variant="outline" id="library-publish" className="ms-3 mt-5" disabled={busy} onClick={() => setConfirming(true)}>
+          <Button type="button" variant="line" id="library-publish" className="ms-3 mt-5" disabled={busy} onClick={() => setConfirming(true)}>
             {published === null ? fmt(l.publish, { n: drafts.length }) : fmt(l.publishing, published)}
           </Button>
         )}
@@ -109,7 +109,7 @@ export function LibraryPanel({ rows }: { rows: LibraryRow[] }) {
         const list = rows.filter((r) => r.kind === kind);
         return list.length > 0 && (
           <Card key={kind} title={`${l[kind]} (${list.length})`}>
-            <ul className="divide-y divide-ivory/8">
+            <ul className="divide-y divide-coal/8">
               {list.map((r) => (
                 <li key={r.key} className="flex min-h-12 items-center justify-between gap-4 py-2 text-sm">
                   {r.id ? <Link href={`/admin/${kind === "articles" ? "blog" : kind}/${r.id}`} className="min-w-0 hover:underline">{r.title}</Link> : <span className="min-w-0">{r.title}</span>}
