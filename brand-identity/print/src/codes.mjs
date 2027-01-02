@@ -11,11 +11,15 @@ const DEFAULT_CONFIG = JSON.parse(readFileSync(path.join(ROOT, "config.json"), "
 export function loadConfig(argv = process.argv.slice(2)) {
   const config = structuredClone(DEFAULT_CONFIG);
   const i = argv.indexOf("--site");
-  if (i >= 0) config.siteUrl = argv[i + 1];
+  if (i >= 0) {
+    config.siteUrl = argv[i + 1];
+    config.siteDisplay = null;
+  }
   if (config.siteUrl) {
     const url = new URL(config.siteUrl);
     if (url.protocol !== "https:") throw new Error(`siteUrl must start with https:// (got ${config.siteUrl})`);
     config.siteUrl = url.origin;
+    config.siteDisplay ??= url.host;
   }
   return config;
 }

@@ -4,7 +4,7 @@ import path from "node:path";
 import { ROOT } from "./codes.mjs";
 
 export const BLEED = 3;
-const LOGO_RATIO = 1536 / 2650;
+const LOGO_RATIO = 325 / 1539;
 
 const WA_GLYPH =
   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.43-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.23 9.43-9.44 9.43m8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.3l5.72-1.5a11.3 11.3 0 0 0 5.42 1.38h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02"/></svg>';
@@ -12,7 +12,9 @@ const WA_GLYPH =
 const at = (x, y, w, h) =>
   `left:${x}mm;top:${y}mm;${w == null ? "" : `width:${w}mm;`}${h == null ? "" : `height:${h}mm;`}`;
 
-const logo = (x, y, w) => `<img class="abs logo" style="${at(x, y, w)}" src="../../logo/fumes-logo-original.png" alt="FUMES">`;
+/** FUMES's own logo files, never altered: white for dark and photo backgrounds, black for light ones. */
+const logo = (x, y, w, colour = "white") =>
+  `<img class="abs logo" style="${at(x, y, w)}" src="../../logo/FUMES-${colour}.png" alt="FUMES">`;
 const logoCentred = (pageW, y, w) => logo((pageW - w) / 2, y, w);
 export const logoHeight = (w) => w * LOGO_RATIO;
 
@@ -53,7 +55,7 @@ function car(slug, cx, groundY, carW) {
 
 const page = (inner, cls = "", attrs = "") => ({ inner, cls, attrs });
 const number = (c) => `<span class="wa"><span style="display:contents">${WA_GLYPH}</span><span class="num">${c.whatsappDisplay}</span></span>`;
-const domain = (c) => (c.siteUrl ? `<div>${new URL(c.siteUrl).host}</div>` : "");
+const domain = (c) => (c.siteUrl ? `<div>${c.siteDisplay}</div>` : "");
 
 const TEXT = {
   tr: {
@@ -109,7 +111,7 @@ function businessCard(c, person) {
     : `<div class="display" style="font-size:10.5pt">FUMES RENT A CAR</div>
        <div class="soft" style="font-size:7.5pt;margin-top:1mm">Araç kiralama · Car rental<br><span lang="ar" dir="rtl">تأجير السيارات</span></div>`;
   return [
-    page(logoCentred(85, (55 - logoHeight(46)) / 2, 46)),
+    page(logoCentred(85, (55 - logoHeight(54)) / 2, 54)),
     page(
       `<div class="abs" style="${at(7, 8, 44)}">${who}</div>
        <div class="abs line" style="${at(7, 32, 12)}"></div>
@@ -123,7 +125,7 @@ function businessCard(c, person) {
 function letterhead(c) {
   return [
     page(
-      `${logo(20, 14, 38)}
+      `${logo(20, 17, 42, "black")}
        <div class="abs line" style="${at(20, 276, 12)}"></div>
        <div class="abs" style="left:20mm;right:20mm;top:280mm;display:flex;justify-content:space-between;font-size:8pt">
          <span class="strong">FUMES RENT A CAR</span>${number(c)}${domain(c)}
@@ -136,7 +138,7 @@ function letterhead(c) {
 
 function keyTag(c, v) {
   return [
-    page(logoCentred(45, 31, 34)),
+    page(logoCentred(45, 35, 33)),
     page(
       `<div class="abs display" style="left:4mm;width:37mm;bottom:53.5mm;font-size:8.4pt;text-align:center">${v.name}</div>
        ${qr("whatsapp-anahtar-bulundu", 7.5, 22, 30)}
@@ -154,7 +156,7 @@ function welcomeCard(c, l) {
   const t = TEXT[l];
   return [
     page(
-      `${logoCentred(105, 30, 56)}${horizon(104, 48)}
+      `${logoCentred(105, 42, 62)}${horizon(104, 48)}
        <div class="abs display" style="${at(8, 80, 89)}font-size:21pt;text-align:center">${t.welcome}</div>`,
       "",
       langAttrs(l),
@@ -183,7 +185,7 @@ function welcomeCard(c, l) {
 /** A6 card: heading, large code, number. Used for general WhatsApp and website codes. */
 function codeCard(c, l, id, heading, body, foot) {
   return page(
-    `${logoCentred(105, 11, 42)}
+    `${logoCentred(105, 17, 46)}
      <div class="abs display" style="${at(8, 44, 89)}font-size:14.5pt;text-align:center">${heading}</div>
      ${qr(id, 25, 58, 55)}
      <div class="abs" style="${at(12, 118, 81)}text-align:center;font-size:8.5pt">
@@ -199,7 +201,7 @@ function vehicleCard(c, v, l) {
   const rtl = t.dir === "rtl";
   return page(
     `${car(v.slug, rtl ? 49 : 99, 64, 82)}
-     ${logo(rtl ? 108 : 8, 9, 32)}
+     ${logo(rtl ? 100 : 8, 11, 40)}
      ${qr(`whatsapp-${v.slug}-${l}`, rtl ? 104 : 8, 61, 36)}
      <div class="abs" style="${at(rtl ? 8 : 50, 72, 90)}">
        <div class="display" style="font-size:15pt;line-height:1.15"><bdi dir="ltr">${v.name}</bdi></div>
@@ -219,7 +221,7 @@ function counterCard(c) {
   ].map(([l, s, size]) => `<div class="display" ${langAttrs(l)} style="font-size:${size}pt;text-align:center">${s}</div>`);
   return [
     page(
-      `${logoCentred(148, 15, 62)}
+      `${logoCentred(148, 27, 72)}
        ${qr("whatsapp", 38, 66, 72)}
        <div class="abs" style="${at(10, 148, 128)}display:grid;gap:3mm">${lines.join("")}</div>
        <div class="abs" style="${at(10, 187, 128)}text-align:center;font-size:14pt">${number(c)}</div>`,
@@ -240,8 +242,8 @@ function flyer(c) {
   return [
     page(
       `${car("renault-duster", 74, 163, 134)}
-       ${logo(10, 10, 46)}
-       <div class="abs display" style="${at(10, 50, 128)}font-size:27pt">Size uygun aracı keşfedin</div>
+       ${logo(10, 14, 56)}
+       <div class="abs display" style="${at(10, 46, 128)}font-size:27pt">Size uygun aracı keşfedin</div>
        <div class="abs line" style="${at(10, 180, 14)}"></div>
        <div class="abs" style="left:10mm;right:10mm;top:187mm;display:flex;justify-content:space-between;align-items:baseline">
          <span style="font-size:10pt">WhatsApp üzerinden bilgi alın</span><span style="font-size:13pt">${number(c)}</span>
@@ -270,8 +272,8 @@ function poster(c) {
   return [
     page(
       `${car("citroen-c5-aircross", 148.5, 300, 262)}
-       ${logo(20, 20, 84)}
-       <div class="abs display" style="${at(20, 88, 257)}font-size:50pt">Yolculuğunuzun keyfini çıkarın</div>
+       ${logo(20, 26, 104)}
+       <div class="abs display" style="${at(20, 82, 257)}font-size:50pt">Yolculuğunuzun keyfini çıkarın</div>
        <div class="abs line" style="${at(20, 336, 24)}height:.7mm"></div>
        <div class="abs" style="${at(20, 346, 180)}">
          <div style="font-size:21pt">Araç kiralama için WhatsApp’tan bize yazın</div>
@@ -314,7 +316,7 @@ export function allPieces(c) {
         id: `qr-site-${l}`,
         w: 105,
         h: 148,
-        pages: [codeCard(c, l, `site-${l}`, TEXT[l].site, TEXT[l].siteBody, `<span class="num">${new URL(c.siteUrl).host}</span>`)],
+        pages: [codeCard(c, l, `site-${l}`, TEXT[l].site, TEXT[l].siteBody, `<span class="num">${c.siteDisplay}</span>`)],
       });
     }
   }
